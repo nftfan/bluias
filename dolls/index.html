@@ -51,6 +51,10 @@ main{width:min(100%,1080px);margin:0 auto}
 .membership-price{margin:0;color:#156bd1;font-size:25px;font-weight:850}
 .membership-price small{font-size:12px;font-weight:500;color:#68849b}
 .membership-lead{margin:10px auto 15px;max-width:365px;color:#47657d;font-size:13px;line-height:1.6}
+.membership-benefits{text-align:left;margin:0 0 13px;padding:13px 15px;border:1px solid #d5e8fb;border-radius:10px;background:#f8fbff;color:#21496f;font-size:12px}
+.membership-benefits strong{display:block;color:#154478;font-size:13px;margin-bottom:6px}
+.membership-benefits ul{margin:0;padding-left:19px;line-height:1.75}
+.membership-benefits li::marker{color:#1775d2}
 .membership-steps{text-align:left;margin:0;padding:13px 15px 13px 33px;border-radius:10px;background:#f0f7ff;color:#345874;font-size:12px;line-height:1.65}
 .membership-steps li+li{margin-top:7px}
 .membership-steps a{color:#0e67bd;overflow-wrap:anywhere}
@@ -117,12 +121,12 @@ footer{text-align:center;padding:22px 10px;color:#969696;font-size:11px}
     <p class="album-lead">Receive 20 additional photos of this Bluia Sister in your email.</p>
     <p id="album-code-display" class="album-code-display">Doll code: BLD-001</p>
     <ol class="album-steps">
-      <li>Make the <strong>$5 payment through Stripe</strong> once the payment link is available.</li>
-      <li>After payment, click <strong>Send Email</strong> below.</li>
-      <li>Send the message from the <strong>same email address you used for payment</strong>, so we can identify your purchase.</li>
+      <li>Click <strong>Send Email</strong> to request your <strong>$5 Stripe payment link</strong> for this doll.</li>
+      <li>We will reply with the payment link. Complete your payment using an email address you can access.</li>
+      <li>After paying, reply from the <strong>same email address used at checkout</strong> to receive your 20-photo album.</li>
     </ol>
     <a class="album-email" id="album-email" href="mailto:vbluia@outlook.com">Send Email</a>
-    <p class="album-disclaimer">Stripe payment link coming soon. This button opens your email app; it does not process a payment or send the email automatically.</p>
+    <p class="album-disclaimer">The email includes your unique doll code so we know which album you want. Sending the email requests a payment link; it does not make a payment.</p>
   </div>
 </dialog>
 <dialog id="membership-dialog" class="membership-dialog" aria-labelledby="membership-title">
@@ -131,12 +135,12 @@ footer{text-align:center;padding:22px 10px;color:#969696;font-size:11px}
     <div class="membership-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 21h14"/></svg></div>
     <h2 id="membership-title">Bluia Sisters Pro</h2>
     <p class="membership-price">$10 <small>/ month</small></p>
-    <p class="membership-lead">View many more Bluia Sisters by subscribing to the Bluia membership. Discover new Bluia Sisters every day and enjoy exclusive Pro photos and content.</p>
+    <p class="membership-lead">Unlock hundreds of more Bluia Sisters. View new creations as soon as they are published with Bluia Sisters Pro.</p>
+    <div class="membership-benefits"><strong>Your membership includes</strong><ul><li>Latest Bluia dolls</li><li>Photo albums</li><li>Different outfits and poses</li><li>Bikini shoots</li></ul></div>
     <ol class="membership-steps">
-      <li>Subscribe for <strong>$10/month</strong> using the Stripe payment button below.</li>
-      <li>Use an email address you can access during checkout.</li>
-      <li>After payment, email <a href="mailto:vbluia@outlook.com?subject=Bluia%20Sisters%20Pro%20URL">vbluia@outlook.com</a> from <strong>the same email address you paid with</strong> and ask for your <strong>Pro URL</strong>.</li>
-      <li>After payment verification, we'll email your private Pro URL and WhatsApp contact information. Please check your inbox and spam folder.</li>
+      <li>Subscribe for <strong>$10/month</strong> through Stripe below, using your email address.</li>
+      <li>After payment, email <a href="mailto:vbluia@outlook.com?subject=Bluia%20Sisters%20Pro%20URL">vbluia@outlook.com</a> from <strong>the same address used at checkout</strong> and ask for your <strong>Pro URL</strong>.</li>
+      <li>Once payment is verified, your private Pro URL will be emailed to you. Check your inbox and spam folder.</li>
     </ol>
     <a class="membership-pay" href="https://buy.stripe.com/8x23cnbA49TM1yFgrRbAs06" target="_blank" rel="noopener noreferrer">Subscribe &amp; Pay $10/month</a>
     <p class="membership-foot">Secure checkout via Stripe · Pro access sent by email after verification</p>
@@ -191,8 +195,8 @@ footer{text-align:center;padding:22px 10px;color:#969696;font-size:11px}
       const i=Number(button.dataset.album)+1;
       const code='BLD-'+String(i).padStart(3,'0');
       albumCode.textContent='Doll code: '+code;
-      const subject='Bluia Sister Glass Box Album - '+code;
-      const body='I want 20 more photos of Bluia Sister '+code+' in a glass box. I have made the $5 payment. I am sending this from the same email address used for payment. Please send me the album.';
+      const subject='Request $5 Stripe payment link - Bluia Sister '+code;
+      const body='Hello, I want 20 more photos of Bluia Sister '+code+' in a glass box. Please send me the $5 Stripe payment link so I can make the payment. After payment, I will reply from the same email address I use at checkout to receive the album. Thank you.';
       albumEmail.href='mailto:vbluia@outlook.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
       albumDialog.showModal();
       albumClose.focus();
