@@ -2,73 +2,132 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f9ff">
-<title>Bluias Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9f4ff">
+<meta name="description" content="Bluia Sisters Pro photo gallery — new Bluia Sisters photos and the complete collection.">
+<meta property="og:title" content="Bluia Sisters Pro">
+<meta property="og:image" content="https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true">
+<link rel="canonical" href="https://www.bluias.com/pro/">
+<title>Bluia Sisters Pro</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#f5f9ff;color:#154579;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-body{min-height:100svh;overflow:hidden}
-.pro-boot{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 45%,rgba(28,131,244,.10),transparent 42%),#f5f9ff}
-.feed-startup-title{color:#155ea9;font:800 13px/1 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:.7px;text-shadow:0 0 18px rgba(23,113,228,.25)}
-.feed-startup-bar{width:min(62vw,240px);height:4px;border-radius:999px;overflow:hidden;background:#d9eafc;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
-.feed-startup-progress{display:block;width:42%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0862d0,#399cf4,#cbebff);box-shadow:0 0 14px rgba(43,131,238,.5);animation:startupBar 1.15s cubic-bezier(.4,0,.2,1) infinite}
-@keyframes startupBar{0%{transform:translateX(-115%)}60%,100%{transform:translateX(250%)}}
-@media(prefers-reduced-motion:reduce){.feed-startup-progress{animation:none!important;transform:none!important;width:100%!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+html,body{margin:0;min-width:0;background:#fff;color:#161616}
+body{min-height:100dvh}
+header{position:relative;min-height:62px;display:flex;align-items:center;padding:11px clamp(14px,3vw,30px);border-bottom:1px solid #b6d6f5;background:linear-gradient(112deg,#eef8ff 0%,#dcefff 48%,#b5dbff 100%);box-shadow:0 3px 16px #2569ab1a}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#3592e4,#1865b9,transparent)}
+h1{font-size:clamp(20px,4vw,27px);font-weight:850;letter-spacing:-.9px;color:#14549b;text-shadow:0 1px 0 #fff;margin:0;text-align:left}
+main{width:min(100%,1080px);margin:0 auto}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px}
+.photo{position:relative;display:block;width:100%;aspect-ratio:3/4;min-width:0;overflow:hidden;padding:0;border:0;border-radius:0;background:linear-gradient(120deg,#edf5fd,#dfeefa);cursor:pointer}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity .28s ease,transform .2s ease}
+.photo.loaded img{opacity:1}
+@media(hover:hover){.photo.loaded:hover img{transform:scale(1.035)}}
+.photo:focus-visible{outline:3px solid #297bcb;outline-offset:-3px}
+.loading-dots{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:5px;pointer-events:none}
+.loading-dots i{width:7px;height:7px;border-radius:50%;background:#358cda;opacity:.35;animation:loading-dot 1.05s ease-in-out infinite}
+.loading-dots i:nth-child(2){animation-delay:.15s}
+.loading-dots i:nth-child(3){animation-delay:.3s}
+.photo.loaded .loading-dots,.photo.failed .loading-dots{display:none}
+.photo.failed:after{content:"Photo unavailable";position:absolute;inset:0;display:grid;place-items:center;color:#6484a0;font-size:11px}
+@keyframes loading-dot{0%,65%,100%{opacity:.25;transform:scale(.75)}30%{opacity:1;transform:scale(1.2)}}
+.more-loader{display:flex;align-items:center;justify-content:center;gap:5px;min-height:60px}
+.more-loader[hidden]{display:none}
+.more-loader i{width:6px;height:6px;border-radius:50%;background:#358cda;animation:loading-dot 1s ease-in-out infinite}
+.more-loader i:nth-child(2){animation-delay:.15s}.more-loader i:nth-child(3){animation-delay:.3s}
+footer{padding:20px 10px;text-align:center;color:#9aa8b7;font-size:11px}
+.lightbox{width:min(1120px,calc(100vw - 12px));max-width:1120px;max-height:calc(100dvh - 12px);padding:0;border:0;border-radius:22px;background:#10151d;color:#fff;box-shadow:0 22px 85px #000a;overflow:hidden}
+.lightbox::backdrop{background:rgba(0,0,0,.88);animation:soft-backdrop .28s ease both}
+.lightbox[open]{animation:soft-photo-open .36s cubic-bezier(.2,.8,.2,1) both}
+@keyframes soft-photo-open{from{opacity:0;transform:translateY(14px) scale(.965)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes soft-backdrop{from{background:rgba(0,0,0,0)}to{background:rgba(0,0,0,.88)}}
+.lightbox-body{position:relative;display:grid;place-items:center;min-height:160px;max-height:calc(100dvh - 12px)}
+.lightbox img{display:block;max-width:100%;max-height:calc(100dvh - 12px);width:auto;height:auto;object-fit:contain;border-radius:18px}
+.close{position:absolute;top:10px;right:10px;z-index:3;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#000b;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.close:hover{background:#333}
+.close:focus-visible{outline:3px solid #9bd0ff}
+@media(max-width:600px){header{min-height:54px}.gallery{gap:2px;padding:2px}.lightbox{width:calc(100vw - 8px);max-height:calc(100dvh - 8px);border-radius:17px}.lightbox-body{max-height:calc(100dvh - 8px)}.lightbox img{max-height:calc(100dvh - 8px);border-radius:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="pro-boot" aria-label="Loading Bluias Pro">
-  <div class="feed-startup-title">Loading Bluias</div>
-  <div class="feed-startup-bar" aria-hidden="true"><span class="feed-startup-progress"></span></div>
-</div>
+<header><h1>Bluia Sisters Pro</h1></header>
+<main><section class="gallery" id="photo-gallery" aria-label="Bluia Sisters Pro photo gallery"></section><div class="more-loader" id="more-loader" aria-label="Loading additional photos"><i></i><i></i><i></i></div></main>
+<footer>© 2026 Bluia Sisters. All rights reserved.</footer>
+<dialog id="photo-dialog" class="lightbox" aria-label="Pro photo preview"><div class="lightbox-body"><button id="close" class="close" type="button" aria-label="Close photo">×</button><img id="large-image" alt="Bluia Sisters Pro photo"></div></dialog>
 <script>
-(async()=>{
-  try{
-    const response=await fetch('/pro/index-original.html?v=20261021-bluias-pro',{cache:'no-store'});
-    if(!response.ok)throw new Error('Could not load Pro page');
-    let html=await response.text();
-
-    html=html.replaceAll('Bluia Sisters','Bluias');
-
-    const oldStartup='<div class="feed-startup" id="feed-startup"><span></span><span></span><span></span></div>';
-    const newStartup='<div class="feed-startup" id="feed-startup" aria-label="Loading Bluias"><div class="feed-startup-title">Loading Bluias</div><div class="feed-startup-bar" aria-hidden="true"><span class="feed-startup-progress"></span></div></div>';
-    html=html.replace(oldStartup,newStartup);
-
-    const loaderUpgrade=`
-<style id="bluias-pro-loading-upgrade">
-.feed-startup{
-  height:168px!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:14px!important;
-  background:radial-gradient(circle at 50% 45%,rgba(28,131,244,.10),transparent 42%),#f5f9ff!important;
-  transition:opacity .65s ease,height .65s cubic-bezier(.2,.7,.2,1)!important;
-  overflow:hidden!important;
-}
-.feed-startup.done{opacity:0!important;height:0!important;pointer-events:none!important}
-.feed-startup-title{color:#155ea9!important;font:800 13px/1 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;letter-spacing:.7px!important;text-shadow:0 0 18px rgba(23,113,228,.25)!important}
-.feed-startup-bar{width:min(62vw,240px)!important;height:4px!important;border-radius:999px!important;overflow:hidden!important;background:#d9eafc!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)!important}
-.feed-startup .feed-startup-progress{display:block!important;width:42%!important;height:100%!important;border-radius:inherit!important;background:linear-gradient(90deg,#0862d0,#399cf4,#cbebff)!important;box-shadow:0 0 14px rgba(43,131,238,.5)!important;animation:bluiasStartupBar 1.15s cubic-bezier(.4,0,.2,1) infinite!important}
-@keyframes bluiasStartupBar{0%{transform:translateX(-115%)}60%,100%{transform:translateX(250%)}}
-@media(prefers-reduced-motion:reduce){.feed-startup .feed-startup-progress{animation:none!important;transform:none!important;width:100%!important}}
-</style>`;
-    html=html.replace('</head>',loaderUpgrade+'\n</head>');
-
-    html=html.replace(/<img\b[^>]*>/g,tag=>{
-      // The visible profile and popup avatar must load immediately.
-      if(tag.includes('class="bluia-avatar"')||tag.includes('class="bluia-photo-avatar"'))return tag;
-      return tag.replace(/\ssrcset=/g,' data-srcset=').replace(/\ssrc=/g,' data-src=');
-    });
-
-    document.open();
-    document.write(html);
-    document.close();
-  }catch(error){
-    document.body.innerHTML='<div style="min-height:100svh;display:grid;place-items:center;padding:30px;text-align:center;color:#164b82;font:12px Inter,Arial,sans-serif">Bluias Pro could not load. Please refresh the page.</div>';
+(() => {
+  const sources=["https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/345FA964-E24B-4105-AF88-1EBEF0A2B406.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/3A392B8B-73B2-49C7-9BD3-5F3B9BE62B51.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/3FD66B3C-BCC7-4C0E-A8FC-5C0AC3C54355.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/5CE15539-CF2C-41BC-AA2D-2FC6DA951809.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/601F38E9-6F6A-4648-B9DA-DE62638F4BEA.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/602E7B3D-3810-4F66-A1DA-A89F8AD8CC53.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/66F778D0-ADA9-4872-8DF4-4BC379540A15.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/710D085C-F0EE-4720-8E8E-9E4A2B35FAD1.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/7D5E9D63-DEA1-4BA1-BF0D-80BF8EE2A6D3.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/801449BE-F411-4A44-A7F5-8BC4BC1EF16B.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/A8148BFE-501D-46BA-9EC9-05FCC3866753.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/BC771750-4B57-4359-9A64-AB1EBF9F62DF.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/C38F24D8-72FD-45E9-9217-C84BD691B0B2.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/C8A44136-7677-4C1F-A0A4-0555EB4D0A05.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/F91E5726-8BA6-4202-AD1B-6DE71D2510CC.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/FDC1B030-60A4-4337-BFD1-87D2D44630D8.png?download=true","https://huggingface.co/buckets/Bluia/albums/resolve/517F833D-B5AE-4E89-8EAF-BBC4FA2685A6.png?download=true","https://huggingface.co/buckets/Bluia/albums/resolve/516FD390-989D-4654-A664-BC22E40C24B0.png?download=true","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9820.png?download=true","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9818.png?download=true","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9816.png?download=true","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_9667.png?download=true","https://huggingface.co/buckets/Bluia/albums/resolve/156F4FF5-5B53-4DDA-BCEC-5EA625D51269.png","https://huggingface.co/buckets/Bluia/albums/resolve/419010DC-D3C8-4DCB-8E55-E3476DCBD8C0.png","https://huggingface.co/buckets/Bluia/albums/resolve/6BC3F2CF-CCCE-4AB0-8692-90B649C225F8.png","https://huggingface.co/buckets/Bluia/albums/resolve/7EE2EF45-E9FB-48CB-825E-E9C4081E0DFE.png","https://huggingface.co/buckets/Bluia/albums/resolve/998032C2-129A-4CE8-9785-F7D6D18DB688.png","https://huggingface.co/buckets/Bluia/albums/resolve/A2A33852-D6FE-4562-8309-698488B0CAE9.png","https://huggingface.co/buckets/Bluia/albums/resolve/BF6DABCA-21A4-41DE-A634-EFC27F3FCEAD.png","https://huggingface.co/buckets/Bluia/albums/resolve/C822148E-C1AB-48E4-B436-C6E1D6D7E175.png","https://huggingface.co/buckets/Bluia/albums/resolve/F12BB69C-62A7-43C7-B8C6-F9B2EC896753.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9668.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9572.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9574.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9576.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9699.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9701.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9702.png","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_8088.jpeg?download=true","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_8089.jpeg?download=true","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_8091.jpeg?download=true","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_8092.jpeg?download=true","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_8093.jpeg?download=true","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_8094.jpeg?download=true","https://huggingface.co/buckets/Bluia/b1/resolve/IMG_8039.jpeg?download=true","https://huggingface.co/buckets/Bluia/b1/resolve/IMG_8026.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/C18847E5-C5BF-42DE-AFB3-896BC5408379.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/16141D9D-53F5-4BF7-9A7C-0997658D5487.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/C3E9D659-E1ED-4513-AA99-F492ED54A679.png?download=true","/b001-aszx/media/a3-4e86ad58-941.webp","/b001-aszx/media/a3-8c9b06ba-941.webp","/b001-aszx/media/spicy-img-6632-941.webp","/b001-aszx/media/images-f7fc2d52.webp","/b001-aszx/media/images-d3870542.webp","/b001-aszx/media/images-cfe69711.webp","/b001-aszx/media/images-8d64f7b1.webp","/b001-aszx/media/images-2b588214.webp","/b001-aszx/media/friends-01dbd6f0.webp","/b001-aszx/media/friends-b730ee5b.webp","/b001-aszx/media/friends-f71a2aa2.webp","/b001-aszx/media/a1-51bc113d-941.webp","/b001-aszx/media/a1-545e5844-940.webp","/b001-aszx/media/spicy-0a8cd444-941.webp","https://huggingface.co/buckets/Bluia/bimg/resolve/0F0B555D-6017-4B5A-9EEE-DC35C5803CC1.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/ADBC288B-9935-488F-85DA-E0D6B1CBFF34.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/BC0FC42D-5555-4B9F-AC32-D420F0680F24.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/C64421FB-EB99-40CE-BEE7-CD11FB2CB248.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/D7C107A4-F472-47E4-90E4-CB762259A4E2.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/1B370FA9-CACB-43A3-AEC0-237B100F268F.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/92BE2D2D-F90B-40C0-A22C-FA362B3DEC69.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/8CD15938-6272-4F89-94A9-889F22F12D71.png?download=true","/assets/boards/b1-6433-750.webp","/test/media/b2-960.webp","/test/media/b3-940.webp","/test/media/b5-736.webp","/test/media/cover-b7.webp","/test/media/cover-b8.webp","/test/media/cover-b9.webp","/test/media/cover-b10.webp","/test/media/cover-b12.webp","/test/media/cover-b13.webp","/test/media/cover-b14.webp","/test/media/cover-b15.webp","/test/media/cover-b16.webp","/test/media/cover-b17.webp","/test/media/cover-b18.webp","/test/media/cover-b19.webp","https://huggingface.co/buckets/Bluia/bimg/resolve/1781DFE8-1CD8-4166-888D-CAFD8B971DD2.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/6CD3A4C2-57D1-4002-9BBB-FA5A69FE0D64.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/6E5AF0A9-AA0F-4C02-94EA-A9D6CE819B07.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/8EDB81E3-F2BA-4FA6-93EA-BE3CE293B51A.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/96FFAEAB-C3B2-43FD-930C-49942637BFBE.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/BD6DE0E9-37A1-4BF3-A4EE-E2E317AF19F5.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6052.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6057.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6060.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6132.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6136.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6138.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6261.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6262.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6263.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/CB41C504-F995-4471-AC6F-2D8DA7909017.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/6376DFDC-5696-4994-B1E5-6273DD959B73.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/0FB83428-CF4A-4A26-8B51-DB1F9234D2E3.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/B2041FE1-808D-4F35-9107-473F5A357623.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/960EE242-6C07-4D1A-B682-67997AACD51E.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/949F7146-EFE1-4F84-904E-5A352A2B6E00.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_4923.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/F434CB7E-6C2A-4DCD-B739-8D025984972E.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/DC7A7A10-5740-489B-9E2A-2686358B490D.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/B731E393-28EB-4A58-864D-CCF7E7656C02.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/84b068f8efcc6fe05686c33e99328ee4.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/469AF640-2901-4D77-9B1B-1BD1E2B9A65C.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%205%2C%202026%2C%2011_08_28%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%205%2C%202026%2C%2011_08_08%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%204%2C%202026%2C%2010_01_28%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%204%2C%202026%2C%2010_01_37%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%204%2C%202026%2C%2010_01_49%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Sep%2029%2C%202026%2C%2009_48_51%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%204%2C%202026%2C%2010_13_47%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%204%2C%202026%2C%2010_13_28%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%202%2C%202026%2C%2007_19_21%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%202%2C%202026%2C%2007_18_43%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%202%2C%202026%2C%2007_19_05%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%201%2C%202026%2C%2010_27_11%20PM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%201%2C%202026%2C%2010_27_29%20PM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%201%2C%202026%2C%2010_27_45%20PM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Sep%2029%2C%202026%2C%2009_49_12%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Sep%2029%2C%202026%2C%2009_49_27%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Sep%2029%2C%202026%2C%2009_49_33%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Sep%2029%2C%202026%2C%2009_49_44%20AM.png?download=true"];
+  const gallery=document.getElementById('photo-gallery');
+  const more=document.getElementById('more-loader');
+  const dialog=document.getElementById('photo-dialog');
+  const enlarged=document.getElementById('large-image');
+  const close=document.getElementById('close');
+  let previous=null,next=0;
+  let batchObserver=null;
+  function loadImage(img){
+    if(!img.dataset.src)return;
+    const url=img.dataset.src;
+    delete img.dataset.src;
+    const tile=img.closest('.photo');
+    img.addEventListener('load',()=>tile.classList.add('loaded'),{once:true});
+    img.addEventListener('error',()=>tile.classList.add('failed'),{once:true});
+    img.src=url;
+    if(img.complete&&img.naturalWidth)tile.classList.add('loaded');
   }
+  let imageObserver=null;
+  if('IntersectionObserver' in window){
+    imageObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{if(entry.isIntersecting){imageObserver.unobserve(entry.target);loadImage(entry.target);}});
+    },{rootMargin:'200px 0px'});
+  }
+  function addBatch(){
+    const end=Math.min(next+18,sources.length);
+    for(;next<end;next++){
+      const index=next,button=document.createElement('button');
+      button.type='button';
+      button.className='photo';
+      button.setAttribute('aria-label','View Pro photo '+(index+1));
+      const dots=document.createElement('span');
+      dots.className='loading-dots';
+      dots.setAttribute('aria-hidden','true');
+      dots.innerHTML='<i></i><i></i><i></i>';
+      const img=document.createElement('img');
+      img.alt='Bluia Sisters Pro photo '+(index+1);
+      img.dataset.src=sources[index];
+      img.loading='lazy';
+      img.decoding='async';
+      button.append(dots,img);
+      button.addEventListener('click',()=>{
+        previous=button;
+        enlarged.src=sources[index];
+        enlarged.alt=img.alt;
+        dialog.showModal();
+        close.focus();
+      });
+      gallery.append(button);
+      if(imageObserver)imageObserver.observe(img);
+      else loadImage(img);
+    }
+    if(next>=sources.length){more.hidden=true;if(batchObserver)batchObserver.disconnect();}
+  }
+  addBatch();
+  if(next<sources.length){
+    if('IntersectionObserver' in window){
+      batchObserver=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting))addBatch();
+      },{rootMargin:'350px 0px'});
+      batchObserver.observe(more);
+    }else{
+      const check=()=>{if(more.getBoundingClientRect().top<innerHeight+350)addBatch();};
+      addEventListener('scroll',check,{passive:true});
+      addEventListener('resize',check,{passive:true});
+      check();
+    }
+  }
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+  dialog.addEventListener('close',()=>{enlarged.removeAttribute('src');if(previous)previous.focus();});
 })();
 </script>
 </body>
