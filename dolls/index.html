@@ -14,8 +14,8 @@
 :root{color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 html,body{margin:0;min-width:0;background:#fff;color:#161616}
 body{min-height:100dvh}
-header{height:64px;display:grid;place-items:center;border-bottom:1px solid #eee;background:#fff}
-h1{font-size:clamp(20px,4vw,27px);font-weight:780;letter-spacing:-.7px;margin:0}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(12px,3vw,26px);border-bottom:1px solid #eee;background:#fff}
+h1{font-size:clamp(19px,4vw,27px);font-weight:780;letter-spacing:-.7px;margin:0;text-align:left}.membership-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;min-height:36px;padding:8px 13px;border:0;border-radius:9px;background:#156bd1;color:#fff;font-size:12px;font-weight:800;cursor:pointer}.membership-trigger svg{width:17px;height:17px}.membership-trigger:hover{background:#075ab9}@media(max-width:600px){.membership-trigger{min-height:33px;padding:7px 10px;font-size:11px}.membership-trigger svg{width:15px;height:15px}}
 main{width:min(100%,1080px);margin:0 auto}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0;padding:3px}
 .doll-item{min-width:0;background:#fff}
@@ -28,6 +28,23 @@ main{width:min(100%,1080px);margin:0 auto}
 .doll img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .2s ease}
 @media(hover:hover){.doll:hover img{transform:scale(1.035)}}
 .doll:focus-visible{outline:3px solid #347ac5;outline-offset:-3px}
+
+.membership-dialog{width:min(450px,calc(100vw - 24px));max-width:450px;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid #d5e5f7;border-radius:16px;background:#fff;color:#1b3249;box-shadow:0 20px 70px #0005;overflow:auto}
+.membership-dialog::backdrop{background:#0b1c2ab8}
+.membership-content{position:relative;padding:26px 23px 23px;text-align:center}
+.membership-close{position:absolute;right:9px;top:9px;width:33px;height:33px;border:0;border-radius:50%;background:#eef5fb;color:#254561;font-size:24px;line-height:1;cursor:pointer}
+.membership-icon{display:inline-flex;align-items:center;justify-content:center;width:47px;height:47px;border-radius:14px;background:#e9f4ff;color:#1768c3}
+.membership-icon svg{width:25px;height:25px}
+.membership-dialog h2{margin:11px 0 5px;color:#153f75;font-size:22px;line-height:1.2}
+.membership-price{margin:0;color:#156bd1;font-size:25px;font-weight:850}
+.membership-price small{font-size:12px;font-weight:500;color:#68849b}
+.membership-lead{margin:10px auto 15px;max-width:365px;color:#47657d;font-size:13px;line-height:1.6}
+.membership-steps{text-align:left;margin:0;padding:13px 15px 13px 33px;border-radius:10px;background:#f0f7ff;color:#345874;font-size:12px;line-height:1.65}
+.membership-steps li+li{margin-top:7px}
+.membership-steps a{color:#0e67bd;overflow-wrap:anywhere}
+.membership-pay{display:block;width:100%;margin-top:16px;padding:12px 10px;border-radius:10px;background:#156ed4;color:#fff;text-decoration:none;font-size:13px;font-weight:800}
+.membership-pay:hover{background:#0759b1}
+.membership-foot{font-size:10px;color:#8195a6;margin:11px 0 0}
 .album-dialog{width:min(440px,calc(100vw - 24px));max-width:440px;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid #d9e8f7;border-radius:15px;background:#fff;color:#192f45;box-shadow:0 20px 70px #0005}
 .album-dialog::backdrop{background:#0b1c2aaf}
 .album-content{position:relative;padding:26px 22px 22px;text-align:center}
@@ -53,7 +70,7 @@ footer{text-align:center;padding:22px 10px;color:#969696;font-size:11px}
 </style>
 </head>
 <body>
-<header><h1>Bluia Sisters</h1></header>
+<header><h1>Bluia Sisters</h1><button class="membership-trigger" id="membership-open" type="button" aria-haspopup="dialog" aria-controls="membership-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 21h14"/></svg> Subscribe</button></header>
 <main><section class="gallery" aria-label="Bluia Sisters dolls photo gallery">
 <article class="doll-item"><button class="doll" type="button" data-index="0" aria-label="View doll photo 1"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true" alt="Bluia Sisters doll 1" fetchpriority="high" decoding="async"></button><div class="doll-actions"><span class="doll-code">Code: BLD-001</span><button class="album-trigger" type="button" data-album="0" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
 <article class="doll-item"><button class="doll" type="button" data-index="1" aria-label="View doll photo 2"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/345FA964-E24B-4105-AF88-1EBEF0A2B406.png?download=true" alt="Bluia Sisters doll 2" fetchpriority="high" decoding="async"></button><div class="doll-actions"><span class="doll-code">Code: BLD-002</span><button class="album-trigger" type="button" data-album="1" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
@@ -96,8 +113,32 @@ footer{text-align:center;padding:22px 10px;color:#969696;font-size:11px}
     <p class="album-disclaimer">Stripe payment link coming soon. This button opens your email app; it does not process a payment or send the email automatically.</p>
   </div>
 </dialog>
+<dialog id="membership-dialog" class="membership-dialog" aria-labelledby="membership-title">
+  <div class="membership-content">
+    <button class="membership-close" id="membership-close" type="button" aria-label="Close membership details">×</button>
+    <div class="membership-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 21h14"/></svg></div>
+    <h2 id="membership-title">Bluia Sisters Pro</h2>
+    <p class="membership-price">$10 <small>/ month</small></p>
+    <p class="membership-lead">View many more Bluia Sisters by subscribing to the Bluia membership. Discover new Bluia Sisters every day and enjoy exclusive Pro photos and content.</p>
+    <ol class="membership-steps">
+      <li>Subscribe for <strong>$10/month</strong> using the Stripe payment button below.</li>
+      <li>Use an email address you can access during checkout.</li>
+      <li>After payment, email <a href="mailto:vbluia@outlook.com?subject=Bluia%20Sisters%20Pro%20URL">vbluia@outlook.com</a> from <strong>the same email address you paid with</strong> and ask for your <strong>Pro URL</strong>.</li>
+      <li>After payment verification, we'll email your private Pro URL and WhatsApp contact information. Please check your inbox and spam folder.</li>
+    </ol>
+    <a class="membership-pay" href="https://buy.stripe.com/8x23cnbA49TM1yFgrRbAs06" target="_blank" rel="noopener noreferrer">Subscribe &amp; Pay $10/month</a>
+    <p class="membership-foot">Secure checkout via Stripe · Pro access sent by email after verification</p>
+  </div>
+</dialog>
 <script>
 (() => {
+  const membershipDialog=document.getElementById('membership-dialog');
+  const membershipOpen=document.getElementById('membership-open');
+  const membershipClose=document.getElementById('membership-close');
+  membershipOpen.addEventListener('click',()=>membershipDialog.showModal());
+  membershipClose.addEventListener('click',()=>membershipDialog.close());
+  membershipDialog.addEventListener('click',event=>{if(event.target===membershipDialog)membershipDialog.close();});
+  membershipDialog.addEventListener('close',()=>membershipOpen.focus());
 
   const albumDialog=document.getElementById('album-dialog');
   const albumClose=document.getElementById('album-close');
