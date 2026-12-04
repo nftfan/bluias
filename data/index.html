@@ -1,89 +1,85 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#eaf4ff">
-<title>Bluia Sisters | Private Signups</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:#153657;font:14px/1.5 Inter,Arial,sans-serif}
-header{background:linear-gradient(105deg,#114f98,#318bea);color:#fff;padding:19px max(16px,calc((100vw - 1060px)/2));box-shadow:0 3px 15px #1a5b9325}
-h1{font-size:clamp(20px,4vw,27px);margin:0;letter-spacing:-.6px}header p{font-size:12px;margin:3px 0 0;color:#d7eaff}
-main{width:min(1060px,100%);margin:22px auto;padding:0 14px}
-.panel{padding:19px;border:1px solid #d6e5f4;border-radius:16px;background:#fff;box-shadow:0 7px 25px #1c60900c}
-.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-h2{font-size:18px;margin:0 0 7px}p{margin:5px 0;color:#53708a}
-button{border:0;border-radius:9px;padding:10px 15px;background:#1874cb;color:#fff;font-weight:750;font-size:12px;cursor:pointer}
-button:hover{background:#0d5aa9}button:disabled{opacity:.5;cursor:default}
-button.secondary{color:#145994;background:#e6f2fd}button.secondary:hover{background:#d6e9fa}
-button.danger{color:#a03946;background:#ffeff1}
-.actions{display:flex;gap:8px;align-items:center}
-#auth-user{color:#4d748e;font-size:12px}
-#status{margin-top:12px;font-size:12px;color:#496b83}#status.error{color:#ba2941}#status.success{color:#168057}
-#data-panel{display:none;margin-top:16px}#data-panel.visible{display:block}
-.stats{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
-#count{font-size:13px;font-weight:800}
-input{max-width:290px;width:100%;border:1px solid #cde0f0;border-radius:9px;padding:10px 12px;font:inherit}
-.table-wrap{width:100%;overflow-x:auto;border:1px solid #e0eaf2;border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:500px;text-align:left}
-th,td{padding:12px 13px;border-bottom:1px solid #ecf1f5;font-size:12px}
-th{background:#f3f8fd;color:#416888;font-weight:850}td{word-break:break-word}
-tr:last-child td{border-bottom:0}
-.empty{text-align:center;color:#71869a;padding:20px}
-footer{text-align:center;padding:20px;color:#879caf;font-size:11px}
-@media(max-width:550px){.panel{padding:14px}input{max-width:100%}.stats{align-items:stretch;flex-direction:column}.controls{align-items:stretch}}
-</style></head>
-<body><header><h1>Bluia Sisters · Private Data</h1><p>Close Friends signup submissions</p></header>
-<main><section class="panel" aria-labelledby="access-title">
-<div class="controls"><div><h2 id="access-title">Admin access</h2><p id="auth-user">Sign in with an authorized Firebase account.</p></div><div class="actions"><button id="login">Sign in with Google</button><button id="logout" class="secondary" hidden>Sign out</button></div></div>
-<p id="status" role="status" aria-live="polite">No customer information is displayed unless Firebase grants your account read permission.</p>
-</section>
-<section class="panel" id="data-panel" aria-label="Signup records">
-<div class="stats"><strong id="count">0 signups</strong><input id="search" type="search" placeholder="Search username or email" aria-label="Search signups"><div class="actions"><button id="refresh" class="secondary">Refresh</button><button id="csv" class="secondary">Export CSV</button></div></div>
-<div class="table-wrap"><table><thead><tr><th>#</th><th>Instagram username</th><th>Payment email</th></tr></thead><tbody id="records"><tr><td class="empty" colspan="3">No records loaded</td></tr></tbody></table></div>
-</section></main>
-<footer>© 2026 Bluia Sisters. Private admin dashboard.</footer>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bluia Sisters · Firebase Submissions Viewer</title>
+  <style>
+    :root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#233248;background:#f5f7fc}
+    *{box-sizing:border-box}body{margin:0}header{background:#ffffff;border-bottom:1px solid #e4e9f2;padding:24px max(20px,calc((100vw - 1000px)/2))}
+    h1{margin:0;font-size:26px;letter-spacing:-.7px}header p{margin:6px 0 0;color:#6b7587;font-size:13px}
+    main{max-width:1000px;margin:26px auto;padding:0 20px}.card{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:22px;box-shadow:0 7px 25px #293e5710}
+    .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:16px}
+    .count{font-weight:750;font-size:18px}.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:9px;padding:11px 15px;background:#3258bb;color:#fff;font-weight:650;cursor:pointer}
+    button.alt{background:#ecf0fb;color:#2852aa}button:disabled{opacity:.5;cursor:default}
+    input{padding:10px 12px;border:1px solid #d5dfec;border-radius:9px;min-width:215px;max-width:100%;font-size:14px}
+    #status{padding:11px 14px;border-radius:9px;background:#eef4ff;color:#2d548f;margin-bottom:15px;font-size:13px;overflow-wrap:anywhere}
+    #status.error{background:#fff0f0;color:#a52d38}#status.success{background:#ecf9ef;color:#23613b}
+    .scroll{overflow-x:auto;border:1px solid #e6ecf3;border-radius:10px}table{width:100%;border-collapse:collapse;min-width:540px;text-align:left}
+    th,td{padding:13px 15px;border-bottom:1px solid #e9edf4;font-size:13px}th{background:#f7f9fd;color:#5a667c}tr:last-child td{border-bottom:0}td{word-break:break-word}
+    .empty{text-align:center;color:#718096;padding:28px}footer{margin:19px auto;text-align:center;color:#8691a3;font-size:12px}
+    @media(max-width:600px){h1{font-size:22px}.card{padding:15px}.toolbar{align-items:stretch}.actions{width:100%}input{width:100%}}
+  </style>
+</head>
+<body>
+  <header><h1>Bluia Sisters · Submissions</h1><p>Firebase Realtime Database · closeFriendsSignups</p></header>
+  <main><section class="card">
+    <div class="toolbar"><div id="count" class="count">Loading submissions…</div>
+      <div class="actions"><input id="search" type="search" placeholder="Search username or email" aria-label="Search submissions"><button id="refresh" type="button">Refresh</button><button id="export" class="alt" type="button" disabled>Export CSV</button></div>
+    </div>
+    <div id="status" role="status" aria-live="polite">Connecting to Firebase…</div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Instagram username</th><th>Payment email</th></tr></thead><tbody id="rows"><tr><td class="empty" colspan="3">Loading…</td></tr></tbody></table></div>
+  </section><footer>© 2026 Bluia Sisters · Keep this file private</footer></main>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getDatabase,ref,get} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f",measurementId:"G-S46CHYYQT7"};
-const app=initializeApp(config),auth=getAuth(app),db=getDatabase(app);
-const el=id=>document.getElementById(id);
-let all=[],authorized=false;
-function status(message,error=false){el('status').textContent=message;el('status').className=error?'error':'success';}
-function render(){
- const search=el('search').value.trim().toLowerCase();
- const found=all.filter(x=>x.username.toLowerCase().includes(search)||x.email.toLowerCase().includes(search));
- el('records').replaceChildren();
- el('count').textContent=search?found.length+' matching of '+all.length+' signups':all.length+' signups';
- if(!found.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.className='empty';td.textContent='No matching records';tr.append(td);el('records').append(tr);return;}
- found.forEach((v,i)=>{const tr=document.createElement('tr');[String(i+1),v.username,v.email].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});el('records').append(tr);});
-}
-async function load(){
- if(!auth.currentUser)return;
- authorized=false;all=[];el('data-panel').classList.remove('visible');
- status('Checking your Firebase database access…');
- try{
-  const snapshot=await get(ref(db,'closeFriendsSignups'));
-  all=[];
-  if(snapshot.exists())snapshot.forEach(child=>{const v=child.val();if(!v||typeof v!=='object')return;all.push({username:String(v.instagramUsername||''),email:String(v.paymentEmail||'')});});
-  all.reverse();
-  authorized=true;el('data-panel').classList.add('visible');render();status('Authorized. Records loaded from Firebase.');
- }catch(e){status(e.code==='PERMISSION_DENIED'?'Access denied. Your Firebase database rules must allow only your admin UID to read closeFriendsSignups.':('Unable to load records: '+(e.message||'Unknown error')),true);}
-}
-el('login').addEventListener('click',async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){status('Sign-in failed: '+(e.message||'Please try again'),true);}});
-el('logout').addEventListener('click',()=>signOut(auth).catch(e=>status(e.message,true)));
-el('refresh').addEventListener('click',load);
-el('search').addEventListener('input',render);
-el('csv').addEventListener('click',()=>{
- if(!authorized)return;
- const q=v=>'"'+String(v).replaceAll('"','""')+'"';
- const contents=[['Instagram Username','Payment Email'],...all.map(x=>[x.username,x.email])].map(row=>row.map(q).join(',')).join('\r\n');
- const blob=new Blob(['\uFEFF'+contents],{type:'text/csv;charset=utf-8'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='bluia-close-friends-signups.csv';a.click();URL.revokeObjectURL(url);
-});
-onAuthStateChanged(auth,user=>{
- all=[];authorized=false;el('data-panel').classList.remove('visible');
- el('login').hidden=!!user;el('logout').hidden=!user;
- el('auth-user').textContent=user?'Signed in: '+(user.email||user.uid):'Sign in with an authorized Firebase account.';
- if(user)load();else status('Sign in to request access to the private signup list.');
-});
-</script></body></html>
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+  import { getDatabase, ref, get } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
+  const firebaseConfig = {
+    apiKey: 'AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU',
+    authDomain: 'jacobflyer-8c49c.firebaseapp.com',
+    databaseURL: 'https://jacobflyer-8c49c-default-rtdb.firebaseio.com',
+    projectId: 'jacobflyer-8c49c',
+    storageBucket: 'jacobflyer-8c49c.firebasestorage.app',
+    messagingSenderId: '599616508590',
+    appId: '1:599616508590:web:0dd3c27564668a6a30133f',
+    measurementId: 'G-S46CHYYQT7'
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const $ = id => document.getElementById(id);
+  let submissions=[];
+  function show(message,type='') { $('status').className=type; $('status').textContent=message; }
+  function render(){
+    const query=$('search').value.toLowerCase().trim();
+    const filtered=submissions.filter(x=>x.username.toLowerCase().includes(query)||x.email.toLowerCase().includes(query));
+    $('count').textContent=query?filtered.length+' of '+submissions.length+' submissions':submissions.length+' submissions';
+    $('rows').replaceChildren();
+    if(!filtered.length){const tr=document.createElement('tr'),td=document.createElement('td');td.className='empty';td.colSpan=3;td.textContent=submissions.length?'No matching submissions':'No submissions found';tr.append(td);$('rows').append(tr);return;}
+    filtered.forEach((v,i)=>{const tr=document.createElement('tr');[i+1,v.username,v.email].forEach(value=>{const td=document.createElement('td');td.textContent=String(value);tr.append(td);});$('rows').append(tr);});
+  }
+  async function load(){
+    $('refresh').disabled=true;show('Loading live submissions from Firebase…');
+    try{
+      const snap=await get(ref(db,'closeFriendsSignups'));
+      const entries=[];
+      if(snap.exists())snap.forEach(child=>{const v=child.val();if(v&&typeof v==='object')entries.push({username:String(v.instagramUsername??''),email:String(v.paymentEmail??'')});});
+      submissions=entries.reverse();
+      $('export').disabled=!submissions.length;
+      show('Connected to Firebase. Data loaded successfully.','success');
+    }catch(error){
+      submissions=[];$('export').disabled=true;
+      const raw=String(error.code||error.message||error);
+      show(/permission.denied|permission_denied/i.test(raw)?'Firebase blocked the read (PERMISSION_DENIED). This viewer cannot access records until your database security rules authorize it.':'Unable to retrieve records: '+raw,'error');
+    }finally{$('refresh').disabled=false;render();}
+  }
+  $('search').addEventListener('input',render);
+  $('refresh').addEventListener('click',load);
+  $('export').addEventListener('click',()=>{
+    const escapeCell=v=>'"'+String(v).replaceAll('"','""')+'"';
+    const csv=[['Instagram username','Payment email'],...submissions.map(v=>[v.username,v.email])].map(r=>r.map(escapeCell).join(',')).join('\r\n');
+    const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='bluia-signups.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  });
+  load();
+</script>
+</body></html>
