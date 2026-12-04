@@ -1,59 +1,75 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff5fa"><meta name="description" content="Join Bluia Sisters on Instagram Close Friends for $5/month.">
-<title>Bluia Sisters | Instagram Close Friends</title>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0d"><meta name="description" content="Bluia Sisters Close Friends: private Instagram photos, exclusive videos and behind-the-scenes access for $5 per month.">
 <link rel="canonical" href="https://www.bluias.com/">
+<title>Bluia Sisters — Close Friends</title>
 <style>
-:root{color-scheme:light;--pink:#b63578;--ink:#392737;--muted:#756271}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(#fff0f8,#fffafd 55%,#fff);color:var(--ink);font:14px/1.5 Inter,Arial,sans-serif}
-main{width:min(590px,100%);margin:auto;padding:16px 14px 20px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}header strong{font-size:20px;letter-spacing:-.7px;color:#963266}header span{font-size:10px;font-weight:800;color:#b55489}
-.brand-with-icon{display:flex;align-items:center;gap:9px;min-width:0}
-.closefriends-icon{width:38px;height:38px;object-fit:contain;flex:none;border-radius:10px;background:#fff;box-shadow:0 2px 9px #b6357814}
-@media(max-width:390px){.brand-with-icon{gap:7px}.closefriends-icon{width:32px;height:32px}header strong{font-size:18px}header span{font-size:9px}}
-.hero,.panel{background:#fff;border:1px solid #efdbe6;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #9d356b12}
-.hero img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:#fce5f1}
-.hero-copy{padding:21px;text-align:center}.kicker{color:#b63578;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0}
-h1{font-size:clamp(27px,6.6vw,36px);line-height:1.13;letter-spacing:-1px;margin:9px 0}
-.intro{color:var(--muted);max-width:400px;margin:0 auto;font-size:13px}.price{color:var(--pink);font-weight:850;font-size:30px;margin:13px 0}
-.price small{color:#927e8d;font-size:13px;font-weight:500}
-.btn{display:flex;align-items:center;justify-content:center;min-height:45px;padding:10px 12px;width:100%;border:0;border-radius:11px;background:linear-gradient(110deg,#c34688,#a72e70);color:white;text-decoration:none;text-align:center;font-size:13px;font-weight:800;cursor:pointer}
-.btn:disabled{opacity:.6;cursor:wait}.hint{font-size:10px;color:#988593;margin:10px 0 0}
-.panel{padding:20px;margin-top:15px}h2{text-align:center;font-size:20px;letter-spacing:-.5px;margin:0 0 15px}
+:root{color-scheme:dark;--bg:#090a0d;--surface:#121418;--surface2:#191b20;--line:#2c2d33;--text:#f5f4f3;--muted:#a19fa7;--pink:#ef92bf;--accent:#e7a4c7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.65 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input{font:inherit}button,a{touch-action:manipulation}
+.shell{max-width:660px;margin:0 auto;padding:0 20px}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}
+.identity{display:flex;align-items:center;gap:11px;text-decoration:none}.identity img{width:33px;height:33px;object-fit:contain;background:#fff;border-radius:9px;padding:3px}
+.identity strong{font-size:15px;letter-spacing:-.4px;font-weight:720}.nav-note{font-size:9px;color:#c5b5c3;letter-spacing:1.6px;font-weight:750;text-transform:uppercase;white-space:nowrap}
+.top{padding:42px 0 25px}.eyebrow{font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:750;color:var(--pink);margin:0 0 13px}
+h1{font-size:clamp(29px,5.8vw,42px);line-height:1.18;letter-spacing:-1.6px;font-weight:650;margin:0 0 15px;max-width:580px}
+.lead{font-size:12px;line-height:1.85;color:#b5b1b8;max-width:540px;margin:0}
+.photo{margin:0;border:1px solid var(--line);border-radius:15px;background:#141316;overflow:hidden}
+.photo img{display:block;width:100%;height:auto;object-fit:contain}
+.photo figcaption{padding:11px 15px;background:#141419;color:#a49ea6;font-size:9px;text-transform:uppercase;letter-spacing:1.4px}
+.offer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:23px 0 27px;border-bottom:1px solid var(--line)}
+.offer .price{font-size:27px;font-weight:680;letter-spacing:-.9px;line-height:1.05}.offer .price span{color:var(--muted);font-size:11px;letter-spacing:0;font-weight:450}
+.offer .label{font-size:10px;color:var(--muted);margin:7px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:11px 22px;background:#f1d0e0;color:#181218;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.1px;border-radius:7px;border:0;cursor:pointer;transition:background .15s,transform .15s;white-space:nowrap}
+.btn:hover{background:#fff1f7;transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.section{padding:31px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:baseline;gap:10px;justify-content:space-between;margin-bottom:16px}
+h2{font-size:17px;font-weight:670;letter-spacing:-.5px;line-height:1.3;margin:0}
+.section-index{font-size:9px;letter-spacing:1.3px;color:#7e7b83}
 .benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.benefit{padding:13px 7px;min-height:76px;border-radius:12px;background:#fff2f8;display:grid;place-items:center;gap:3px;text-align:center;color:#634a5d;font-size:11px;font-weight:700}
-.benefit i{font-style:normal;font-size:21px}
-.steps{padding-left:22px;margin:0 0 14px;color:#665263;font-size:12px;line-height:1.8}
-label{display:block;font-weight:750;font-size:12px;margin:10px 0 5px}
-input{display:block;width:100%;height:44px;border:1px solid #e8c9d9;border-radius:10px;background:#fff;color:#332232;font:inherit;padding:10px 12px}
-input:focus{outline:2px solid #d88bb5;outline-offset:1px}
-#save{margin-top:16px}#status{min-height:18px;font-size:12px;margin:9px 0 0;color:#7a5871}#status.success{color:#18774c}#status.error{color:#b51d51}
-footer{text-align:center;font-size:11px;color:#9e8996;padding:20px 0 6px}
-@media(max-width:390px){.hero-copy,.panel{padding:16px}}
+.benefit{background:var(--surface);border:1px solid #25262c;border-radius:10px;padding:17px 15px;min-height:98px}
+.benefit .symbol{font-size:19px;display:block;margin-bottom:8px;line-height:1}
+.benefit strong{display:block;font-size:11px;font-weight:650;letter-spacing:.05px}.benefit p{margin:4px 0 0;font-size:10px;color:var(--muted);line-height:1.6}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:14px;align-items:flex-start;font-size:11px;color:#b7b4bc;line-height:1.7}.steps .num{display:grid;place-items:center;flex:none;width:25px;height:25px;border:1px solid #48434d;border-radius:50%;font-size:10px;color:#efcadd}.steps strong{color:var(--text);font-weight:650}
+.form-box{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:20px;margin-top:18px}
+.form-box h3{margin:0 0 4px;font-size:13px;font-weight:700}.form-box .desc{font-size:10px;color:var(--muted);margin:0 0 17px}
+label{display:block;font-size:10px;font-weight:650;color:#d9d4db;margin:0 0 7px}
+.field{margin-bottom:15px}input{display:block;width:100%;height:43px;background:#0d0e12;border:1px solid #36353c;color:var(--text);border-radius:7px;padding:10px 12px;font-size:12px;outline:0}
+input::placeholder{color:#77747c}input:focus{border-color:var(--pink);box-shadow:0 0 0 2px #ef92bf17}
+.form-box .btn{width:100%}#status{min-height:17px;font-size:11px;color:#b9afb8;margin:10px 0 0}#status.success{color:#8de1b5}#status.error{color:#ff9da8}
+.fine{font-size:10px;color:#8f8b92;line-height:1.75;margin:13px 0 0}
+.footer{padding:25px 0 34px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:10px;color:#85818b}
+@media(min-width:730px){.top{padding-top:52px}.benefits{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:440px){.shell{padding:0 16px}.nav{height:65px}.top{padding:30px 0 21px}.offer{align-items:stretch;flex-direction:column;gap:15px}.offer .btn{width:100%}.benefit{padding:14px 12px}.nav-note{font-size:8px;letter-spacing:.7px}.footer{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style></head>
-<body><main>
-<header><div class="brand-with-icon"><img class="closefriends-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyz2z19CCq-_qWDHvrHw7iZEdKPkOUlA83Ug3d1j_A9A&amp;s" alt="Instagram Close Friends icon" width="38" height="38" decoding="async"><strong>Bluia Sisters</strong></div><span>EXCLUSIVE ACCESS ♡</span></header>
-<section class="hero">
-<img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters">
-<div class="hero-copy"><p class="kicker">Your private invitation ♡</p>
-<h1>Join My Instagram Close Friends</h1>
-<p class="intro">Get closer to Bluia Sisters with private Instagram Close Friends photos, videos and special moments.</p>
-<p class="price">$5 <small>/ month</small></p>
-<a class="btn" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">♡ Subscribe for $5/month</a>
-<p class="hint">After paying, return here and submit your details below.</p></div></section>
-<section class="panel"><h2>Your Close Friends Benefits ♡</h2>
-<div class="benefits"><div class="benefit"><i>💗</i>Private photos</div><div class="benefit"><i>🎬</i>Exclusive videos</div><div class="benefit"><i>🛏️</i>Bedroom photos</div><div class="benefit"><i>💬</i>Chat opportunities</div><div class="benefit"><i>✨</i>Close Friends stories</div><div class="benefit"><i>📷</i>Behind the scenes</div></div></section>
-<section class="panel"><h2>Submit Your Details</h2>
-<ol class="steps"><li>Subscribe with Stripe for $5/month.</li><li>Enter your Instagram username and the email used for payment.</li><li>After payment is checked, you can be added to Close Friends. Access requires an active subscription.</li></ol>
+<body><main class="shell">
+<header class="nav"><a class="identity" href="/" aria-label="Bluia Sisters home"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyz2z19CCq-_qWDHvrHw7iZEdKPkOUlA83Ug3d1j_A9A&amp;s" alt="" width="33" height="33"><strong>Bluia Sisters</strong></a><span class="nav-note">Instagram Close Friends</span></header>
+<section class="top"><p class="eyebrow">A more personal side of Bluia Sisters</p><h1>A little closer.<br>A lot more exclusive.</h1><p class="lead">Step inside my Instagram Close Friends circle for private photos, exclusive videos, candid moments and a more personal look behind the scenes.</p></section>
+<figure class="photo"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters exclusive Close Friends portrait" fetchpriority="high"><figcaption>Private circle · Instagram Close Friends</figcaption></figure>
+<section class="offer"><div><div class="price">$5 <span>/ month</span></div><p class="label">Monthly membership · Secure payment through Stripe</p></div><a class="btn" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Join Close Friends ↗</a></section>
+<section class="section"><div class="section-head"><h2>What you'll get</h2><span class="section-index">01 / THE EXPERIENCE</span></div>
+<div class="benefits">
+<div class="benefit"><span class="symbol">♡</span><strong>Private photos</strong><p>Personal photos shared with my inner circle.</p></div>
+<div class="benefit"><span class="symbol">▶</span><strong>Exclusive videos</strong><p>Video moments you won't see on my public profile.</p></div>
+<div class="benefit"><span class="symbol">✦</span><strong>Bedroom moments</strong><p>Relaxed, personal photos from my everyday life.</p></div>
+<div class="benefit"><span class="symbol">✉</span><strong>Chat opportunities</strong><p>Connect more personally when I'm available.</p></div>
+<div class="benefit"><span class="symbol">◎</span><strong>Close Friends stories</strong><p>Stories shared with my private Instagram list.</p></div>
+<div class="benefit"><span class="symbol">◈</span><strong>Behind the scenes</strong><p>Outfits, daily updates and more of my world.</p></div>
+</div></section>
+<section class="section" id="join"><div class="section-head"><h2>How to join</h2><span class="section-index">02 / GET ACCESS</span></div>
+<ol class="steps"><li><span class="num">1</span><div><strong>Subscribe for $5/month.</strong> Use the secure Stripe payment link above.</div></li><li><span class="num">2</span><div><strong>Send your details.</strong> Enter your Instagram username and the email you used at checkout.</div></li><li><span class="num">3</span><div><strong>Get added to the circle.</strong> Once payment is verified, your Instagram account can be added to Close Friends while your subscription is active.</div></li></ol>
+<div class="form-box"><h3>Already subscribed?</h3><p class="desc">Submit your details so I can match your subscription to your Instagram account.</p>
 <form id="signup">
-<label for="instagram">Instagram username</label><input id="instagram" name="instagram" placeholder="@username" autocomplete="off" maxlength="31" pattern="@?[A-Za-z0-9._]{1,30}" required>
-<label for="email">Email used for payment</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
-<button class="btn" id="save" type="submit">Submit My Details</button>
-<p id="status" role="status" aria-live="polite"></p>
+<div class="field"><label for="instagram">Instagram username</label><input id="instagram" name="instagram" placeholder="@yourusername" autocomplete="off" maxlength="31" pattern="@?[A-Za-z0-9._]{1,30}" required></div>
+<div class="field"><label for="email">Email used for Stripe payment</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required></div>
+<button class="btn" id="save" type="submit">Submit my details →</button><p id="status" role="status" aria-live="polite"></p>
 </form>
-<p class="hint">Your username and email are used to match your subscription and arrange Instagram access. Submitting does not verify a payment or automatically add you to Close Friends.</p>
-</section>
-<footer>© 2026 Bluia Sisters. All rights reserved.</footer>
+<p class="fine">Your details are used to match your subscription and arrange access. Submission does not itself verify payment or automatically add you to Close Friends. Personal replies are subject to availability.</p>
+</div></section>
+<footer class="footer"><span>© 2026 Bluia Sisters. All rights reserved.</span><span>Private moments. Closer connections.</span></footer>
 </main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -73,8 +89,8 @@ const form=document.getElementById("signup"),status=document.getElementById("sta
 form.addEventListener("submit",async e=>{
  e.preventDefault();
  if(!form.reportValidity())return;
- const username=form.instagram.value.trim().replace(/^@/,"");
- const email=form.email.value.trim().toLowerCase();
+ const username=document.getElementById("instagram").value.trim().replace(/^@/,"");
+ const email=document.getElementById("email").value.trim().toLowerCase();
  if(!/^[A-Za-z0-9._]{1,30}$/.test(username)){status.textContent="Enter a valid Instagram username.";status.className="error";return;}
  submit.disabled=true;submit.textContent="Submitting…";status.textContent="Saving your details…";status.className="";
  try{
@@ -83,6 +99,6 @@ form.addEventListener("submit",async e=>{
  }catch(error){
    status.textContent="Could not save your details. Please try again or contact us.";status.className="error";
    console.error("Firebase signup failed:",error.code||error.message);
- }finally{submit.disabled=false;submit.textContent="Submit My Details";}
+ }finally{submit.disabled=false;submit.textContent="Submit my details →";}
 });
 </script></body></html>
