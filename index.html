@@ -16,6 +16,14 @@ header{height:64px;display:flex;align-items:center}
 .icons img{width:36px;height:36px;object-fit:contain;background:#fff;padding:2px;border-radius:9px}
 .insta{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:linear-gradient(140deg,#833ab4,#fd1d1d 60%,#fcb045);color:#fff}
 .insta svg{width:25px;height:25px}
+/* Slow, endlessly alternating Close Friends / Instagram icon positions */
+.icons img,.icons .insta{flex:0 0 36px;will-change:transform}
+.icons img{animation:swap-right 8s ease-in-out infinite;position:relative;z-index:2}
+.icons .insta{animation:swap-left 8s ease-in-out infinite;position:relative;z-index:1}
+@keyframes swap-right{0%,14%{transform:translateX(0)}40%,60%{transform:translateX(44px)}86%,100%{transform:translateX(0)}}
+@keyframes swap-left{0%,14%{transform:translateX(0)}40%,60%{transform:translateX(-44px)}86%,100%{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.icons img,.icons .insta{animation:none;will-change:auto}}
+
 .bubble{position:relative;background:#1a1b20;border:1px solid #383239;color:#f5eaf0;border-radius:17px;padding:17px 18px;font-size:14px;font-weight:550;line-height:1.55;text-align:center;margin:0 0 23px;box-shadow:0 8px 26px #0005}
 .bubble:after{content:"";position:absolute;top:-7px;left:calc(50% - 7px);width:12px;height:12px;transform:rotate(45deg);background:#1a1b20;border-top:1px solid #383239;border-left:1px solid #383239}
 .price{font-size:23px;font-weight:750;line-height:1.1;margin:0 0 12px}.price small{font-size:11px;color:#aca3ac;font-weight:450}
