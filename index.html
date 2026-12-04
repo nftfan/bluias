@@ -8,6 +8,9 @@
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(#fff0f8,#fffafd 55%,#fff);color:var(--ink);font:14px/1.5 Inter,Arial,sans-serif}
 main{width:min(590px,100%);margin:auto;padding:16px 14px 20px}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}header strong{font-size:20px;letter-spacing:-.7px;color:#963266}header span{font-size:10px;font-weight:800;color:#b55489}
+.brand-with-icon{display:flex;align-items:center;gap:9px;min-width:0}
+.closefriends-icon{width:38px;height:38px;object-fit:contain;flex:none;border-radius:10px;background:#fff;box-shadow:0 2px 9px #b6357814}
+@media(max-width:390px){.brand-with-icon{gap:7px}.closefriends-icon{width:32px;height:32px}header strong{font-size:18px}header span{font-size:9px}}
 .hero,.panel{background:#fff;border:1px solid #efdbe6;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #9d356b12}
 .hero img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:#fce5f1}
 .hero-copy{padding:21px;text-align:center}.kicker{color:#b63578;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0}
@@ -29,7 +32,7 @@ footer{text-align:center;font-size:11px;color:#9e8996;padding:20px 0 6px}
 @media(max-width:390px){.hero-copy,.panel{padding:16px}}
 </style></head>
 <body><main>
-<header><strong>Bluia Sisters</strong><span>EXCLUSIVE ACCESS ♡</span></header>
+<header><div class="brand-with-icon"><img class="closefriends-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyz2z19CCq-_qWDHvrHw7iZEdKPkOUlA83Ug3d1j_A9A&amp;s" alt="Instagram Close Friends icon" width="38" height="38" decoding="async"><strong>Bluia Sisters</strong></div><span>EXCLUSIVE ACCESS ♡</span></header>
 <section class="hero">
 <img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters">
 <div class="hero-copy"><p class="kicker">Your private invitation ♡</p>
