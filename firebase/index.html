@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff5fa"><meta name="description" content="Join Bluia Sisters on Instagram Close Friends for $5/month.">
+<title>Bluia Sisters | Instagram Close Friends</title>
+<style>
+:root{color-scheme:light;--pink:#b63578;--ink:#392737;--muted:#756271}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#fff0f8,#fffafd 55%,#fff);color:var(--ink);font:14px/1.5 Inter,Arial,sans-serif}
+main{width:min(590px,100%);margin:auto;padding:16px 14px 20px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}header strong{font-size:20px;letter-spacing:-.7px;color:#963266}header span{font-size:10px;font-weight:800;color:#b55489}
+.hero,.panel{background:#fff;border:1px solid #efdbe6;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #9d356b12}
+.hero img{display:block;width:100%;height:clamp(210px,52vw,310px);object-fit:cover;object-position:center 25%;background:#fce5f1}
+.hero-copy{padding:21px;text-align:center}.kicker{color:#b63578;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0}
+h1{font-size:clamp(27px,6.6vw,36px);line-height:1.13;letter-spacing:-1px;margin:9px 0}
+.intro{color:var(--muted);max-width:400px;margin:0 auto;font-size:13px}.price{color:var(--pink);font-weight:850;font-size:30px;margin:13px 0}
+.price small{color:#927e8d;font-size:13px;font-weight:500}
+.btn{display:flex;align-items:center;justify-content:center;min-height:45px;padding:10px 12px;width:100%;border:0;border-radius:11px;background:linear-gradient(110deg,#c34688,#a72e70);color:white;text-decoration:none;text-align:center;font-size:13px;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}.hint{font-size:10px;color:#988593;margin:10px 0 0}
+.panel{padding:20px;margin-top:15px}h2{text-align:center;font-size:20px;letter-spacing:-.5px;margin:0 0 15px}
+.benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.benefit{padding:13px 7px;min-height:76px;border-radius:12px;background:#fff2f8;display:grid;place-items:center;gap:3px;text-align:center;color:#634a5d;font-size:11px;font-weight:700}
+.benefit i{font-style:normal;font-size:21px}
+.steps{padding-left:22px;margin:0 0 14px;color:#665263;font-size:12px;line-height:1.8}
+label{display:block;font-weight:750;font-size:12px;margin:10px 0 5px}
+input{display:block;width:100%;height:44px;border:1px solid #e8c9d9;border-radius:10px;background:#fff;color:#332232;font:inherit;padding:10px 12px}
+input:focus{outline:2px solid #d88bb5;outline-offset:1px}
+#save{margin-top:16px}#status{min-height:18px;font-size:12px;margin:9px 0 0;color:#7a5871}#status.success{color:#18774c}#status.error{color:#b51d51}
+footer{text-align:center;font-size:11px;color:#9e8996;padding:20px 0 6px}
+@media(max-width:390px){.hero-copy,.panel{padding:16px}}
+</style></head>
+<body><main>
+<header><strong>Bluia Sisters</strong><span>EXCLUSIVE ACCESS ♡</span></header>
+<section class="hero">
+<img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters">
+<div class="hero-copy"><p class="kicker">Your private invitation ♡</p>
+<h1>Join My Instagram Close Friends</h1>
+<p class="intro">Get closer to Bluia Sisters with private Instagram Close Friends photos, videos and special moments.</p>
+<p class="price">$5 <small>/ month</small></p>
+<a class="btn" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">♡ Subscribe for $5/month</a>
+<p class="hint">After paying, return here and submit your details below.</p></div></section>
+<section class="panel"><h2>Your Close Friends Benefits ♡</h2>
+<div class="benefits"><div class="benefit"><i>💗</i>Private photos</div><div class="benefit"><i>🎬</i>Exclusive videos</div><div class="benefit"><i>🛏️</i>Bedroom photos</div><div class="benefit"><i>💬</i>Chat opportunities</div><div class="benefit"><i>✨</i>Close Friends stories</div><div class="benefit"><i>📷</i>Behind the scenes</div></div></section>
+<section class="panel"><h2>Submit Your Details</h2>
+<ol class="steps"><li>Subscribe with Stripe for $5/month.</li><li>Enter your Instagram username and the email used for payment.</li><li>After payment is checked, you can be added to Close Friends. Access requires an active subscription.</li></ol>
+<form id="signup">
+<label for="instagram">Instagram username</label><input id="instagram" name="instagram" placeholder="@username" autocomplete="off" maxlength="31" pattern="@?[A-Za-z0-9._]{1,30}" required>
+<label for="email">Email used for payment</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
+<button class="btn" id="save" type="submit">Submit My Details</button>
+<p id="status" role="status" aria-live="polite"></p>
+</form>
+<p class="hint">Your username and email are used to match your subscription and arrange Instagram access. Submitting does not verify a payment or automatically add you to Close Friends.</p>
+</section>
+<footer>© 2026 Bluia Sisters. All rights reserved.</footer>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getDatabase,ref,push} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+const firebaseConfig={
+apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",
+authDomain:"jacobflyer-8c49c.firebaseapp.com",
+databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",
+projectId:"jacobflyer-8c49c",
+storageBucket:"jacobflyer-8c49c.firebasestorage.app",
+messagingSenderId:"599616508590",
+appId:"1:599616508590:web:0dd3c27564668a6a30133f",
+measurementId:"G-S46CHYYQT7"
+};
+const db=getDatabase(initializeApp(firebaseConfig));
+const form=document.getElementById("signup"),status=document.getElementById("status"),submit=document.getElementById("save");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ const username=form.instagram.value.trim().replace(/^@/,"");
+ const email=form.email.value.trim().toLowerCase();
+ if(!/^[A-Za-z0-9._]{1,30}$/.test(username)){status.textContent="Enter a valid Instagram username.";status.className="error";return;}
+ submit.disabled=true;submit.textContent="Submitting…";status.textContent="Saving your details…";status.className="";
+ try{
+   await push(ref(db,"closeFriendsSignups"),{instagramUsername:username,paymentEmail:email});
+   form.reset();status.textContent="Details submitted! Your account can be added after payment verification.";status.className="success";
+ }catch(error){
+   status.textContent="Could not save your details. Please try again or contact us.";status.className="error";
+   console.error("Firebase signup failed:",error.code||error.message);
+ }finally{submit.disabled=false;submit.textContent="Submit My Details";}
+});
+</script></body></html>
