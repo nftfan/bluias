@@ -1,280 +1,85 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Bluia Sisters Dolls — photo collection.">
-<meta property="og:title" content="Bluia Sisters | Dolls">
-<meta property="og:image" content="https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff5fa"><meta name="description" content="Join Bluia Sisters on Instagram Close Friends for $5/month.">
+<title>Bluia Sisters | Instagram Close Friends</title>
 <link rel="canonical" href="https://www.bluias.com/">
-<title>Bluia Sisters | Dolls</title>
 <style>
-*{box-sizing:border-box}
-:root{color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-html,body{margin:0;min-width:0;background:#fff;color:#161616}
-body{min-height:100dvh}
-header{position:relative;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,3vw,30px);border-bottom:1px solid #b6d6f5;background:linear-gradient(112deg,#eef8ff 0%,#dcefff 48%,#b5dbff 100%);box-shadow:0 3px 16px #2569ab1a}
-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#3592e4,#1865b9,transparent)}
-header h1{color:#14549b;text-shadow:0 1px 0 #fff;letter-spacing:-.9px;font-weight:850}
-h1{font-size:clamp(19px,4vw,27px);font-weight:780;letter-spacing:-.7px;margin:0;text-align:left}.membership-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;min-height:36px;padding:8px 13px;border:0;border-radius:9px;background:linear-gradient(135deg,#218ae9,#1165c4);color:#fff;font-size:12px;font-weight:800;cursor:pointer}.membership-trigger svg{width:17px;height:17px}.membership-trigger:hover{background:#075ab9}@media(max-width:600px){.membership-trigger{min-height:33px;padding:7px 10px;font-size:11px}.membership-trigger svg{width:15px;height:15px}}
-main{width:min(100%,1080px);margin:0 auto}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0;padding:3px}
-.doll-item{min-width:0;background:#fff}
-.doll-actions{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 3px 7px}
-.doll-code{color:#777;font-size:7px;line-height:1.2;font-weight:600;white-space:nowrap;letter-spacing:.01em}
-.album-trigger{border:1px solid #d5e5f7;background:#f0f7ff;color:#1768b5;border-radius:6px;min-height:26px;padding:4px 7px;font:700 clamp(9px,1.8vw,11px)/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer}
-.album-trigger:hover{background:#dceeff}
-@media(max-width:440px){.doll-actions{flex-direction:column;justify-content:center;gap:4px;padding:5px 1px 7px}.album-trigger{width:100%;font-size:10px;min-height:28px;padding:5px 2px}}
-.doll{position:relative;display:block;width:100%;aspect-ratio:3/4;min-width:0;overflow:hidden;padding:0;border:0;border-radius:0;background:linear-gradient(120deg,#edf5fd,#dfeefa);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.doll img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;transition:opacity .25s ease,transform .2s ease;opacity:0}
-.doll img.loaded{opacity:1}
-.image-loading-dots{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:5px;pointer-events:none}
-.image-loading-dots i{width:7px;height:7px;border-radius:50%;background:#358cda;opacity:.35;animation:loading-dot 1.05s ease-in-out infinite}
-.image-loading-dots i:nth-child(2){animation-delay:.15s}
-.image-loading-dots i:nth-child(3){animation-delay:.3s}
-.doll:has(img.loaded) .image-loading-dots,.doll:has(img.failed) .image-loading-dots{display:none}
-.doll img.failed{opacity:0}
-.doll img.failed + .error-message{display:block}
-@keyframes loading-dot{0%,65%,100%{opacity:.25;transform:scale(.75)}30%{opacity:1;transform:scale(1.2)}}
-
-@media(hover:hover){.doll:hover img{transform:scale(1.035)}}
-.doll:focus-visible{outline:3px solid #347ac5;outline-offset:-3px}
-
-.membership-dialog{width:min(450px,calc(100vw - 24px));max-width:450px;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid #d5e5f7;border-radius:16px;background:#fff;color:#1b3249;box-shadow:0 20px 70px #0005;overflow:auto}
-.membership-dialog::backdrop{background:#0b1c2ab8}
-.membership-content{position:relative;padding:26px 23px 23px;text-align:center}
-.membership-close{position:absolute;right:9px;top:9px;width:33px;height:33px;border:0;border-radius:50%;background:#eef5fb;color:#254561;font-size:24px;line-height:1;cursor:pointer}
-.membership-icon{display:inline-flex;align-items:center;justify-content:center;width:47px;height:47px;border-radius:14px;background:#e9f4ff;color:#1768c3}
-.membership-icon svg{width:25px;height:25px}
-.membership-dialog h2{margin:11px 0 5px;color:#153f75;font-size:22px;line-height:1.2}
-.membership-price{margin:0;color:#156bd1;font-size:25px;font-weight:850}
-.membership-price small{font-size:12px;font-weight:500;color:#68849b}
-.membership-lead{margin:10px auto 15px;max-width:365px;color:#47657d;font-size:13px;line-height:1.6}
-.membership-benefits{text-align:left;margin:0 0 13px;padding:13px 15px;border:1px solid #d5e8fb;border-radius:10px;background:#f8fbff;color:#21496f;font-size:12px}
-.membership-benefits strong{display:block;color:#154478;font-size:13px;margin-bottom:6px}
-.membership-benefits ul{margin:0;padding-left:19px;line-height:1.75}
-.membership-benefits li::marker{color:#1775d2}
-.membership-steps{text-align:left;margin:0;padding:13px 15px 13px 33px;border-radius:10px;background:#f0f7ff;color:#345874;font-size:12px;line-height:1.65}
-.membership-steps li+li{margin-top:7px}
-.membership-steps a{color:#0e67bd;overflow-wrap:anywhere}
-.membership-pay{display:block;width:100%;margin-top:16px;padding:12px 10px;border-radius:10px;background:#156ed4;color:#fff;text-decoration:none;font-size:13px;font-weight:800}
-.membership-pay:hover{background:#0759b1}
-.membership-foot{font-size:10px;color:#8195a6;margin:11px 0 0}
-.album-dialog{width:min(440px,calc(100vw - 24px));max-width:440px;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid #d9e8f7;border-radius:15px;background:#fff;color:#192f45;box-shadow:0 20px 70px #0005}
-.album-dialog::backdrop{background:#0b1c2aaf}
-.album-content{position:relative;padding:26px 22px 22px;text-align:center}
-.album-close{position:absolute;right:9px;top:9px;border:0;border-radius:50%;width:32px;height:32px;background:#edf3fa;color:#1c3c5a;font-size:24px;line-height:1;cursor:pointer}
-.album-dialog h2{margin:0 22px 9px;color:#153e70;font-size:21px;line-height:1.25}
-.album-price{margin:0 0 11px;color:#1774d2;font-size:24px;font-weight:800}
-.album-lead{font-size:14px;line-height:1.55;margin:9px auto 15px}
-.album-steps{text-align:left;margin:0;padding:13px 15px 13px 33px;border-radius:9px;background:#f3f8ff;color:#354b61;font-size:12px;line-height:1.6}
-.album-steps li+li{margin-top:7px}
-.album-email{display:block;width:100%;margin-top:17px;border-radius:9px;padding:12px 8px;background:#1476d4;color:#fff;text-decoration:none;font-size:13px;font-weight:800}
-.album-code-display{font-size:11px;color:#667e94;margin:0 0 10px}
-.album-disclaimer{margin:11px 0 0;color:#6a7c8e;font-size:11px}
-footer{text-align:center;padding:22px 10px;color:#969696;font-size:11px}
-.lightbox{width:min(1120px,calc(100vw - 12px));max-width:1120px;max-height:calc(100dvh - 12px);padding:0;border:0;border-radius:22px;background:#10151d;color:#fff;box-shadow:0 22px 85px #000a;overflow:hidden}
-.lightbox[open]{animation:soft-photo-open .36s cubic-bezier(.2,.8,.2,1) both}
-@keyframes soft-photo-open{from{opacity:0;transform:translateY(14px) scale(.965)}to{opacity:1;transform:translateY(0) scale(1)}}
-.lightbox::backdrop{animation:soft-backdrop .28s ease both}
-@keyframes soft-backdrop{from{background:rgba(0,0,0,0)}to{background:rgba(0,0,0,.88)}}
-.lightbox::backdrop{background:rgba(0,0,0,.88)}
-.lightbox-body{position:relative;display:grid;place-items:center;min-height:160px;max-height:calc(100dvh - 12px)}
-.lightbox img{display:block;max-width:100%;max-height:calc(100dvh - 12px);width:auto;height:auto;object-fit:contain;border-radius:18px}
-.close{position:absolute;top:10px;right:10px;z-index:3;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#000b;color:#fff;font-size:28px;line-height:1;cursor:pointer}
-.close:hover{background:#333}
-.close:focus-visible{outline:3px solid #9bd0ff}
-@media(max-width:600px){header{height:54px}.gallery{gap:2px;padding:2px}.lightbox{width:calc(100vw - 8px);max-height:calc(100dvh - 8px);border-radius:17px}.lightbox-body{max-height:calc(100dvh - 8px)}.lightbox img{max-height:calc(100dvh - 8px);border-radius:14px}}
-@media(prefers-reduced-motion:reduce){.doll img{transition:none}.lightbox[open],.lightbox::backdrop{animation:none}}
-
-.products-section{padding:32px 12px 8px;scroll-margin-top:24px}
-.products-heading{text-align:center;margin:0 0 17px;color:#174b81;font-size:clamp(20px,3.8vw,27px);letter-spacing:-.7px}
-.products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.product-info{min-width:0;padding:19px;border:1px solid #d6e7f8;border-radius:16px;background:linear-gradient(160deg,#fff,#f3f9ff);box-shadow:0 6px 24px #20528a10}
-.product-info .product-kicker{display:inline-flex;align-items:center;gap:6px;color:#2277c7;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
-.product-info h3{margin:8px 0 3px;color:#183f6d;font-size:19px;letter-spacing:-.4px}
-.product-info .product-price{margin:0 0 8px;color:#116ed2;font-size:21px;font-weight:850}
-.product-info .product-price small{font-size:12px;color:#718ca5;font-weight:550}
-.product-info p{margin:0 0 11px;color:#4f6c83;font-size:12px;line-height:1.55}
-.product-info ol,.product-info ul{margin:0 0 14px;padding-left:19px;color:#3c5a73;font-size:12px;line-height:1.65}
-.product-info li+li{margin-top:5px}
-.product-info .product-button{display:flex;align-items:center;justify-content:center;min-height:40px;width:100%;border:0;border-radius:9px;padding:9px 10px;background:#176fd0;color:#fff;text-decoration:none;font-size:12px;font-weight:800;cursor:pointer}
-.product-info .product-button:hover{background:#0b5db4}
-@media(max-width:540px){.products-section{padding:23px 4px 6px}.products-grid{gap:9px}.product-info{padding:12px;border-radius:12px}.product-info h3{font-size:15px}.product-info .product-price{font-size:18px}.product-info p,.product-info ol,.product-info ul{font-size:11px}.product-info .product-button{font-size:11px;padding:8px 5px}}
-@media(max-width:360px){.products-grid{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header><h1>Bluia Sisters</h1><button class="membership-trigger" id="membership-open" type="button" aria-haspopup="dialog" aria-controls="membership-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 21h14"/></svg> Subscribe</button></header>
-<main><section class="gallery" id="dolls-gallery" aria-label="Bluia Sisters dolls photo gallery">
-<article class="doll-item"><button class="doll" type="button" data-index="0" aria-label="View doll photo 1"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true" alt="Bluia Sisters doll 1" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-001</span><button class="album-trigger" type="button" data-album="0" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="1" aria-label="View doll photo 2"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/345FA964-E24B-4105-AF88-1EBEF0A2B406.png?download=true" alt="Bluia Sisters doll 2" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-002</span><button class="album-trigger" type="button" data-album="1" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="2" aria-label="View doll photo 3"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/3A392B8B-73B2-49C7-9BD3-5F3B9BE62B51.png?download=true" alt="Bluia Sisters doll 3" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-003</span><button class="album-trigger" type="button" data-album="2" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="3" aria-label="View doll photo 4"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/3FD66B3C-BCC7-4C0E-A8FC-5C0AC3C54355.png?download=true" alt="Bluia Sisters doll 4" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-004</span><button class="album-trigger" type="button" data-album="3" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="4" aria-label="View doll photo 5"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/5CE15539-CF2C-41BC-AA2D-2FC6DA951809.png?download=true" alt="Bluia Sisters doll 5" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-005</span><button class="album-trigger" type="button" data-album="4" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="5" aria-label="View doll photo 6"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/601F38E9-6F6A-4648-B9DA-DE62638F4BEA.png?download=true" alt="Bluia Sisters doll 6" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-006</span><button class="album-trigger" type="button" data-album="5" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="6" aria-label="View doll photo 7"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/602E7B3D-3810-4F66-A1DA-A89F8AD8CC53.png?download=true" alt="Bluia Sisters doll 7" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-007</span><button class="album-trigger" type="button" data-album="6" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="7" aria-label="View doll photo 8"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/66F778D0-ADA9-4872-8DF4-4BC379540A15.png?download=true" alt="Bluia Sisters doll 8" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-008</span><button class="album-trigger" type="button" data-album="7" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="8" aria-label="View doll photo 9"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/710D085C-F0EE-4720-8E8E-9E4A2B35FAD1.png?download=true" alt="Bluia Sisters doll 9" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-009</span><button class="album-trigger" type="button" data-album="8" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="9" aria-label="View doll photo 10"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/7D5E9D63-DEA1-4BA1-BF0D-80BF8EE2A6D3.png?download=true" alt="Bluia Sisters doll 10" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-010</span><button class="album-trigger" type="button" data-album="9" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="10" aria-label="View doll photo 11"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/801449BE-F411-4A44-A7F5-8BC4BC1EF16B.png?download=true" alt="Bluia Sisters doll 11" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-011</span><button class="album-trigger" type="button" data-album="10" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="11" aria-label="View doll photo 12"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/A8148BFE-501D-46BA-9EC9-05FCC3866753.png?download=true" alt="Bluia Sisters doll 12" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-012</span><button class="album-trigger" type="button" data-album="11" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="12" aria-label="View doll photo 13"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/BC771750-4B57-4359-9A64-AB1EBF9F62DF.png?download=true" alt="Bluia Sisters doll 13" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-013</span><button class="album-trigger" type="button" data-album="12" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="13" aria-label="View doll photo 14"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/C38F24D8-72FD-45E9-9217-C84BD691B0B2.png?download=true" alt="Bluia Sisters doll 14" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-014</span><button class="album-trigger" type="button" data-album="13" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="14" aria-label="View doll photo 15"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/C8A44136-7677-4C1F-A0A4-0555EB4D0A05.png?download=true" alt="Bluia Sisters doll 15" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-015</span><button class="album-trigger" type="button" data-album="14" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="15" aria-label="View doll photo 16"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/F91E5726-8BA6-4202-AD1B-6DE71D2510CC.png?download=true" alt="Bluia Sisters doll 16" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-016</span><button class="album-trigger" type="button" data-album="15" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
-<article class="doll-item"><button class="doll" type="button" data-index="16" aria-label="View doll photo 17"><span class="image-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span><img data-src="https://huggingface.co/buckets/Bluia/dolls/resolve/FDC1B030-60A4-4337-BFD1-87D2D44630D8.png?download=true" alt="Bluia Sisters doll 17" decoding="async" loading="lazy"></button><div class="doll-actions"><span class="doll-code">Code: BLD-017</span><button class="album-trigger" type="button" data-album="16" aria-haspopup="dialog" aria-controls="album-dialog">Buy Album · $5</button></div></article>
+:root{color-scheme:light;--pink:#b63578;--ink:#392737;--muted:#756271}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#fff0f8,#fffafd 55%,#fff);color:var(--ink);font:14px/1.5 Inter,Arial,sans-serif}
+main{width:min(590px,100%);margin:auto;padding:16px 14px 20px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}header strong{font-size:20px;letter-spacing:-.7px;color:#963266}header span{font-size:10px;font-weight:800;color:#b55489}
+.hero,.panel{background:#fff;border:1px solid #efdbe6;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #9d356b12}
+.hero img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:#fce5f1}
+.hero-copy{padding:21px;text-align:center}.kicker{color:#b63578;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0}
+h1{font-size:clamp(27px,6.6vw,36px);line-height:1.13;letter-spacing:-1px;margin:9px 0}
+.intro{color:var(--muted);max-width:400px;margin:0 auto;font-size:13px}.price{color:var(--pink);font-weight:850;font-size:30px;margin:13px 0}
+.price small{color:#927e8d;font-size:13px;font-weight:500}
+.btn{display:flex;align-items:center;justify-content:center;min-height:45px;padding:10px 12px;width:100%;border:0;border-radius:11px;background:linear-gradient(110deg,#c34688,#a72e70);color:white;text-decoration:none;text-align:center;font-size:13px;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}.hint{font-size:10px;color:#988593;margin:10px 0 0}
+.panel{padding:20px;margin-top:15px}h2{text-align:center;font-size:20px;letter-spacing:-.5px;margin:0 0 15px}
+.benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.benefit{padding:13px 7px;min-height:76px;border-radius:12px;background:#fff2f8;display:grid;place-items:center;gap:3px;text-align:center;color:#634a5d;font-size:11px;font-weight:700}
+.benefit i{font-style:normal;font-size:21px}
+.steps{padding-left:22px;margin:0 0 14px;color:#665263;font-size:12px;line-height:1.8}
+label{display:block;font-weight:750;font-size:12px;margin:10px 0 5px}
+input{display:block;width:100%;height:44px;border:1px solid #e8c9d9;border-radius:10px;background:#fff;color:#332232;font:inherit;padding:10px 12px}
+input:focus{outline:2px solid #d88bb5;outline-offset:1px}
+#save{margin-top:16px}#status{min-height:18px;font-size:12px;margin:9px 0 0;color:#7a5871}#status.success{color:#18774c}#status.error{color:#b51d51}
+footer{text-align:center;font-size:11px;color:#9e8996;padding:20px 0 6px}
+@media(max-width:390px){.hero-copy,.panel{padding:16px}}
+</style></head>
+<body><main>
+<header><strong>Bluia Sisters</strong><span>EXCLUSIVE ACCESS ♡</span></header>
+<section class="hero">
+<img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters">
+<div class="hero-copy"><p class="kicker">Your private invitation ♡</p>
+<h1>Join My Instagram Close Friends</h1>
+<p class="intro">Get closer to Bluia Sisters with private Instagram Close Friends photos, videos and special moments.</p>
+<p class="price">$5 <small>/ month</small></p>
+<a class="btn" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">♡ Subscribe for $5/month</a>
+<p class="hint">After paying, return here and submit your details below.</p></div></section>
+<section class="panel"><h2>Your Close Friends Benefits ♡</h2>
+<div class="benefits"><div class="benefit"><i>💗</i>Private photos</div><div class="benefit"><i>🎬</i>Exclusive videos</div><div class="benefit"><i>🛏️</i>Bedroom photos</div><div class="benefit"><i>💬</i>Chat opportunities</div><div class="benefit"><i>✨</i>Close Friends stories</div><div class="benefit"><i>📷</i>Behind the scenes</div></div></section>
+<section class="panel"><h2>Submit Your Details</h2>
+<ol class="steps"><li>Subscribe with Stripe for $5/month.</li><li>Enter your Instagram username and the email used for payment.</li><li>After payment is checked, you can be added to Close Friends. Access requires an active subscription.</li></ol>
+<form id="signup">
+<label for="instagram">Instagram username</label><input id="instagram" name="instagram" placeholder="@username" autocomplete="off" maxlength="31" pattern="@?[A-Za-z0-9._]{1,30}" required>
+<label for="email">Email used for payment</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
+<button class="btn" id="save" type="submit">Submit My Details</button>
+<p id="status" role="status" aria-live="polite"></p>
+</form>
+<p class="hint">Your username and email are used to match your subscription and arrange Instagram access. Submitting does not verify a payment or automatically add you to Close Friends.</p>
 </section>
-<section class="products-section" id="products" aria-labelledby="products-heading">
-  <h2 class="products-heading" id="products-heading">Explore Bluia Sisters</h2>
-  <div class="products-grid">
-    <article class="product-info">
-      <span class="product-kicker">Individual photo collection</span>
-      <h3>Doll Photo Album</h3>
-      <p class="product-price">$5 <small>/ album</small></p>
-      <p>Get 20 more photos of the Bluia Sister you choose, delivered to your email.</p>
-      <ol>
-        <li>Choose your favorite doll in the gallery and note its code.</li>
-        <li>Tap <strong>Buy Album</strong> and use <strong>Send Email</strong> to request the $5 Stripe payment link.</li>
-        <li>Pay through the link we email you, then reply from the same payment email address to receive the album.</li>
-      </ol>
-      <a class="product-button" href="#dolls-gallery">Choose a doll · $5</a>
-    </article>
-    <article class="product-info">
-      <span class="product-kicker">Bluia Sisters membership</span>
-      <h3>Pro Subscription</h3>
-      <p class="product-price">$10 <small>/ month</small></p>
-      <p>Unlock hundreds of more Bluia Sisters and view new creations as soon as they're published.</p>
-      <ul><li>Latest Bluia dolls</li><li>Photo albums</li><li>Different outfits and poses</li><li>Bikini shoots</li></ul>
-      <ol>
-        <li>Subscribe securely through Stripe.</li>
-        <li>Email <strong>vbluia@outlook.com</strong> using your checkout email address to request your Pro URL.</li>
-        <li>Receive your private Pro URL after payment verification.</li>
-      </ol>
-      <button class="product-button" type="button" id="product-subscribe" aria-haspopup="dialog" aria-controls="membership-dialog">♛ Subscribe · $10/month</button>
-    </article>
-  </div>
-</section>
-</main>
 <footer>© 2026 Bluia Sisters. All rights reserved.</footer>
-<dialog id="photo-dialog" class="lightbox" aria-label="Doll photo preview">
-<div class="lightbox-body">
-<button id="close" class="close" type="button" aria-label="Close photo">×</button>
-<img id="large-image" alt="Bluia Sisters doll photo">
-</div>
-</dialog>
-<dialog id="album-dialog" class="album-dialog" aria-labelledby="album-title">
-  <div class="album-content">
-    <button class="album-close" id="album-close" type="button" aria-label="Close album details">×</button>
-    <h2 id="album-title">Get 20 more photos of this Bluia Sister</h2>
-    <p class="album-price">$5 <span style="font-size:12px;font-weight:500;color:#758ba0">per album</span></p>
-    <p class="album-lead">Receive 20 additional photos of this Bluia Sister in your email.</p>
-    <p id="album-code-display" class="album-code-display">Doll code: BLD-001</p>
-    <ol class="album-steps">
-      <li>Click <strong>Send Email</strong> to request your <strong>$5 Stripe payment link</strong> for this doll.</li>
-      <li>We will reply with the payment link. Complete your payment using an email address you can access.</li>
-      <li>After paying, reply from the <strong>same email address used at checkout</strong> to receive your 20-photo album.</li>
-    </ol>
-    <a class="album-email" id="album-email" href="mailto:vbluia@outlook.com">Send Email</a>
-    <p class="album-disclaimer">The email includes your unique doll code so we know which album you want. Sending the email requests a payment link; it does not make a payment.</p>
-  </div>
-</dialog>
-<dialog id="membership-dialog" class="membership-dialog" aria-labelledby="membership-title">
-  <div class="membership-content">
-    <button class="membership-close" id="membership-close" type="button" aria-label="Close membership details">×</button>
-    <div class="membership-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 21h14"/></svg></div>
-    <h2 id="membership-title">Bluia Sisters Pro</h2>
-    <p class="membership-price">$10 <small>/ month</small></p>
-    <p class="membership-lead">Unlock hundreds of more Bluia Sisters. View new creations as soon as they are published with Bluia Sisters Pro.</p>
-    <div class="membership-benefits"><strong>Your membership includes</strong><ul><li>Latest Bluia dolls</li><li>Photo albums</li><li>Different outfits and poses</li><li>Bikini shoots</li></ul></div>
-    <ol class="membership-steps">
-      <li>Subscribe for <strong>$10/month</strong> through Stripe below, using your email address.</li>
-      <li>After payment, email <a href="mailto:vbluia@outlook.com?subject=Bluia%20Sisters%20Pro%20URL">vbluia@outlook.com</a> from <strong>the same address used at checkout</strong> and ask for your <strong>Pro URL</strong>.</li>
-      <li>Once payment is verified, your private Pro URL will be emailed to you. Check your inbox and spam folder.</li>
-    </ol>
-    <a class="membership-pay" href="https://buy.stripe.com/8x23cnbA49TM1yFgrRbAs06" target="_blank" rel="noopener noreferrer">Subscribe &amp; Pay $10/month</a>
-    <p class="membership-foot">Secure checkout via Stripe · Pro access sent by email after verification</p>
-  </div>
-</dialog>
-<script>
-(() => {
-  // Load gallery images only when they're approaching the viewport.
-  const lazyImages=[...document.querySelectorAll('.doll img[data-src]')];
-  let observer=null;
-  function loadDoll(img){
-    if(!img.dataset.src)return;
-    const url=img.dataset.src;
-    delete img.dataset.src;
-    img.addEventListener('load',()=>img.classList.add('loaded'),{once:true});
-    img.addEventListener('error',()=>{
-      img.classList.add('failed');
-      const dots=img.parentElement.querySelector('.image-loading-dots');
-      if(dots){dots.textContent='Photo unavailable';dots.style.color='#607e9c';dots.style.fontSize='10px';dots.style.display='flex';}
-    },{once:true});
-    img.src=url;
-    if(img.complete&&img.naturalWidth)img.classList.add('loaded');
-  }
-  if('IntersectionObserver' in window){
-    observer=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){
-          observer.unobserve(entry.target);
-          loadDoll(entry.target);
-        }
-      });
-    },{rootMargin:'180px 0px',threshold:0});
-    lazyImages.forEach(img=>observer.observe(img));
-  }else{
-    // Native lazy loading is the fallback where IntersectionObserver is unavailable.
-    lazyImages.forEach(loadDoll);
-  }
-  const membershipDialog=document.getElementById('membership-dialog');
-  const membershipOpen=document.getElementById('membership-open');
-  const membershipClose=document.getElementById('membership-close');
-  membershipOpen.addEventListener('click',()=>membershipDialog.showModal());
-  document.getElementById('product-subscribe').addEventListener('click',()=>membershipDialog.showModal());
-  membershipClose.addEventListener('click',()=>membershipDialog.close());
-  membershipDialog.addEventListener('click',event=>{if(event.target===membershipDialog)membershipDialog.close();});
-  membershipDialog.addEventListener('close',()=>membershipOpen.focus());
-
-  const albumDialog=document.getElementById('album-dialog');
-  const albumClose=document.getElementById('album-close');
-  const albumCode=document.getElementById('album-code-display');
-  const albumEmail=document.getElementById('album-email');
-  document.querySelectorAll('[data-album]').forEach(button=>{
-    button.addEventListener('click',()=>{
-      const i=Number(button.dataset.album)+1;
-      const code='BLD-'+String(i).padStart(3,'0');
-      albumCode.textContent='Doll code: '+code;
-      const subject='Request $5 Stripe payment link - Bluia Sister '+code;
-      const body='Hello, I want 20 more photos of Bluia Sister '+code+' in a glass box. Please send me the $5 Stripe payment link so I can make the payment. After payment, I will reply from the same email address I use at checkout to receive the album. Thank you.';
-      albumEmail.href='mailto:vbluia@outlook.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-      albumDialog.showModal();
-      albumClose.focus();
-    });
-  });
-  albumClose.addEventListener('click',()=>albumDialog.close());
-  albumDialog.addEventListener('click',event=>{if(event.target===albumDialog)albumDialog.close();});
-  const sources=["https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/345FA964-E24B-4105-AF88-1EBEF0A2B406.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/3A392B8B-73B2-49C7-9BD3-5F3B9BE62B51.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/3FD66B3C-BCC7-4C0E-A8FC-5C0AC3C54355.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/5CE15539-CF2C-41BC-AA2D-2FC6DA951809.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/601F38E9-6F6A-4648-B9DA-DE62638F4BEA.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/602E7B3D-3810-4F66-A1DA-A89F8AD8CC53.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/66F778D0-ADA9-4872-8DF4-4BC379540A15.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/710D085C-F0EE-4720-8E8E-9E4A2B35FAD1.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/7D5E9D63-DEA1-4BA1-BF0D-80BF8EE2A6D3.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/801449BE-F411-4A44-A7F5-8BC4BC1EF16B.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/A8148BFE-501D-46BA-9EC9-05FCC3866753.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/BC771750-4B57-4359-9A64-AB1EBF9F62DF.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/C38F24D8-72FD-45E9-9217-C84BD691B0B2.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/C8A44136-7677-4C1F-A0A4-0555EB4D0A05.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/F91E5726-8BA6-4202-AD1B-6DE71D2510CC.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/FDC1B030-60A4-4337-BFD1-87D2D44630D8.png?download=true"];
-  const dialog=document.getElementById('photo-dialog');
-  const enlarged=document.getElementById('large-image');
-  const close=document.getElementById('close');
-  let previous=null;
-  document.querySelectorAll('.doll').forEach(button=>{
-    button.addEventListener('click',()=>{
-      previous=button;
-      const i=Number(button.dataset.index);
-      enlarged.src=sources[i];
-      enlarged.alt='Bluia Sisters doll '+(i+1);
-      dialog.showModal();
-      close.focus();
-    });
-  });
-  close.addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
-  dialog.addEventListener('close',()=>{enlarged.removeAttribute('src');previous?.focus();});
-})();
-</script>
-</body>
-</html>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getDatabase,ref,push} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+const firebaseConfig={
+apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",
+authDomain:"jacobflyer-8c49c.firebaseapp.com",
+databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",
+projectId:"jacobflyer-8c49c",
+storageBucket:"jacobflyer-8c49c.firebasestorage.app",
+messagingSenderId:"599616508590",
+appId:"1:599616508590:web:0dd3c27564668a6a30133f",
+measurementId:"G-S46CHYYQT7"
+};
+const db=getDatabase(initializeApp(firebaseConfig));
+const form=document.getElementById("signup"),status=document.getElementById("status"),submit=document.getElementById("save");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ const username=form.instagram.value.trim().replace(/^@/,"");
+ const email=form.email.value.trim().toLowerCase();
+ if(!/^[A-Za-z0-9._]{1,30}$/.test(username)){status.textContent="Enter a valid Instagram username.";status.className="error";return;}
+ submit.disabled=true;submit.textContent="Submitting…";status.textContent="Saving your details…";status.className="";
+ try{
+   await push(ref(db,"closeFriendsSignups"),{instagramUsername:username,paymentEmail:email});
+   form.reset();status.textContent="Details submitted! Your account can be added after payment verification.";status.className="success";
+ }catch(error){
+   status.textContent="Could not save your details. Please try again or contact us.";status.className="error";
+   console.error("Firebase signup failed:",error.code||error.message);
+ }finally{submit.disabled=false;submit.textContent="Submit My Details";}
+});
+</script></body></html>
