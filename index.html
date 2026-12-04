@@ -26,6 +26,7 @@ header{height:64px;display:flex;align-items:center}
 
 .bubble{position:relative;background:#1a1b20;border:1px solid #383239;color:#f5eaf0;border-radius:17px;padding:17px 18px;font-size:14px;font-weight:550;line-height:1.55;text-align:center;margin:0 0 23px;box-shadow:0 8px 26px #0005}
 .bubble:after{content:"";position:absolute;top:-7px;left:calc(50% - 7px);width:12px;height:12px;transform:rotate(45deg);background:#1a1b20;border-top:1px solid #383239;border-left:1px solid #383239}
+.quick-steps{list-style:none;padding:0;margin:-7px 0 22px;display:grid;gap:7px;text-align:left}.quick-steps li{display:flex;align-items:baseline;gap:10px;font-size:10px;color:#c7c0c8;line-height:1.55}.quick-steps li span{font-size:9px;color:#e4aec9;font-weight:800;letter-spacing:.5px;flex:none}
 .price{font-size:23px;font-weight:750;line-height:1.1;margin:0 0 12px}.price small{font-size:11px;color:#aca3ac;font-weight:450}
 .btn{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;padding:11px;border:0;border-radius:9px;background:#f1d0e0;color:#1b1118;text-decoration:none;cursor:pointer;font:750 12px Inter,Arial,sans-serif}
 .btn:hover{background:#ffedf6}.btn:disabled{opacity:.55}
@@ -43,6 +44,11 @@ footer{text-align:center;color:#807c84;font-size:10px;padding:28px 0 26px}
 <div class="content">
 <div class="icons"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyz2z19CCq-_qWDHvrHw7iZEdKPkOUlA83Ug3d1j_A9A&amp;s" alt="Close Friends"><span class="insta" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.4"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.8" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></span></div>
 <div class="bubble">I'll add you to my Close Friends list. Follow the instructions below ♡</div>
+<ol class="quick-steps" aria-label="How to join">
+<li><span>01</span>Pay the $5 monthly fee</li>
+<li><span>02</span>Submit your Instagram username and payment email</li>
+<li><span>03</span>Get added after payment verification</li>
+</ol>
 <p class="price">$5 <small>/ month</small></p>
 <a class="btn" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">1. Pay the joining fee ↗</a>
 <section class="signup"><h2>2. Submit your details</h2>
