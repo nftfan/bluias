@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9f4ff"><meta name="description" content="Bluia Dolls for Instagram Close Friends. Discover new Bluia Sisters dolls and creations.">
+<link rel="canonical" href="https://www.bluias.com/dollsubs/">
+<meta property="og:title" content="Bluia Dolls — Close Friends">
+<meta property="og:image" content="https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true">
+<title>Bluia Dolls — Close Friends</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+html,body{margin:0;background:#fff;color:#161616}
+header{min-height:62px;padding:12px clamp(14px,3vw,30px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(112deg,#eef8ff 0%,#dcefff 48%,#b5dbff 100%);border-bottom:1px solid #b6d6f5}
+h1{font-size:clamp(18px,4vw,25px);letter-spacing:-.7px;color:#14549b;margin:0;font-weight:850}
+header a{font-size:11px;font-weight:800;text-decoration:none;background:#207ad1;color:#fff;padding:9px 12px;border-radius:9px;white-space:nowrap}
+main{width:min(100%,1080px);margin:auto}
+.intro{padding:18px 15px 20px;text-align:center;background:#f7fbff;border-bottom:1px solid #e3edf8}
+.intro h2{color:#18579b;font-size:clamp(17px,4vw,23px);line-height:1.35;letter-spacing:-.5px;margin:0 auto 8px;max-width:570px}
+.intro p{font-size:12px;color:#55718f;margin:0 auto;max-width:500px;line-height:1.6}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px}
+.photo{position:relative;display:block;width:100%;aspect-ratio:3/4;min-width:0;overflow:hidden;padding:0;border:0;border-radius:5px;background:#edf5fd;cursor:pointer}
+.photo img{display:block;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .28s}
+.photo.ready img{opacity:1}
+.photo:focus-visible{outline:3px solid #277bc6;outline-offset:-3px}
+.photo .loader{position:absolute;inset:0;display:grid;place-items:center;color:#5798d7;font-size:18px;pointer-events:none}
+.photo.ready .loader,.photo.failed .loader{display:none}
+.photo.failed:after{content:"Image unavailable";font-size:10px;display:grid;place-items:center;position:absolute;inset:0;color:#65839d}
+footer{padding:20px;text-align:center;font-size:11px;color:#97a9bb}
+dialog{border:0;border-radius:20px;background:#111720;box-shadow:0 20px 85px #000b;padding:0;width:min(1100px,calc(100vw - 12px));max-width:1100px;max-height:calc(100dvh - 12px);overflow:hidden}
+dialog::backdrop{background:#000d}
+dialog[open]{animation:show .3s ease both}
+@keyframes show{from{opacity:0;transform:scale(.97) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.dialog-body{position:relative;display:grid;place-items:center;max-height:calc(100dvh - 12px);min-height:140px}
+#large{max-width:100%;max-height:calc(100dvh - 12px);width:auto;height:auto;object-fit:contain;border-radius:14px;display:block}
+#close{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:#000b;color:#fff;font-size:28px;cursor:pointer}
+@media(max-width:600px){header{min-height:56px}.gallery{gap:3px;padding:3px}.intro{padding:16px 13px}header a{font-size:10px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body><header><h1>Bluia Dolls · Close Friends</h1><a href="/">Join Close Friends ♡</a></header>
+<main><section class="intro"><h2>New Bluia Dolls, shared with my Close Friends ♡</h2><p>A special look at my Bluia Dolls collection. Join my Instagram Close Friends to see new dolls and creations shared there.</p></section>
+<section class="gallery" id="gallery" aria-label="Bluia Dolls photo gallery"></section></main>
+<footer>© 2026 Bluia Sisters. All rights reserved.</footer>
+<dialog id="dialog" aria-label="Enlarged Bluia Doll photo"><div class="dialog-body"><button id="close" type="button" aria-label="Close photo">×</button><img id="large" alt="Bluia Doll"></div></dialog>
+<script>
+const sources=["https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/345FA964-E24B-4105-AF88-1EBEF0A2B406.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/3A392B8B-73B2-49C7-9BD3-5F3B9BE62B51.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/3FD66B3C-BCC7-4C0E-A8FC-5C0AC3C54355.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/5CE15539-CF2C-41BC-AA2D-2FC6DA951809.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/601F38E9-6F6A-4648-B9DA-DE62638F4BEA.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/602E7B3D-3810-4F66-A1DA-A89F8AD8CC53.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/66F778D0-ADA9-4872-8DF4-4BC379540A15.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/710D085C-F0EE-4720-8E8E-9E4A2B35FAD1.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/7D5E9D63-DEA1-4BA1-BF0D-80BF8EE2A6D3.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/801449BE-F411-4A44-A7F5-8BC4BC1EF16B.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/A8148BFE-501D-46BA-9EC9-05FCC3866753.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/BC771750-4B57-4359-9A64-AB1EBF9F62DF.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/C38F24D8-72FD-45E9-9217-C84BD691B0B2.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/C8A44136-7677-4C1F-A0A4-0555EB4D0A05.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/F91E5726-8BA6-4202-AD1B-6DE71D2510CC.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/FDC1B030-60A4-4337-BFD1-87D2D44630D8.png?download=true"];
+const gallery=document.getElementById('gallery'),dialog=document.getElementById('dialog'),large=document.getElementById('large'),close=document.getElementById('close');
+let previous=null;
+sources.forEach((url,index)=>{
+  const button=document.createElement('button');button.type='button';button.className='photo';button.setAttribute('aria-label','View Bluia Doll '+(index+1));
+  const loader=document.createElement('span');loader.className='loader';loader.textContent='•••';loader.setAttribute('aria-hidden','true');
+  const img=document.createElement('img');img.alt='Bluia Doll '+(index+1);img.loading='lazy';img.decoding='async';
+  img.addEventListener('load',()=>button.classList.add('ready'),{once:true});
+  img.addEventListener('error',()=>button.classList.add('failed'),{once:true});
+  img.src=url;button.append(loader,img);
+  button.addEventListener('click',()=>{previous=button;large.src=url;large.alt=img.alt;dialog.showModal();close.focus();});
+  gallery.append(button);
+});
+close.addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+dialog.addEventListener('close',()=>{large.removeAttribute('src');previous?.focus();});
+</script></body></html>
