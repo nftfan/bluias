@@ -44,6 +44,36 @@ input:focus{outline:2px solid #bd84a1}input::placeholder{color:#827984}
 .close-gallery{margin-top:30px;padding-top:22px;border-top:1px solid #29282d}.close-gallery h2{margin:0 0 15px;text-align:center;font-size:15px;line-height:1.45;letter-spacing:-.2px;font-weight:650}.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.gallery-tile{position:relative;align-self:start;min-width:0;background:#151519;border-radius:8px;overflow:hidden}.gallery-tile img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain}.gallery-tile .star{position:absolute;top:6px;left:6px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#16131a;font-size:13px;line-height:1;box-shadow:0 2px 6px #0005}@media(max-width:360px){.gallery-grid{gap:5px}.gallery-tile .star{width:19px;height:19px;top:4px;left:4px;font-size:11px}}
 .doll-feature{margin-top:24px;padding:12px;display:grid;grid-template-columns:minmax(0,115px) minmax(0,1fr);gap:15px;align-items:center;background:#17171b;border:1px solid #33303a;border-radius:12px;text-align:left}.doll-feature img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#0e0e11;border-radius:8px;display:block}.doll-feature-copy{min-width:0}.doll-feature-label{font-size:8px;letter-spacing:1.2px;font-weight:800;color:#e3a9c9}.doll-feature h2{font-size:17px;font-weight:700;letter-spacing:-.4px;margin:6px 0}.doll-feature p{font-size:11px;color:#b8adb8;line-height:1.55;margin:0 0 11px}.doll-feature-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#f1d0e0;color:#171016;font-size:10px;font-weight:750;border-radius:7px;min-height:33px;padding:8px 11px}@media(max-width:370px){.doll-feature{grid-template-columns:90px minmax(0,1fr);gap:11px}.doll-feature h2{font-size:15px}.doll-feature p{font-size:10px}}
 .support-contact{margin-bottom:9px;color:#b8aeb6;font-size:11px}.support-contact a{color:#f1d0e0;text-decoration:none}.support-contact a:hover{text-decoration:underline}
+:root{--ig-gradient:linear-gradient(115deg,#833ab4,#c13584 45%,#e1306c 72%,#fd8a4b)}
+.brand img{border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #c13584}
+.insta-heading{display:flex;align-items:center;gap:8px;margin-bottom:9px;color:#e3bacf;font-size:10px;font-weight:750}
+.green-dot{width:9px;height:9px;background:#48d36b;border-radius:50%;box-shadow:0 0 0 3px #2b623b55}
+.signup{margin-top:22px;border:1px solid #39313e;border-radius:17px;padding:20px 17px;background:#141218}
+.signup h2{font-size:20px;letter-spacing:-.6px;margin-bottom:6px;color:#fff}
+.signup-intro{font-size:12px}
+.primary-cta{background:var(--ig-gradient);color:white;min-height:48px;font-size:13px;font-weight:790;box-shadow:0 9px 25px #ae357026}
+.primary-cta:hover{background:linear-gradient(115deg,#9948c4,#d8428e,#ef3975,#ffa35e)}
+.form-small{font-size:10px;color:#a89eaa;line-height:1.55;margin:13px 0 0;text-align:center}
+.close-accounts{border-color:#3a3340}.account-links a{border-color:#483044}
+.join-dialog{width:min(440px,calc(100vw - 28px));padding:0;border:1px solid #544457;border-radius:21px;background:#19151e;color:#fff;box-shadow:0 25px 100px #000b;max-height:calc(100dvh - 26px);overflow:auto}
+.join-dialog::backdrop{background:#030204d9;backdrop-filter:blur(7px)}
+.join-dialog[open]{animation:join-appear .24s ease-out both}
+@keyframes join-appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.dialog-top{height:6px;background:var(--ig-gradient)}
+.dialog-inner{padding:24px 21px 20px}
+.dialog-close{float:right;border:0;background:#342b39;color:#fff;border-radius:50%;font-size:21px;line-height:1;width:30px;height:30px;cursor:pointer}
+.dialog-icon{width:47px;height:47px;margin:2px 0 11px;display:grid;place-items:center;border-radius:15px;background:var(--ig-gradient);font-size:25px}
+.join-dialog h2{font-size:22px;letter-spacing:-.8px;line-height:1.17;margin:0 0 9px}
+.join-dialog p{font-size:12px;color:#beb2c2;line-height:1.7;margin:0 0 14px}
+.join-dialog .priority{border:1px solid #66465b;border-radius:13px;padding:14px;background:#251b29;margin:17px 0 10px}
+.priority-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:10px}
+.priority-head strong{font-size:14px}.priority-head span{font-size:10px;color:#efd7e4;font-weight:700}
+.join-dialog .priority p{font-size:11px;margin:0 0 13px}
+.join-dialog .free{width:100%;margin-top:9px;background:transparent;color:#e6d9e3;border:1px solid #6a5a68;min-height:44px}
+.join-dialog .free:hover{background:#2c2430}
+.join-dialog .fineprint{font-size:10px;color:#978e9a;margin:13px 0 0}
+#dialog-status{min-height:0;margin:8px 0;color:#ffbdc6;font-size:11px}
+@media(prefers-reduced-motion:reduce){.join-dialog[open]{animation:none}}
 footer{text-align:center;color:#807c84;font-size:10px;padding:28px 0 26px}
 </style></head>
 <body><main class="wrap">
@@ -51,52 +81,80 @@ footer{text-align:center;color:#807c84;font-size:10px;padding:28px 0 26px}
 <div class="hero-photo"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/ABD2364C-8308-444A-892A-7D2E2888054B.png?download=true" alt="Bluia Sisters portrait"></div>
 <div class="content">
 <div class="icons"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyz2z19CCq-_qWDHvrHw7iZEdKPkOUlA83Ug3d1j_A9A&amp;s" alt="Close Friends"><span class="insta" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.4"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.8" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></span></div>
-<div class="bubble"><strong>See more on my private Instagram ♡</strong><span>Exclusive photos, videos, Bluia Dolls and Close Friends stories.</span></div>
-<section class="close-accounts" aria-label="Instagram Close Friends accounts"><strong>Your membership includes these Instagram Close Friends lists:</strong><div class="account-links"><a href="https://www.instagram.com/bluia_sisters/" target="_blank" rel="noopener noreferrer">@bluia_sisters ↗</a><a href="https://www.instagram.com/bluia_dolls/" target="_blank" rel="noopener noreferrer">@bluia_dolls ↗</a><a href="https://www.instagram.com/vebluia/" target="_blank" rel="noopener noreferrer">@vebluia ↗</a></div></section>
-<div class="membership-action"><p class="price">$5 <small>/ month</small></p>
-<a class="btn primary-cta" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Join Close Friends — $5/month ↗</a>
-<p class="checkout-note">Secure Stripe checkout · Monthly subscription</p></div>
-<section class="signup" id="submit-details"><h2>Paid? Just one more step ♡</h2><p class="signup-intro">Return here after payment. Enter your Instagram username and the <strong>same email</strong> used at Stripe checkout.</p>
+<div class="bubble"><strong>Join my Instagram Close Friends ♡</strong><span>Private photos, videos, stories and new Bluia Dolls. Start by entering your details below.</span></div>
+<section class="close-accounts" aria-label="Instagram Close Friends accounts"><strong>Request access to these Instagram Close Friends lists:</strong><div class="account-links"><a href="https://www.instagram.com/bluia_sisters/" target="_blank" rel="noopener noreferrer">@bluia_sisters ↗</a><a href="https://www.instagram.com/bluia_dolls/" target="_blank" rel="noopener noreferrer">@bluia_dolls ↗</a><a href="https://www.instagram.com/vebluia/" target="_blank" rel="noopener noreferrer">@vebluia ↗</a></div></section>
+<section class="signup" id="submit-details">
+<div class="insta-heading"><span class="green-dot" aria-hidden="true"></span> Instagram Close Friends Request</div>
+<h2>Join my Close Friends ♡</h2><p class="signup-intro">Enter your Instagram username and email. Choose how you want to join in the next step.</p>
 <form id="signup">
 <div class="field"><label for="instagram">Instagram username</label><input id="instagram" name="instagram" placeholder="@username" autocomplete="off" maxlength="31" pattern="@?[A-Za-z0-9._]{1,30}" required></div>
-<div class="field"><label for="email">Payment email</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required></div>
-<button class="btn" type="submit" id="save">Send my Instagram details →</button><p id="status" role="status" aria-live="polite"></p>
+<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required></div>
+<button class="btn primary-cta" type="submit" id="save">Continue →</button><p id="status" role="status" aria-live="polite"></p>
 </form>
-<div class="membership-help"><p><strong>When will I get access?</strong> Your account is added after payment is checked. This is a manual step, not instant.</p><p><strong>Cancellation &amp; billing:</strong> This is a recurring $5/month subscription. Refer to your Stripe receipt or contact <a href="mailto:vbluia@outlook.com?subject=Close%20Friends%20Subscription%20Help">support</a> for help managing or cancelling it.</p><p><strong>Need help?</strong> <a href="mailto:vbluia@outlook.com">vbluia@outlook.com</a></p></div>
+<p class="form-small">Priority membership is $5/month. You can also send a free request with a longer waiting time.</p>
 </section>
 </div><section class="close-gallery" aria-labelledby="gallery-title"><h2 id="gallery-title">Here is what I share with my Close Friends on Instagram — so join now!</h2><div class="gallery-grid"><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/015259FA-70A8-4A7A-9C83-C6866EB6B534.png?download=true" alt="Close Friends photo 1" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/2184DAD8-91FF-4DDE-B089-3D972B6013E3.png?download=true" alt="Close Friends photo 2" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/28B17FE1-048C-4ABA-A3CE-4CBEE15257F5.png?download=true" alt="Close Friends photo 3" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/304208A3-5E58-4041-AD76-B18394E82ACD.png?download=true" alt="Close Friends photo 4" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/69D06378-88B6-414C-8D7A-5246848ED181.png?download=true" alt="Close Friends photo 5" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/6BE28F8E-F7A3-4038-B51D-7521F73299FF.png?download=true" alt="Close Friends photo 6" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/6FDBDC7D-E7B1-49CF-9096-3406E77BF2A8.png?download=true" alt="Close Friends photo 7" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/9A5B6CCD-10D8-494E-924A-0974323745AF.png?download=true" alt="Close Friends photo 8" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/E4AAC304-27ED-4F27-9A7F-33B1A3776C1B.png?download=true" alt="Close Friends photo 9" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/E80F090B-EC96-4507-A756-0FFB0AF3CEE4.png?download=true" alt="Close Friends photo 10" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/EEA6B55D-8B81-41EF-AEEF-D028ED1C8A9F.png?download=true" alt="Close Friends photo 11" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/EEDEADAB-89A8-4F14-8E8B-76341982C0CF.png?download=true" alt="Close Friends photo 12" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/FE78F124-B34B-4972-B0B6-9FEA319660FD.png?download=true" alt="Close Friends photo 13" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div></div></section><section class="doll-feature" aria-labelledby="doll-feature-title"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true" alt="Bluia Doll from the Close Friends collection" loading="lazy" decoding="async"><div class="doll-feature-copy"><span class="doll-feature-label">CLOSE FRIENDS EXCLUSIVE</span><h2 id="doll-feature-title">Bluia Dolls</h2><p>Discover my Bluia Dolls collection and new creations shared with Close Friends on Instagram.</p><a href="/dollsubs/" class="doll-feature-btn">Explore Bluia Dolls ↗</a></div></section><footer><div class="support-contact">Support: <a href="mailto:vbluia@outlook.com">vbluia@outlook.com</a></div>© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
+<dialog class="join-dialog" id="join-dialog" aria-labelledby="dialog-title">
+<div class="dialog-top"></div><div class="dialog-inner">
+<button class="dialog-close" id="dialog-close" type="button" aria-label="Close">×</button>
+<div class="dialog-icon" aria-hidden="true">♡</div>
+<h2 id="dialog-title">You're one step away!</h2>
+<p>Choose how to join the Bluia Sisters Close Friends lists on Instagram.</p>
+<div class="priority"><div class="priority-head"><strong>✨ Priority access</strong><span>$5 / month</span></div>
+<p>Pay the joining fee to skip the free-request waiting list. Your account is added after payment verification.</p>
+<button type="button" id="priority-button" class="btn primary-cta">Pay $5/month and join →</button></div>
+<button type="button" id="free-button" class="btn free">Submit without paying</button>
+<p class="fineprint">Free requests join the waiting list and take longer to process. Approval is not guaranteed. Paid access is a recurring subscription, not a one-time fee.</p>
+<p id="dialog-status" role="status" aria-live="polite"></p>
+</div></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,push} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-const firebaseConfig={
-apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",
-authDomain:"jacobflyer-8c49c.firebaseapp.com",
-databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",
-projectId:"jacobflyer-8c49c",
-storageBucket:"jacobflyer-8c49c.firebasestorage.app",
-messagingSenderId:"599616508590",
-appId:"1:599616508590:web:0dd3c27564668a6a30133f",
-measurementId:"G-S46CHYYQT7"
-};
+const firebaseConfig={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f",measurementId:"G-S46CHYYQT7"};
 const db=getDatabase(initializeApp(firebaseConfig));
-const form=document.getElementById("signup"),status=document.getElementById("status"),submit=document.getElementById("save");
-form.addEventListener("submit",async e=>{
- e.preventDefault();
+const form=document.getElementById("signup"),status=document.getElementById("status");
+const dialog=document.getElementById("join-dialog");
+const priority=document.getElementById("priority-button"),free=document.getElementById("free-button");
+const dialogStatus=document.getElementById("dialog-status");
+let draft=null;
+function setBusy(b){priority.disabled=free.disabled=b;priority.textContent=b?"Saving request…":"Pay $5/month and join →";free.textContent=b?"Saving request…":"Submit without paying";}
+form.addEventListener("submit",event=>{
+ event.preventDefault();
  if(!form.reportValidity())return;
  const username=document.getElementById("instagram").value.trim().replace(/^@/,"");
  const email=document.getElementById("email").value.trim().toLowerCase();
  if(!/^[A-Za-z0-9._]{1,30}$/.test(username)){status.textContent="Enter a valid Instagram username.";status.className="error";return;}
- submit.disabled=true;submit.textContent="Submitting…";status.textContent="Saving your details…";status.className="";
+ draft={instagramUsername:username,paymentEmail:email};
+ dialogStatus.textContent="";status.textContent="";status.className="";
+ dialog.showModal();
+});
+document.getElementById("dialog-close").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+async function saveRequest(type){
+ if(!draft)return false;
+ setBusy(true);dialogStatus.textContent="";
  try{
-   await push(ref(db,"closeFriendsSignups"),{instagramUsername:username,paymentEmail:email});
-   form.reset();status.textContent="Details submitted! Your account can be added after payment verification.";status.className="success";
+   await push(ref(db,"closeFriendsSignups"),{...draft,requestType:type,paymentStatus:"unverified",submittedAt:Date.now()});
+   return true;
  }catch(error){
-   status.textContent="Could not save your details. Please contact vbluia@outlook.com or try again.";status.className="error";
-   console.error("Firebase signup failed:",error.code||error.message);
- }finally{submit.disabled=false;submit.textContent="Send my Instagram details →";}
+   dialogStatus.textContent="Request could not be saved ("+(error.code||error.message||"unknown")+"). Try again or email vbluia@outlook.com.";
+   return false;
+ }finally{setBusy(false);}
+}
+priority.addEventListener("click",async()=>{
+ if(!await saveRequest("priority_payment_pending"))return;
+ dialog.close();form.reset();draft=null;
+ status.textContent="Request saved. Complete Stripe checkout; priority access requires verified payment.";
+ status.className="success";
+ window.location.assign("https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a");
+});
+free.addEventListener("click",async()=>{
+ if(!await saveRequest("free_waitlist"))return;
+ dialog.close();form.reset();draft=null;
+ status.textContent="Your free request was submitted. Free requests take longer and approval is not guaranteed.";
+ status.className="success";status.scrollIntoView({block:"center",behavior:"smooth"});
 });
 </script>
 
-</body></html>
 </body></html>
