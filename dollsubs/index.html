@@ -45,6 +45,7 @@ input:focus{outline:2px solid #bd84a1}input::placeholder{color:#827984}
 #doll-enlarged{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 12px);object-fit:contain}
 #doll-close{position:absolute;top:10px;right:10px;z-index:3;display:grid;place-items:center;width:39px;height:39px;border:0;border-radius:50%;background:#000c;color:white;font-size:27px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.doll-lightbox[open]{animation:none}}
+.support-contact{margin-bottom:9px;color:#b8aeb6;font-size:11px}.support-contact a{color:#f1d0e0;text-decoration:none}.support-contact a:hover{text-decoration:underline}
 footer{text-align:center;color:#807c84;font-size:10px;padding:28px 0 26px}
 </style></head>
 <body><main class="wrap">
@@ -88,7 +89,7 @@ footer{text-align:center;color:#807c84;font-size:10px;padding:28px 0 26px}
 <button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 17" data-photo="16"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/FDC1B030-60A4-4337-BFD1-87D2D44630D8.png?download=true" alt="Bluia Doll 17" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
 </div></section>
 <dialog id="doll-lightbox" class="doll-lightbox" aria-label="Enlarged Bluia Doll photo"><div class="doll-lightbox-body"><button id="doll-close" type="button" aria-label="Close photo">×</button><img id="doll-enlarged" alt="Enlarged Bluia Doll"></div></dialog>
-<footer>© 2026 Bluia Sisters. All rights reserved.</footer>
+<footer><div class="support-contact">Support: <a href="mailto:vbluia@outlook.com">vbluia@outlook.com</a></div>© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
