@@ -1,60 +1,135 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e9f4ff"><meta name="description" content="Bluia Dolls for Instagram Close Friends. Discover new Bluia Sisters dolls and creations.">
-<link rel="canonical" href="https://www.bluias.com/dollsubs/">
-<meta property="og:title" content="Bluia Dolls — Close Friends">
-<meta property="og:image" content="https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true">
-<title>Bluia Dolls — Close Friends</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090b"><meta name="description" content="Bluia Dolls Close Friends — discover exclusive new Bluia Dolls, shared with Instagram Close Friends.">
+<link rel="canonical" href="https://www.bluias.com/dollsubs/"><title>Bluia Dolls — Close Friends</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-html,body{margin:0;background:#fff;color:#161616}
-header{min-height:62px;padding:12px clamp(14px,3vw,30px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(112deg,#eef8ff 0%,#dcefff 48%,#b5dbff 100%);border-bottom:1px solid #b6d6f5}
-h1{font-size:clamp(18px,4vw,25px);letter-spacing:-.7px;color:#14549b;margin:0;font-weight:850}
-header a{font-size:11px;font-weight:800;text-decoration:none;background:#207ad1;color:#fff;padding:9px 12px;border-radius:9px;white-space:nowrap}
-main{width:min(100%,1080px);margin:auto}
-.intro{padding:18px 15px 20px;text-align:center;background:#f7fbff;border-bottom:1px solid #e3edf8}
-.intro h2{color:#18579b;font-size:clamp(17px,4vw,23px);line-height:1.35;letter-spacing:-.5px;margin:0 auto 8px;max-width:570px}
-.intro p{font-size:12px;color:#55718f;margin:0 auto;max-width:500px;line-height:1.6}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px}
-.photo{position:relative;display:block;width:100%;aspect-ratio:3/4;min-width:0;overflow:hidden;padding:0;border:0;border-radius:5px;background:#edf5fd;cursor:pointer}
-.photo img{display:block;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .28s}
-.photo.ready img{opacity:1}
-.photo:focus-visible{outline:3px solid #277bc6;outline-offset:-3px}
-.photo .loader{position:absolute;inset:0;display:grid;place-items:center;color:#5798d7;font-size:18px;pointer-events:none}
-.photo.ready .loader,.photo.failed .loader{display:none}
-.photo.failed:after{content:"Image unavailable";font-size:10px;display:grid;place-items:center;position:absolute;inset:0;color:#65839d}
-footer{padding:20px;text-align:center;font-size:11px;color:#97a9bb}
-dialog{border:0;border-radius:20px;background:#111720;box-shadow:0 20px 85px #000b;padding:0;width:min(1100px,calc(100vw - 12px));max-width:1100px;max-height:calc(100dvh - 12px);overflow:hidden}
-dialog::backdrop{background:#000d}
-dialog[open]{animation:show .3s ease both}
-@keyframes show{from{opacity:0;transform:scale(.97) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
-.dialog-body{position:relative;display:grid;place-items:center;max-height:calc(100dvh - 12px);min-height:140px}
-#large{max-width:100%;max-height:calc(100dvh - 12px);width:auto;height:auto;object-fit:contain;border-radius:14px;display:block}
-#close{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:#000b;color:#fff;font-size:28px;cursor:pointer}
-@media(max-width:600px){header{min-height:56px}.gallery{gap:3px;padding:3px}.intro{padding:16px 13px}header a{font-size:10px;padding:8px 10px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+:root{color-scheme:dark;--bg:#08090b;--muted:#a19ca5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#faf5f7;font:12px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+header{height:64px;display:flex;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:-.2px;font-weight:750}
+.brand img{width:43px;height:43px;object-fit:contain;background:#fff;padding:3px;border-radius:10px}
+.hero-photo{margin:0 -16px;background:var(--bg)}
+.hero-photo img{width:100%;height:auto;display:block;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%)}
+.content{max-width:475px;margin:-8px auto 0;position:relative;text-align:center}
+.icons{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:12px}
+.icons img{width:36px;height:36px;object-fit:contain;background:#fff;padding:2px;border-radius:9px}
+.insta{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:linear-gradient(140deg,#833ab4,#fd1d1d 60%,#fcb045);color:#fff}
+.insta svg{width:25px;height:25px}
+/* Slow, endlessly alternating Close Friends / Instagram icon positions */
+.icons img,.icons .insta{flex:0 0 36px;will-change:transform}
+.icons img{animation:swap-right 8s ease-in-out infinite;position:relative;z-index:2}
+.icons .insta{animation:swap-left 8s ease-in-out infinite;position:relative;z-index:1}
+@keyframes swap-right{0%,14%{transform:translateX(0)}40%,60%{transform:translateX(44px)}86%,100%{transform:translateX(0)}}
+@keyframes swap-left{0%,14%{transform:translateX(0)}40%,60%{transform:translateX(-44px)}86%,100%{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.icons img,.icons .insta{animation:none;will-change:auto}}
+
+.bubble{position:relative;background:#1a1b20;border:1px solid #383239;color:#f5eaf0;border-radius:17px;padding:17px 18px;font-size:14px;font-weight:550;line-height:1.55;text-align:center;margin:0 0 23px;box-shadow:0 8px 26px #0005}
+.bubble:after{content:"";position:absolute;top:-7px;left:calc(50% - 7px);width:12px;height:12px;transform:rotate(45deg);background:#1a1b20;border-top:1px solid #383239;border-left:1px solid #383239}
+.quick-steps{list-style:none;padding:0;margin:-7px 0 22px;display:grid;gap:7px;text-align:left}.quick-steps li{display:flex;align-items:baseline;gap:10px;font-size:10px;color:#c7c0c8;line-height:1.55}.quick-steps li span{font-size:9px;color:#e4aec9;font-weight:800;letter-spacing:.5px;flex:none}
+.price{font-size:23px;font-weight:750;line-height:1.1;margin:0 0 12px}.price small{font-size:11px;color:#aca3ac;font-weight:450}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;padding:11px;border:0;border-radius:9px;background:#f1d0e0;color:#1b1118;text-decoration:none;cursor:pointer;font:750 12px Inter,Arial,sans-serif}
+.btn:hover{background:#ffedf6}.btn:disabled{opacity:.55}
+.signup{margin-top:24px;padding-top:23px;border-top:1px solid #29282d;text-align:left}
+.signup h2{margin:0 0 13px;font-size:15px;font-weight:650;letter-spacing:-.2px}
+label{display:block;color:#d4ccd3;font-size:11px;font-weight:650;margin-bottom:5px}
+.field{margin-bottom:13px}input{display:block;width:100%;min-height:43px;background:#151519;border:1px solid #39343d;border-radius:8px;color:#fff;padding:9px 12px;font:16px Inter,Arial,sans-serif}
+input:focus{outline:2px solid #bd84a1}input::placeholder{color:#827984}
+#status{font-size:11px;margin:9px 0 0;color:#c6a9b8}#status.success{color:#85d5a5}#status.error{color:#f3a0a9}
+.close-gallery{margin-top:30px;padding-top:22px;border-top:1px solid #29282d}.close-gallery h2{margin:0 0 15px;text-align:center;font-size:15px;line-height:1.45;letter-spacing:-.2px;font-weight:650}.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.gallery-tile{position:relative;align-self:start;min-width:0;background:#151519;border-radius:8px;overflow:hidden}.gallery-tile img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain}.gallery-tile .star{position:absolute;top:6px;left:6px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#16131a;font-size:13px;line-height:1;box-shadow:0 2px 6px #0005}@media(max-width:360px){.gallery-grid{gap:5px}.gallery-tile .star{width:19px;height:19px;top:4px;left:4px;font-size:11px}}
+.doll-feature{margin-top:24px;padding:12px;display:grid;grid-template-columns:minmax(0,115px) minmax(0,1fr);gap:15px;align-items:center;background:#17171b;border:1px solid #33303a;border-radius:12px;text-align:left}.doll-feature img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#0e0e11;border-radius:8px;display:block}.doll-feature-copy{min-width:0}.doll-feature-label{font-size:8px;letter-spacing:1.2px;font-weight:800;color:#e3a9c9}.doll-feature h2{font-size:17px;font-weight:700;letter-spacing:-.4px;margin:6px 0}.doll-feature p{font-size:11px;color:#b8adb8;line-height:1.55;margin:0 0 11px}.doll-feature-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#f1d0e0;color:#171016;font-size:10px;font-weight:750;border-radius:7px;min-height:33px;padding:8px 11px}@media(max-width:370px){.doll-feature{grid-template-columns:90px minmax(0,1fr);gap:11px}.doll-feature h2{font-size:15px}.doll-feature p{font-size:10px}}
+.gallery-tile{padding:0;border:0;cursor:pointer;text-align:left}.gallery-tile:focus-visible{outline:2px solid #f1d0e0;outline-offset:2px}
+.doll-lightbox{width:min(980px,calc(100vw - 12px));max-width:980px;max-height:calc(100dvh - 12px);padding:0;border:0;border-radius:16px;background:#101014;box-shadow:0 20px 70px #000b;overflow:hidden}
+.doll-lightbox::backdrop{background:#000d}.doll-lightbox[open]{animation:doll-pop .25s ease both}@keyframes doll-pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.doll-lightbox-body{position:relative;display:grid;place-items:center;max-height:calc(100dvh - 12px);min-height:120px}
+#doll-enlarged{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 12px);object-fit:contain}
+#doll-close{position:absolute;top:10px;right:10px;z-index:3;display:grid;place-items:center;width:39px;height:39px;border:0;border-radius:50%;background:#000c;color:white;font-size:27px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.doll-lightbox[open]{animation:none}}
+footer{text-align:center;color:#807c84;font-size:10px;padding:28px 0 26px}
 </style></head>
-<body><header><h1>Bluia Dolls · Close Friends</h1><a href="/">Join Close Friends ♡</a></header>
-<main><section class="intro"><h2>New Bluia Dolls, shared with my Close Friends ♡</h2><p>A special look at my Bluia Dolls collection. Join my Instagram Close Friends to see new dolls and creations shared there.</p></section>
-<section class="gallery" id="gallery" aria-label="Bluia Dolls photo gallery"></section></main>
+<body><main class="wrap">
+<header><div class="brand"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyz2z19CCq-_qWDHvrHw7iZEdKPkOUlA83Ug3d1j_A9A&amp;s" alt="Close Friends icon">Bluia Dolls Close Friends</div></header>
+<div class="hero-photo"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true" alt="Bluia Doll cover" fetchpriority="high"></div>
+<div class="content">
+<div class="icons"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyz2z19CCq-_qWDHvrHw7iZEdKPkOUlA83Ug3d1j_A9A&amp;s" alt="Close Friends"><span class="insta" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.4"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.8" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></span></div>
+<div class="bubble">I'll share my new Bluia Dolls with you on Instagram Close Friends. Join below ♡</div>
+<ol class="quick-steps" aria-label="How to join">
+<li><span>01</span>Pay the $5 monthly fee</li>
+<li><span>02</span>Submit your Instagram username and payment email</li>
+<li><span>03</span>Get added after payment verification</li>
+</ol>
+<p class="price">$5 <small>/ month</small></p>
+<a class="btn" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">1. Pay the joining fee ↗</a>
+<section class="signup"><h2>2. Submit your details</h2>
+<form id="signup">
+<div class="field"><label for="instagram">Instagram username</label><input id="instagram" name="instagram" placeholder="@username" autocomplete="off" maxlength="31" pattern="@?[A-Za-z0-9._]{1,30}" required></div>
+<div class="field"><label for="email">Payment email</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required></div>
+<button class="btn" type="submit" id="save">Submit my details →</button><p id="status" role="status" aria-live="polite"></p>
+</form>
+</section>
+</div><section class="close-gallery" aria-labelledby="gallery-title">
+<h2 id="gallery-title">New Bluia Dolls I share with my Close Friends ♡</h2>
+<div class="gallery-grid">
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 2" data-photo="1"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/345FA964-E24B-4105-AF88-1EBEF0A2B406.png?download=true" alt="Bluia Doll 2" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 3" data-photo="2"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/3A392B8B-73B2-49C7-9BD3-5F3B9BE62B51.png?download=true" alt="Bluia Doll 3" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 4" data-photo="3"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/3FD66B3C-BCC7-4C0E-A8FC-5C0AC3C54355.png?download=true" alt="Bluia Doll 4" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 5" data-photo="4"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/5CE15539-CF2C-41BC-AA2D-2FC6DA951809.png?download=true" alt="Bluia Doll 5" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 6" data-photo="5"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/601F38E9-6F6A-4648-B9DA-DE62638F4BEA.png?download=true" alt="Bluia Doll 6" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 7" data-photo="6"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/602E7B3D-3810-4F66-A1DA-A89F8AD8CC53.png?download=true" alt="Bluia Doll 7" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 8" data-photo="7"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/66F778D0-ADA9-4872-8DF4-4BC379540A15.png?download=true" alt="Bluia Doll 8" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 9" data-photo="8"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/710D085C-F0EE-4720-8E8E-9E4A2B35FAD1.png?download=true" alt="Bluia Doll 9" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 10" data-photo="9"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/7D5E9D63-DEA1-4BA1-BF0D-80BF8EE2A6D3.png?download=true" alt="Bluia Doll 10" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 11" data-photo="10"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/801449BE-F411-4A44-A7F5-8BC4BC1EF16B.png?download=true" alt="Bluia Doll 11" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 12" data-photo="11"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/A8148BFE-501D-46BA-9EC9-05FCC3866753.png?download=true" alt="Bluia Doll 12" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 13" data-photo="12"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/BC771750-4B57-4359-9A64-AB1EBF9F62DF.png?download=true" alt="Bluia Doll 13" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 14" data-photo="13"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/C38F24D8-72FD-45E9-9217-C84BD691B0B2.png?download=true" alt="Bluia Doll 14" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 15" data-photo="14"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/C8A44136-7677-4C1F-A0A4-0555EB4D0A05.png?download=true" alt="Bluia Doll 15" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 16" data-photo="15"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/F91E5726-8BA6-4202-AD1B-6DE71D2510CC.png?download=true" alt="Bluia Doll 16" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+<button class="gallery-tile" type="button" aria-label="Enlarge Bluia Doll 17" data-photo="16"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/FDC1B030-60A4-4337-BFD1-87D2D44630D8.png?download=true" alt="Bluia Doll 17" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></button>
+</div></section>
+<dialog id="doll-lightbox" class="doll-lightbox" aria-label="Enlarged Bluia Doll photo"><div class="doll-lightbox-body"><button id="doll-close" type="button" aria-label="Close photo">×</button><img id="doll-enlarged" alt="Enlarged Bluia Doll"></div></dialog>
 <footer>© 2026 Bluia Sisters. All rights reserved.</footer>
-<dialog id="dialog" aria-label="Enlarged Bluia Doll photo"><div class="dialog-body"><button id="close" type="button" aria-label="Close photo">×</button><img id="large" alt="Bluia Doll"></div></dialog>
-<script>
-const sources=["https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/345FA964-E24B-4105-AF88-1EBEF0A2B406.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/3A392B8B-73B2-49C7-9BD3-5F3B9BE62B51.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/3FD66B3C-BCC7-4C0E-A8FC-5C0AC3C54355.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/5CE15539-CF2C-41BC-AA2D-2FC6DA951809.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/601F38E9-6F6A-4648-B9DA-DE62638F4BEA.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/602E7B3D-3810-4F66-A1DA-A89F8AD8CC53.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/66F778D0-ADA9-4872-8DF4-4BC379540A15.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/710D085C-F0EE-4720-8E8E-9E4A2B35FAD1.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/7D5E9D63-DEA1-4BA1-BF0D-80BF8EE2A6D3.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/801449BE-F411-4A44-A7F5-8BC4BC1EF16B.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/A8148BFE-501D-46BA-9EC9-05FCC3866753.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/BC771750-4B57-4359-9A64-AB1EBF9F62DF.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/C38F24D8-72FD-45E9-9217-C84BD691B0B2.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/C8A44136-7677-4C1F-A0A4-0555EB4D0A05.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/F91E5726-8BA6-4202-AD1B-6DE71D2510CC.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/FDC1B030-60A4-4337-BFD1-87D2D44630D8.png?download=true"];
-const gallery=document.getElementById('gallery'),dialog=document.getElementById('dialog'),large=document.getElementById('large'),close=document.getElementById('close');
-let previous=null;
-sources.forEach((url,index)=>{
-  const button=document.createElement('button');button.type='button';button.className='photo';button.setAttribute('aria-label','View Bluia Doll '+(index+1));
-  const loader=document.createElement('span');loader.className='loader';loader.textContent='•••';loader.setAttribute('aria-hidden','true');
-  const img=document.createElement('img');img.alt='Bluia Doll '+(index+1);img.loading='lazy';img.decoding='async';
-  img.addEventListener('load',()=>button.classList.add('ready'),{once:true});
-  img.addEventListener('error',()=>button.classList.add('failed'),{once:true});
-  img.src=url;button.append(loader,img);
-  button.addEventListener('click',()=>{previous=button;large.src=url;large.alt=img.alt;dialog.showModal();close.focus();});
-  gallery.append(button);
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getDatabase,ref,push} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+const firebaseConfig={
+apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",
+authDomain:"jacobflyer-8c49c.firebaseapp.com",
+databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",
+projectId:"jacobflyer-8c49c",
+storageBucket:"jacobflyer-8c49c.firebasestorage.app",
+messagingSenderId:"599616508590",
+appId:"1:599616508590:web:0dd3c27564668a6a30133f",
+measurementId:"G-S46CHYYQT7"
+};
+const db=getDatabase(initializeApp(firebaseConfig));
+const form=document.getElementById("signup"),status=document.getElementById("status"),submit=document.getElementById("save");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ const username=document.getElementById("instagram").value.trim().replace(/^@/,"");
+ const email=document.getElementById("email").value.trim().toLowerCase();
+ if(!/^[A-Za-z0-9._]{1,30}$/.test(username)){status.textContent="Enter a valid Instagram username.";status.className="error";return;}
+ submit.disabled=true;submit.textContent="Submitting…";status.textContent="Saving your details…";status.className="";
+ try{
+   await push(ref(db,"closeFriendsSignups"),{instagramUsername:username,paymentEmail:email});
+   form.reset();status.textContent="Details submitted! Your account can be added after payment verification.";status.className="success";
+ }catch(error){
+   status.textContent="Could not save your details. Please try again or contact us.";status.className="error";
+   console.error("Firebase signup failed:",error.code||error.message);
+ }finally{submit.disabled=false;submit.textContent="Submit my details →";}
 });
+</script>
+
+<script>
+(()=>{
+const sources=["https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/345FA964-E24B-4105-AF88-1EBEF0A2B406.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/3A392B8B-73B2-49C7-9BD3-5F3B9BE62B51.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/3FD66B3C-BCC7-4C0E-A8FC-5C0AC3C54355.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/5CE15539-CF2C-41BC-AA2D-2FC6DA951809.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/601F38E9-6F6A-4648-B9DA-DE62638F4BEA.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/602E7B3D-3810-4F66-A1DA-A89F8AD8CC53.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/66F778D0-ADA9-4872-8DF4-4BC379540A15.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/710D085C-F0EE-4720-8E8E-9E4A2B35FAD1.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/7D5E9D63-DEA1-4BA1-BF0D-80BF8EE2A6D3.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/801449BE-F411-4A44-A7F5-8BC4BC1EF16B.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/A8148BFE-501D-46BA-9EC9-05FCC3866753.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/BC771750-4B57-4359-9A64-AB1EBF9F62DF.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/C38F24D8-72FD-45E9-9217-C84BD691B0B2.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/C8A44136-7677-4C1F-A0A4-0555EB4D0A05.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/F91E5726-8BA6-4202-AD1B-6DE71D2510CC.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/FDC1B030-60A4-4337-BFD1-87D2D44630D8.png?download=true"];
+const dialog=document.getElementById('doll-lightbox'),large=document.getElementById('doll-enlarged'),close=document.getElementById('doll-close');let previous;
+document.querySelectorAll('.gallery-tile[data-photo]').forEach(tile=>tile.addEventListener('click',()=>{previous=tile;const i=Number(tile.dataset.photo);large.src=sources[i];large.alt='Bluia Doll '+(i+1);dialog.showModal();close.focus();}));
 close.addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
 dialog.addEventListener('close',()=>{large.removeAttribute('src');previous?.focus();});
+})();
 </script></body></html>
+</body></html>
