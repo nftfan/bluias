@@ -74,6 +74,37 @@ input:focus{outline:2px solid #bd84a1}input::placeholder{color:#827984}
 .join-dialog .fineprint{font-size:10px;color:#978e9a;margin:13px 0 0}
 #dialog-status{min-height:0;margin:8px 0;color:#ffbdc6;font-size:11px}
 @media(prefers-reduced-motion:reduce){.join-dialog[open]{animation:none}}
+/* Higher-contrast Instagram-style typography and readable cards */
+body{line-height:1.55}
+.bubble{background:#211b25;border-color:#554050;box-shadow:0 12px 30px #0006}
+.bubble strong{font-size:17px;color:#fff}.bubble span{font-size:12px;color:#e3d4de}
+.close-accounts{background:#1b1720;border-color:#534052;border-radius:13px}
+.close-accounts strong{font-size:12px;color:#fff}
+.account-links a{background:#312333;border-color:#69445e;color:#ffe1ef;font-size:12px}
+.signup{background:#201a23;border-color:#644859;box-shadow:0 10px 38px #0006}
+.insta-heading{font-size:11px;color:#f7d5e8}
+.signup h2{font-size:22px;line-height:1.25}
+.signup-intro{font-size:13px;line-height:1.65;color:#eee0e9;background:#2b222e;border:1px solid #554057;border-radius:10px;padding:12px 13px}
+.signup-intro strong{color:#fff;font-weight:790}
+.field label{font-size:12px;color:#f8eaf3}
+.field input{background:#100f14;border-color:#796578;color:#fff;font-size:16px;min-height:47px}
+.field-hint{margin:6px 0 0;font-size:11px;color:#f4c9df;line-height:1.5}
+.form-small{font-size:11px;color:#d0beca}
+.join-dialog{background:#211a25;border-color:#82627c}
+.dialog-inner{padding:24px 21px 22px}
+.join-dialog h2{font-size:23px}
+.join-dialog p{color:#eddee9;font-size:13px}
+.join-dialog .priority{background:#312337;border:1px solid #9a6688}
+.priority-head strong{font-size:16px;color:#fff}
+.priority-head span{font-size:12px;color:#fff4fa;background:#643c56;border-radius:20px;padding:5px 9px}
+.join-dialog .priority p{font-size:12px;color:#eee0e9}
+.match-email{margin:11px 0 14px;padding:12px;border-radius:10px;background:#120f16;border:1px solid #9f668a;overflow-wrap:anywhere}
+.match-email strong{display:block;color:#ffdfed;font-size:12px;margin:0 0 3px}
+.match-email span{display:block;color:#fff;font-size:14px;font-weight:780;line-height:1.5}
+.match-email small{display:block;color:#d1b7c8;margin-top:5px;font-size:11px;line-height:1.5}
+.join-dialog .free{background:#342c38;color:#fff;border-color:#8b7288;font-size:12px;font-weight:700}
+.join-dialog .fineprint{font-size:11px;color:#c6b6c4;line-height:1.6}
+
 footer{text-align:center;color:#807c84;font-size:10px;padding:28px 0 26px}
 </style></head>
 <body><main class="wrap">
@@ -85,10 +116,10 @@ footer{text-align:center;color:#807c84;font-size:10px;padding:28px 0 26px}
 <section class="close-accounts" aria-label="Instagram Close Friends accounts"><strong>Request access to these Instagram Close Friends lists:</strong><div class="account-links"><a href="https://www.instagram.com/bluia_sisters/" target="_blank" rel="noopener noreferrer">@bluia_sisters ↗</a><a href="https://www.instagram.com/bluia_dolls/" target="_blank" rel="noopener noreferrer">@bluia_dolls ↗</a><a href="https://www.instagram.com/vebluia/" target="_blank" rel="noopener noreferrer">@vebluia ↗</a></div></section>
 <section class="signup" id="submit-details">
 <div class="insta-heading"><span class="green-dot" aria-hidden="true"></span> Instagram Close Friends Request</div>
-<h2>Join my Close Friends ♡</h2><p class="signup-intro">Enter your Instagram username and email. Choose how you want to join in the next step.</p>
+<h2>Join my Close Friends ♡</h2><p class="signup-intro">Enter your Instagram username and email, then choose priority or free access. <strong>If you choose to pay, use this exact same email at Stripe checkout.</strong></p>
 <form id="signup">
 <div class="field"><label for="instagram">Instagram username</label><input id="instagram" name="instagram" placeholder="@username" autocomplete="off" maxlength="31" pattern="@?[A-Za-z0-9._]{1,30}" required></div>
-<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required></div>
+<div class="field"><label for="email">Email address (use the same email at Stripe)</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required><p class="field-hint">Paying? This must match your Stripe payment email.</p></div>
 <button class="btn primary-cta" type="submit" id="save">Continue →</button><p id="status" role="status" aria-live="polite"></p>
 </form>
 <p class="form-small">Priority membership is $5/month. You can also send a free request with a longer waiting time.</p>
@@ -100,12 +131,12 @@ footer{text-align:center;color:#807c84;font-size:10px;padding:28px 0 26px}
 <button class="dialog-close" id="dialog-close" type="button" aria-label="Close">×</button>
 <div class="dialog-icon" aria-hidden="true">♡</div>
 <h2 id="dialog-title">You're one step away!</h2>
-<p>Choose how to join the Bluia Sisters Close Friends lists on Instagram.</p>
+<p>Your details are ready. Choose priority paid processing or the free waiting list.</p>
 <div class="priority"><div class="priority-head"><strong>✨ Priority access</strong><span>$5 / month</span></div>
-<p>Pay the joining fee to skip the free-request waiting list. Your account is added after payment verification.</p>
-<button type="button" id="priority-button" class="btn primary-cta">Pay $5/month and join →</button></div>
+<p>Skip the free waiting list with priority processing after payment verification.</p><div class="match-email"><strong>Use this same email at Stripe checkout:</strong><span id="checkout-email"></span><small>Use the exact email you entered in the form so we can match your payment.</small></div>
+<button type="button" id="priority-button" class="btn primary-cta">Continue to Stripe — $5/month →</button></div>
 <button type="button" id="free-button" class="btn free">Submit without paying</button>
-<p class="fineprint">Free requests join the waiting list and take longer to process. Approval is not guaranteed. Paid access is a recurring subscription, not a one-time fee.</p>
+<p class="fineprint">Free requests take longer and approval is not guaranteed. Priority is $5/month, billed as a recurring subscription; access is subject to payment verification.</p>
 <p id="dialog-status" role="status" aria-live="polite"></p>
 </div></dialog>
 <script type="module">
@@ -118,7 +149,7 @@ const dialog=document.getElementById("join-dialog");
 const priority=document.getElementById("priority-button"),free=document.getElementById("free-button");
 const dialogStatus=document.getElementById("dialog-status");
 let draft=null;
-function setBusy(b){priority.disabled=free.disabled=b;priority.textContent=b?"Saving request…":"Pay $5/month and join →";free.textContent=b?"Saving request…":"Submit without paying";}
+function setBusy(b){priority.disabled=free.disabled=b;priority.textContent=b?"Saving request…":"Continue to Stripe — $5/month →";free.textContent=b?"Saving request…":"Submit without paying";}
 form.addEventListener("submit",event=>{
  event.preventDefault();
  if(!form.reportValidity())return;
@@ -127,6 +158,7 @@ form.addEventListener("submit",event=>{
  if(!/^[A-Za-z0-9._]{1,30}$/.test(username)){status.textContent="Enter a valid Instagram username.";status.className="error";return;}
  draft={instagramUsername:username,paymentEmail:email};
  dialogStatus.textContent="";status.textContent="";status.className="";
+ document.getElementById("checkout-email").textContent=email;
  dialog.showModal();
 });
 document.getElementById("dialog-close").addEventListener("click",()=>dialog.close());
