@@ -74,7 +74,7 @@ textarea:focus,input:focus{outline:2px solid #df85b4;outline-offset:1px}
 <form id="email-form"><label for="email">Your email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required><button type="submit" class="action" id="email-button">Send secure sign-in link</button></form>
 <p id="auth-status" role="status" aria-live="polite"></p>
 <a class="action secondary" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Subscribe to Close Friends — $5/month ↗</a>
-<p class="small">Vee's approved email is vee@bluia.com. Future verified member emails can be added to the access list. Chat requires verified email sign-in and database permissions. For help: <a href="mailto:vbluia@outlook.com">vbluia@outlook.com</a>.</p>
+<p class="small">Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p>
 </div></dialog>
 <dialog id="photo-dialog" class="photo-dialog" aria-label="Full-size chat photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Full-size photo"></div></dialog>
 <script type="module">
@@ -169,7 +169,7 @@ onAuthStateChanged(auth,async user=>{
  if(!user)return;
  allowed=await checkMembership(user);
  setComposer();
- if(allowed){modal.close();chatStatus.textContent="";}else{authStatus.textContent="Email verified. Chat access is normally activated within 24 hours after Stripe payment and approval. If it has been longer, contact support.";}
+ if(allowed){modal.close();chatStatus.textContent="";authStatus.textContent="";}else{authStatus.textContent="Email verified. Chat access is normally activated within 24 hours after Stripe payment and approval. If it has been longer, contact support.";}
 });
 document.getElementById("email-form").addEventListener("submit",async e=>{
  e.preventDefault();const email=document.getElementById("email").value.trim().toLowerCase();
