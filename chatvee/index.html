@@ -44,11 +44,20 @@ footer{flex:none;text-align:center;padding:11px 12px max(11px,env(safe-area-inse
 .photo-dialog::backdrop{background:#000}.viewer{height:100%;width:100%;display:flex;align-items:center;justify-content:center;padding:55px 10px 22px}
 .viewer img{max-width:100%;max-height:100%;object-fit:contain}
 .viewer-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;border:0;width:42px;height:42px;border-radius:50%;background:#302b35;color:#fff;font-size:27px}
+/* Slim channel header with live Firebase connection indicator */
+.top{min-height:49px;padding:6px 10px;gap:8px;background:#17131c}
+.avatar{width:34px;height:34px}
+.header-title h1{font-size:12px;line-height:1.2;letter-spacing:-.15px}
+.header-title .channel-presence{display:flex;align-items:center;gap:5px;margin:2px 0 0;font-size:10px;font-weight:650;color:#b9adb9}
+.presence-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#928997}
+.channel-presence.is-online{color:#8ce4ad}.channel-presence.is-online .presence-dot{background:#45d781;box-shadow:0 0 0 2px #45d78122}
+.subscribe{min-height:33px;padding:7px 9px;border-radius:9px;font-size:10px;gap:5px;box-shadow:none}
+.subscribe svg{width:14px;height:14px}
 </style></head>
 <body><main class="app">
 <header class="top">
 <div class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters"></div>
-<div class="header-title"><h1>Bluia Sisters Channel</h1><p>Latest photos, stories &amp; updates</p></div>
+<div class="header-title"><h1>Bluia Sisters Channel</h1><p class="channel-presence" id="channel-presence"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Connecting…</span></p></div>
 <button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe</button>
 </header>
 <section class="feed" id="feed" role="feed" aria-label="Bluia Sisters Channel updates"><div class="empty" id="empty"><strong>Welcome to Bluia Sisters Channel ♡</strong>See photos and updates from our channel.</div></section>
@@ -70,6 +79,14 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getDatabase,ref,onValue,query,limitToLast,orderByKey,endAt,get} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
+const presence=document.getElementById("channel-presence"),presenceText=document.getElementById("presence-text");
+onValue(ref(db,".info/connected"),snapshot=>{
+ const online=snapshot.val()===true;
+ presence.classList.toggle("is-online",online);
+ presenceText.textContent=online?"Online":"Offline";
+},()=>{
+ presence.classList.remove("is-online");presenceText.textContent="Offline";
+});
 const feed=document.getElementById("feed"),empty=document.getElementById("empty"),modal=document.getElementById("subscribe-dialog");
 document.getElementById("subscribe").addEventListener("click",()=>modal.showModal());
 document.getElementById("dialog-close").addEventListener("click",()=>modal.close());
