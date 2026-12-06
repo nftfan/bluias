@@ -1,206 +1,129 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111018"><meta name="description" content="Chat with Vee Bluia — view the live chat and request member access.">
-<link rel="canonical" href="https://www.bluias.com/chatvee/"><title>Chat with Vee · Bluia Sisters</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e16"><meta name="description" content="Bluia Sisters Channel — photos, stories and the latest updates.">
+<link rel="canonical" href="https://www.bluias.com/chatvee/"><title>Bluia Sisters Channel</title>
 <style>
-:root{color-scheme:dark;--bg:#0e0d12;--surface:#19161f;--border:#3b303e;--text:#fff8fc;--muted:#b7a9b8;--gradient:linear-gradient(112deg,#833ab4,#bd378f 45%,#e1306c 74%,#f77737)}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font:13px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-button,input,textarea{font:inherit}button{cursor:pointer}a{color:#ffd4e9}
-.app{height:100dvh;height:100svh;min-height:320px;max-width:780px;margin:auto;display:flex;flex-direction:column;border-inline:1px solid #28212d;background:#111018}
-.top{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--border);background:#19151e;flex:none}
-.avatar{width:39px;height:39px;flex:none;padding:2px;border-radius:50%;background:var(--gradient)}
-.avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 20%}
-.head{flex:1;min-width:0}.head h1{font-size:14px;line-height:1.2;margin:0;font-weight:780}.head p{font-size:10px;color:#c0b1c1;margin:3px 0 0}
-.pill{display:flex;align-items:center;gap:6px;border:1px solid #564159;border-radius:20px;padding:5px 8px;color:#e3cadd;font-size:10px;white-space:nowrap}.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#a6a0ad}.pill.online::before{background:#75e3a8}.pill.offline::before{background:#ffab8b}
-.feed{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:13px 10px 12px;display:flex;flex-direction:column;gap:9px}
-.empty{text-align:center;margin:auto;color:var(--muted);max-width:320px;font-size:12px;padding:25px}.empty strong{display:block;font-size:16px;color:#fcebf7;margin-bottom:7px}
-.message{align-self:flex-start;max-width:min(86%,455px);display:flex;flex-direction:column;gap:3px;align-items:flex-start}
-.bubble{padding:9px 11px;background:linear-gradient(125deg,#893b88,#bd477e);color:white;border-radius:14px 14px 14px 4px;box-shadow:0 3px 13px #0004;overflow-wrap:anywhere}
-.bubble p{margin:0;white-space:pre-wrap;font-size:13px;line-height:1.5}
-.bubble.photo{padding:1px;border-radius:8px;background:transparent;box-shadow:none}
-.photo-button{border:0;background:transparent;padding:0;display:block;cursor:zoom-in}
-.photo-button img{display:block;max-width:min(67vw,270px);max-height:250px;object-fit:contain;border-radius:5px}
-.bubble.photo p{background:#9e3e89;padding:8px 10px;margin-top:3px;border-radius:9px}
-.stamp{font-size:9px;color:#aaa0ac;padding:0 4px}
-.bottom{flex:none;padding:10px 12px max(11px,env(safe-area-inset-bottom));border-top:1px solid #372b3b;background:#19151f}
-.unlock{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--gradient);color:white;font-weight:800;font-size:13px;box-shadow:0 6px 25px #a7347628}
-.bottom-copy{font-size:10px;color:#c6b7c5;text-align:center;margin:8px 0 0}
-.compose{display:flex;align-items:flex-end;gap:7px}
-.compose[hidden],.unlock[hidden]{display:none}
-textarea{flex:1;min-width:0;min-height:42px;max-height:115px;padding:10px 12px;resize:none;background:#2c2431;border:1px solid #644f68;border-radius:12px;color:#fff;outline:0;font-size:16px;line-height:1.35}
-textarea:focus,input:focus{outline:2px solid #df85b4;outline-offset:1px}
-.send{width:43px;min-height:42px;border:0;border-radius:11px;background:var(--gradient);color:#fff;font-size:18px;font-weight:800}
-.send:disabled{opacity:.5}
-#chat-status{font-size:11px;color:#ffb8cb;margin:5px 0 0;min-height:0}
-.dialog{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 26px);padding:0;overflow:auto;background:#201925;color:#fff;border:1px solid #70556e;border-radius:20px;box-shadow:0 24px 80px #0009}
-.dialog::backdrop{background:#060308d9;backdrop-filter:blur(6px)}
-.dialog-top{height:6px;background:var(--gradient)}
-.dialog-content{padding:22px 19px}
-.dialog-close{float:right;width:30px;height:30px;border:0;border-radius:50%;background:#3a2b3d;color:#fff;font-size:21px}
-.dialog h2{font-size:23px;margin:5px 0 7px;line-height:1.2;letter-spacing:-.7px}
-.dialog p{color:#e1cddb;font-size:12px;line-height:1.65}
-.notice{background:#302233;border:1px solid #6f4a68;border-radius:11px;padding:11px 12px;margin:13px 0}
-.notice strong{color:#ffe0ef}
-#email-form{display:grid;gap:8px;margin-top:15px}
-#email-form label{font-size:12px;font-weight:740;color:#fff}
-#email{width:100%;min-height:46px;background:#120f17;border:1px solid #796379;color:white;border-radius:9px;padding:11px 12px;font-size:16px}
-.action{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:45px;padding:11px;border:0;border-radius:10px;background:var(--gradient);color:#fff;text-decoration:none;font-size:12px;font-weight:800}
-.action.secondary{margin-top:9px;background:#3e3042;border:1px solid #715a73}
-.action:disabled{opacity:.5}
-#auth-status{font-size:11px;color:#ffcade;min-height:0}
-.small{font-size:10px!important;color:#b9a7b9!important;margin:12px 0 0}
+:root{color-scheme:dark;--bg:#100d15;--line:#3a2a3d;--muted:#c0b3c2;--gradient:linear-gradient(112deg,#833ab4,#c13584 50%,#e1306c,#f77737)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:13px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:#fff8fc;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}a{color:#ffe0ef}
+.app{height:100dvh;height:100svh;min-height:320px;max-width:780px;margin:auto;display:flex;flex-direction:column;background:#121019;border-inline:1px solid #302533}
+.top{display:flex;align-items:center;gap:9px;min-height:62px;padding:9px 11px;background:#1a1520;border-bottom:1px solid var(--line);flex:none;z-index:2}
+.avatar{flex:none;width:39px;height:39px;border-radius:50%;background:var(--gradient);padding:2px}.avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 20%}
+.header-title{min-width:0;flex:1}.header-title h1{font-size:14px;line-height:1.15;letter-spacing:-.3px;font-weight:800;margin:0}.header-title p{color:#ccbdcd;font-size:10px;margin:3px 0 0}
+.subscribe{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:37px;white-space:nowrap;padding:9px 11px;border:0;border-radius:10px;background:var(--gradient);color:white;font-size:11px;font-weight:800;box-shadow:0 6px 20px #9a3e782a}
+.subscribe svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.feed{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:13px 10px 12px;display:flex;flex-direction:column;gap:9px;scrollbar-color:#694f6c transparent;scrollbar-width:thin}
+.empty{margin:auto;align-self:center;max-width:340px;padding:24px;text-align:center;color:#c5b7c8;font-size:12px}.empty strong{display:block;color:white;font-size:16px;margin-bottom:8px}
+.post{align-self:flex-start;max-width:min(86%,455px);display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.bubble{padding:9px 11px;border-radius:14px 14px 14px 4px;background:linear-gradient(125deg,#803981,#b14480);overflow-wrap:anywhere;box-shadow:0 3px 13px #0004}
+.bubble p{margin:0;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.bubble.has-photo{padding:1px;border-radius:8px;background:transparent;box-shadow:none}
+.photo-button{display:block;padding:0;background:transparent;border:0;cursor:zoom-in}
+.photo-button img{display:block;max-width:min(67vw,270px);max-height:250px;border-radius:5px;object-fit:contain}
+.bubble.has-photo p{padding:8px 10px;margin-top:3px;border-radius:9px;background:#9e3e89}
+.stamp{padding:0 4px;font-size:9px;color:#ada1b2}
+.feed-error{color:#ffbfd1;font-size:11px;text-align:center;padding:8px}
+footer{flex:none;text-align:center;padding:11px 12px max(11px,env(safe-area-inset-bottom));border-top:1px solid #382b3e;background:#191520;color:#aca0af;font-size:10px}
+.dialog{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 26px);padding:0;border:1px solid #785574;border-radius:21px;background:#211927;color:white;overflow:auto;box-shadow:0 24px 80px #000a}
+.dialog::backdrop{background:#07030adb;backdrop-filter:blur(7px)}
+.dialog-line{height:6px;background:var(--gradient)}
+.dialog-content{padding:24px 20px 21px}
+.dialog-close{float:right;width:31px;height:31px;border:0;border-radius:50%;background:#3f3044;color:#fff;font-size:22px}
+.dialog-crown{width:47px;height:47px;display:grid;place-items:center;border-radius:15px;background:var(--gradient);margin:0 0 13px}
+.dialog-crown svg{height:26px;width:26px;stroke:#fff;stroke-width:1.8;fill:none}
+.dialog h2{margin:0 0 10px;font-size:23px;letter-spacing:-.6px;line-height:1.25}
+.dialog p{color:#e5d5e4;font-size:12px;line-height:1.7;margin:0 0 13px}
+.notice{padding:13px 14px;border:1px solid #805b79;border-radius:12px;background:#342638;margin:16px 0}
+.notice strong{display:block;color:#ffdfef;font-size:13px;margin:0 0 5px}
+.notice p{margin:0;font-size:12px}
+.price{font-size:23px;font-weight:850;margin:10px 0}.price small{font-size:12px;color:#e0c6d9;font-weight:500}
+.pay{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 15px;border-radius:11px;background:var(--gradient);min-height:48px;color:white;font-weight:800;font-size:13px;text-align:center}
+.dialog .small{margin:12px 0 0;font-size:10px;color:#c3b4c5}
 .photo-dialog{inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;padding:0;margin:0;border:0;background:#030305;overflow:hidden}
 .photo-dialog::backdrop{background:#000}.viewer{height:100%;width:100%;display:flex;align-items:center;justify-content:center;padding:55px 10px 22px}
 .viewer img{max-width:100%;max-height:100%;object-fit:contain}
-.viewer-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;border:0;width:42px;height:42px;border-radius:50%;background:#302b35;color:white;font-size:27px}
-@media(min-width:781px){.app{border-inline:1px solid #39313e}}
+.viewer-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;border:0;width:42px;height:42px;border-radius:50%;background:#302b35;color:#fff;font-size:27px}
 </style></head>
 <body><main class="app">
-<header class="top"><div class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Vee Bluia"></div><div class="head"><h1>Vee Bluia Chat Room</h1><p>Live messages and photos</p></div><span class="pill" id="online">Connecting…</span></header>
-<section class="feed" id="feed" role="log" aria-live="polite" aria-label="Live chat messages"><div class="empty" id="empty"><strong>Welcome to Vee's chat ♡</strong><span>Messages and photos will appear here in real time.</span></div></section>
-<section class="bottom">
-<button type="button" class="unlock" id="unlock">♡ Unlock Chat with Vee</button>
-<form id="send-form" class="compose" hidden><textarea id="message" rows="1" maxlength="1000" placeholder="Message Vee…" aria-label="Message Vee" required></textarea><button type="submit" class="send" id="send" aria-label="Send message">➤</button></form>
-<p id="chat-status" role="status" aria-live="polite"></p>
-<p class="bottom-copy" id="bottom-note">Read for free. Send messages after payment and email approval.</p>
-</section>
+<header class="top">
+<div class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters"></div>
+<div class="header-title"><h1>Bluia Sisters Channel</h1><p>Latest photos, stories &amp; updates</p></div>
+<button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe</button>
+</header>
+<section class="feed" id="feed" role="feed" aria-label="Bluia Sisters Channel updates"><div class="empty" id="empty"><strong>Welcome to Bluia Sisters Channel ♡</strong>See photos and updates from our channel.</div></section>
+<footer>© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
-<dialog id="unlock-dialog" class="dialog" aria-labelledby="modal-heading"><div class="dialog-top"></div><div class="dialog-content">
-<button type="button" class="dialog-close" id="unlock-close" aria-label="Close">×</button>
-<h2 id="modal-heading">Unlock Chat with Vee ♡</h2>
-<p>Want to message Vee and Bluia Sisters? Sign in using your email address and become a Close Friends member.</p>
-<div class="notice"><strong>Use the same email for your $5/month Stripe subscription.</strong> You can chat using that same email 24 hours after your Stripe payment, once the payment and email have been verified and access approved. Activation is manual, not instant.</div>
-<form id="email-form"><label for="email">Your email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required><button type="submit" class="action" id="email-button">Send secure sign-in link</button></form>
-<p id="auth-status" role="status" aria-live="polite"></p>
-<a class="action secondary" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Subscribe to Close Friends — $5/month ↗</a>
-<p class="small">Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p>
+<dialog id="subscribe-dialog" class="dialog" aria-labelledby="modal-heading"><div class="dialog-line"></div><div class="dialog-content">
+<button type="button" class="dialog-close" id="dialog-close" aria-label="Close">×</button>
+<div class="dialog-crown" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg></div>
+<h2 id="modal-heading">Unlock the Full Channel ♡</h2>
+<p>Subscribe to the full Bluia Sisters Channel for the latest updates, exclusive photos, videos and more from behind the scenes.</p>
+<div class="notice"><strong>Use your preferred email at Stripe checkout.</strong><p>You'll receive full channel access information at the same email address you use for payment, after your subscription is verified.</p></div>
+<div class="price">$5 <small>/ month</small></div>
+<a class="pay" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Subscribe with Stripe ↗</a>
+<p class="small">Recurring monthly subscription. Access is arranged after payment verification. Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p>
 </div></dialog>
-<dialog id="photo-dialog" class="photo-dialog" aria-label="Full-size chat photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Full-size photo"></div></dialog>
+<dialog id="photo-dialog" class="photo-dialog" aria-label="View full-size photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Channel photo enlarged"></div></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,onValue,query,limitToLast,orderByKey,endAt,push,serverTimestamp,get} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-import {getAuth,onAuthStateChanged,sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getDatabase,ref,onValue,query,limitToLast,orderByKey,endAt,get} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
-const app=initializeApp(config),db=getDatabase(app),auth=getAuth(app);
-const R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
-const messagesRef=ref(db,"veeChatMessages");
-const feed=document.getElementById("feed"),empty=document.getElementById("empty"),online=document.getElementById("online");
-const modal=document.getElementById("unlock-dialog"),authStatus=document.getElementById("auth-status"),chatStatus=document.getElementById("chat-status");
-const compose=document.getElementById("send-form"),unlock=document.getElementById("unlock"),input=document.getElementById("message"),send=document.getElementById("send");
-let connected=false,allowed=false,subscribed=false,sending=false;
-const validPhoto=url=>typeof url==="string"&&url.startsWith(R2_PUBLIC)&&url.length<2048;
-const PAGE_SIZE=35;
-const loaded=new Map();
-let oldestKey=null,hasMore=true,loadingOlder=false,initialized=false,lastScrollTop=0;
-function updateOldest(){oldestKey=loaded.size?[...loaded.keys()].sort()[0]:null;}
-function orderedEntries(){return [...loaded.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([,value])=>value);}
-async function loadOlder(){
- if(loadingOlder||!hasMore||!oldestKey||!initialized)return;
- loadingOlder=true;
- const previousHeight=feed.scrollHeight,previousTop=feed.scrollTop;
- try{
-  const snapshot=await get(query(messagesRef,orderByKey(),endAt(oldestKey),limitToLast(PAGE_SIZE+1)));
-  let added=0,total=0;
-  snapshot.forEach(child=>{total++;if(child.key!==oldestKey&&!loaded.has(child.key)){const val=child.val();if(val){loaded.set(child.key,val);added++;}}});
-  if(total<PAGE_SIZE+1||added===0)hasMore=false;
-  updateOldest();
-  if(added)render(orderedEntries(),{preserve:"prepend",previousHeight,previousTop});
- }catch(err){
-  chatStatus.textContent="Older messages couldn't load ("+(err.code||"connection error")+").";
- }finally{loadingOlder=false;}
-}
-feed.addEventListener("scroll",()=>{
- const top=feed.scrollTop;
- const upward=top<lastScrollTop;
- lastScrollTop=top;
- if(initialized&&upward&&top<110)loadOlder();
-},{passive:true});
-function setComposer(){compose.hidden=!allowed;unlock.hidden=allowed;send.disabled=!allowed||sending||!connected||!subscribed||!input.value.trim();document.getElementById("bottom-note").textContent=allowed?"Signed in and approved. Your messages are shared in Vee's room.":"Read the conversation for free. Verified members can send messages.";}
+const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
+const feed=document.getElementById("feed"),empty=document.getElementById("empty"),modal=document.getElementById("subscribe-dialog");
+document.getElementById("subscribe").addEventListener("click",()=>modal.showModal());
+document.getElementById("dialog-close").addEventListener("click",()=>modal.close());
+modal.addEventListener("click",event=>{if(event.target===modal)modal.close();});
 const photoDialog=document.getElementById("photo-dialog"),fullPhoto=document.getElementById("photo-full");
-document.getElementById("photo-close").onclick=()=>photoDialog.close();
+document.getElementById("photo-close").addEventListener("click",()=>photoDialog.close());
 photoDialog.addEventListener("click",event=>{if(event.target===photoDialog)photoDialog.close();});
 photoDialog.addEventListener("close",()=>fullPhoto.removeAttribute("src"));
+const R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
+const validPhoto=url=>typeof url==="string"&&url.startsWith(R2_PUBLIC)&&url.length<2048;
+const PAGE_SIZE=35,loaded=new Map();
+let oldestKey=null,hasMore=true,loadingOlder=false,initialized=false,lastScrollTop=0;
+function updateOldest(){oldestKey=loaded.size?[...loaded.keys()].sort()[0]:null;}
+function orderedEntries(){return [...loaded.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([,val])=>val);}
+function showError(message){let el=document.getElementById("feed-error");if(!el){el=document.createElement("div");el.id="feed-error";el.className="feed-error";feed.prepend(el);}el.textContent=message;}
 function render(messages,options={}){
- const bottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<100;
+ const atBottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<110;
  feed.replaceChildren();
  if(!messages.length){feed.append(empty);return;}
  for(const item of messages){
   if(!item||typeof item!=="object")continue;
   const text=typeof item.text==="string"?item.text:"",photo=validPhoto(item.photoUrl);
   if(!text.trim()&&!photo)continue;
-  const article=document.createElement("article");article.className="message";
-  const bubble=document.createElement("div");bubble.className="bubble"+(photo?" photo":"");
-  if(photo){const button=document.createElement("button");button.type="button";button.className="photo-button";button.setAttribute("aria-label","View photo full screen");const img=document.createElement("img");img.src=item.photoUrl;img.loading="lazy";img.alt="Shared chat photo";button.append(img);button.onclick=()=>{fullPhoto.src=item.photoUrl;photoDialog.showModal();};bubble.append(button);}
+  const post=document.createElement("article");post.className="post";
+  const bubble=document.createElement("div");bubble.className="bubble"+(photo?" has-photo":"");
+  if(photo){const button=document.createElement("button");button.type="button";button.className="photo-button";button.setAttribute("aria-label","View photo full screen");const img=document.createElement("img");img.src=item.photoUrl;img.loading="lazy";img.alt="Channel photo";button.append(img);button.addEventListener("click",()=>{fullPhoto.src=item.photoUrl;photoDialog.showModal();});bubble.append(button);}
   if(text.trim()){const p=document.createElement("p");p.textContent=text;bubble.append(p);}
-  const time=document.createElement("time");time.className="stamp";const ts=typeof item.createdAt==="number"?item.createdAt:Date.now();time.dateTime=new Date(ts).toISOString();time.textContent=new Date(ts).toLocaleString(undefined,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
-  article.append(bubble,time);feed.append(article);
+  const stamp=document.createElement("time");stamp.className="stamp";const ts=typeof item.createdAt==="number"?item.createdAt:Date.now();stamp.dateTime=new Date(ts).toISOString();stamp.textContent=new Date(ts).toLocaleString(undefined,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  post.append(bubble,stamp);feed.append(post);
  }
  if(options.preserve==="prepend")feed.scrollTop=options.previousTop+(feed.scrollHeight-options.previousHeight);
- else if(bottom||!render.seen)feed.scrollTop=feed.scrollHeight;
+ else if(atBottom||!render.seen)feed.scrollTop=feed.scrollHeight;
  lastScrollTop=feed.scrollTop;render.seen=true;
 }
-onValue(ref(db,".info/connected"),snap=>{connected=snap.val()===true;online.textContent=connected?"Live":"Offline";online.className="pill "+(connected?"online":"offline");setComposer();});
-onValue(query(messagesRef,orderByKey(),limitToLast(PAGE_SIZE)),snap=>{
- subscribed=true;let recentCount=0;
- snap.forEach(child=>{const val=child.val();if(val){loaded.set(child.key,val);recentCount++;}});
+async function loadOlder(){
+ if(loadingOlder||!hasMore||!oldestKey||!initialized)return;
+ loadingOlder=true;const previousHeight=feed.scrollHeight,previousTop=feed.scrollTop;
+ try{
+  const snapshot=await get(query(messagesRef,orderByKey(),endAt(oldestKey),limitToLast(PAGE_SIZE+1)));
+  let added=0,total=0;
+  snapshot.forEach(child=>{total++;if(child.key!==oldestKey&&!loaded.has(child.key)){const value=child.val();if(value){loaded.set(child.key,value);added++;}}});
+  if(total<PAGE_SIZE+1||added===0)hasMore=false;
+  updateOldest();if(added)render(orderedEntries(),{preserve:"prepend",previousHeight,previousTop});
+ }catch(err){showError("Unable to load older updates ("+(err.code||"connection error")+").");}
+ finally{loadingOlder=false;}
+}
+feed.addEventListener("scroll",()=>{
+ const top=feed.scrollTop,upward=top<lastScrollTop;lastScrollTop=top;
+ if(initialized&&upward&&top<110)loadOlder();
+},{passive:true});
+onValue(query(messagesRef,orderByKey(),limitToLast(PAGE_SIZE)),snapshot=>{
+ let recentCount=0;
+ snapshot.forEach(child=>{const value=child.val();if(value){loaded.set(child.key,value);recentCount++;}});
  if(!initialized){hasMore=recentCount===PAGE_SIZE;initialized=true;}
- updateOldest();render(orderedEntries());setComposer();
-},err=>{
- subscribed=false;feed.replaceChildren();const e=document.createElement("div");e.className="empty";
- e.textContent="Unable to load messages ("+(err.code||"database access denied")+").";feed.append(e);setComposer();
-});
-unlock.addEventListener("click",()=>modal.showModal());
-document.getElementById("unlock-close").onclick=()=>modal.close();
-modal.addEventListener("click",e=>{if(e.target===modal)modal.close();});
-function emailKey(email){return email.toLowerCase().replaceAll(". ",",").replaceAll(".",",");}
-async function checkMembership(user){
- const email=(user.email||"").trim().toLowerCase();
- if(!user.emailVerified||!email)return false;
- if(email==="vee@bluia.com")return true;
- try{
-  // Membership must be provisioned by a trusted administrator following Stripe verification.
-  const snapshot=await get(ref(db,"chatVeeAllowedEmails/"+emailKey(email)));
-  return snapshot.exists()&&(snapshot.val()===true||snapshot.val()?.active===true);
- }catch(e){authStatus.textContent="Unable to check access ("+(e.code||"database permission error")+").";return false;}
-}
-onAuthStateChanged(auth,async user=>{
- allowed=false;setComposer();
- if(!user)return;
- allowed=await checkMembership(user);
- setComposer();
- if(allowed){modal.close();chatStatus.textContent="";authStatus.textContent="";}else{authStatus.textContent="Email verified. Chat access is normally activated within 24 hours after Stripe payment and approval. If it has been longer, contact support.";}
-});
-document.getElementById("email-form").addEventListener("submit",async e=>{
- e.preventDefault();const email=document.getElementById("email").value.trim().toLowerCase();
- const btn=document.getElementById("email-button");btn.disabled=true;authStatus.textContent="Sending sign-in link…";
- try{
-  await sendSignInLinkToEmail(auth,email,{url:location.origin+location.pathname,handleCodeInApp:true});
-  // The pending address is retained only for email-link completion, not message storage.
-  sessionStorage.setItem("chatVeePendingEmail",email);
-  authStatus.textContent="Check your inbox, then open the sign-in link on this device. Use the same email for Stripe payment.";
- }catch(err){authStatus.textContent="Couldn't send link ("+(err.code||"email authentication unavailable")+"). Enable email-link authentication for this Firebase project.";}
- finally{btn.disabled=false;}
-});
-if(isSignInWithEmailLink(auth,location.href)){
- let email=sessionStorage.getItem("chatVeePendingEmail");
- if(!email)email=window.prompt("Enter the email address that received this link:");
- if(email){signInWithEmailLink(auth,email.trim(),location.href).then(()=>{sessionStorage.removeItem("chatVeePendingEmail");history.replaceState(null,"",location.pathname);}).catch(e=>{authStatus.textContent="Sign-in failed ("+(e.code||"invalid link")+").";modal.showModal();});}
-}
-function resize(){input.style.height="42px";input.style.height=Math.min(115,Math.max(42,input.scrollHeight))+"px";}
-input.addEventListener("input",()=>{resize();setComposer();});
-input.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();compose.requestSubmit();}});
-compose.addEventListener("submit",async e=>{
- e.preventDefault();const text=input.value.trim();if(!text||!allowed||!connected||!subscribed||sending)return;
- // Recheck the membership on every send, rather than trusting stale UI state.
- sending=true;setComposer();chatStatus.textContent="";
- try{
-  const verified=auth.currentUser&&await checkMembership(auth.currentUser);
-  if(!verified){allowed=false;setComposer();throw Error("Access must be reverified");}
-  await push(messagesRef,{text,createdAt:serverTimestamp()});
-  input.value="";resize();feed.scrollTop=feed.scrollHeight;
- }catch(err){chatStatus.textContent="Could not send message ("+(err.code||err.message||"error")+").";}
- finally{sending=false;setComposer();}
-});
-setComposer();
+ updateOldest();render(orderedEntries());
+},err=>{feed.replaceChildren();showError("Channel updates are unavailable ("+(err.code||"database access denied")+").");});
 </script></body></html>
