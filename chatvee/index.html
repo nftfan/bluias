@@ -60,6 +60,13 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .archive-banner strong{font-size:11px;line-height:1.35}
 .archive-banner small{font-size:10px;color:#d4bdcf;margin-top:2px}
 .archive-banner span:last-child{font-size:21px;color:#e5bed6}
+.today-loading{margin:auto;align-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px;text-align:center;color:#e8cadd;animation:loading-in .25s ease both}
+.today-loading strong{font-size:13px;font-weight:750;color:#ffe9f5}
+.today-loading span{font-size:10px;color:#b9a7ba}
+.loading-spinner{width:37px;height:37px;border:3px solid #55405c;border-top-color:#f47cb6;border-right-color:#c64f9d;border-radius:50%;animation:channel-spin .85s linear infinite;box-shadow:0 0 16px #cf47862b}
+@keyframes channel-spin{to{transform:rotate(360deg)}}
+@keyframes loading-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.loading-spinner{animation:none;border-color:#c64f9d}.today-loading{animation:none}}
 </style></head>
 <body><main class="app">
 <header class="top">
@@ -68,7 +75,7 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 <button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe</button>
 </header>
 <button class="archive-banner" type="button" id="archive-button"><span class="archive-lock" aria-hidden="true">♛</span><span><strong>Previous posts are for subscribers</strong><small>Subscribe to unlock all previous posts</small></span><span aria-hidden="true">›</span></button>
-<section class="feed" id="feed" role="feed" aria-label="Bluia Sisters Channel updates"><div class="empty" id="empty"><strong>Welcome to Bluia Sisters Channel ♡</strong>No posts yet today. Check back for the latest updates.</div></section>
+<section class="feed" id="feed" role="feed" aria-label="Bluia Sisters Channel updates"><div class="today-loading" id="today-loading" role="status" aria-live="polite"><div class="loading-spinner" aria-hidden="true"></div><strong>Loading today\'s posts</strong><span>Getting the latest from Bluia Sisters…</span></div><div class="empty" id="empty"><strong>Welcome to Bluia Sisters Channel ♡</strong>No posts yet today. Check back for the latest updates.</div></section>
 <footer>© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
 <dialog id="subscribe-dialog" class="dialog" aria-labelledby="modal-heading"><div class="dialog-line"></div><div class="dialog-content">
@@ -95,7 +102,7 @@ onValue(ref(db,".info/connected"),snapshot=>{
 },()=>{
  presence.classList.remove("is-online");presenceText.textContent="Offline";
 });
-const feed=document.getElementById("feed"),empty=document.getElementById("empty"),modal=document.getElementById("subscribe-dialog");
+const feed=document.getElementById("feed"),empty=document.getElementById("empty"),modal=document.getElementById("subscribe-dialog"),loading=document.getElementById("today-loading");
 document.getElementById("subscribe").addEventListener("click",()=>modal.showModal());
 document.getElementById("archive-button").addEventListener("click",()=>modal.showModal());
 document.getElementById("dialog-close").addEventListener("click",()=>modal.close());
@@ -137,7 +144,9 @@ function render(messages){
  render.seen=true;
 }
 let unsubscribeToday=null;
+function showLoading(){feed.replaceChildren(loading);}
 function watchToday(){
+ showLoading();
  if(unsubscribeToday)unsubscribeToday();
  const currentDay=channelDay(Date.now());
  const todayStart=brusselsMidnight();
