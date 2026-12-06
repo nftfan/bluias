@@ -63,14 +63,14 @@ textarea:focus,input:focus{outline:2px solid #df85b4;outline-offset:1px}
 <button type="button" class="unlock" id="unlock">♡ Unlock Chat with Vee</button>
 <form id="send-form" class="compose" hidden><textarea id="message" rows="1" maxlength="1000" placeholder="Message Vee…" aria-label="Message Vee" required></textarea><button type="submit" class="send" id="send" aria-label="Send message">➤</button></form>
 <p id="chat-status" role="status" aria-live="polite"></p>
-<p class="bottom-copy" id="bottom-note">Read the conversation for free. Verified members can send messages.</p>
+<p class="bottom-copy" id="bottom-note">Read for free. Send messages after payment and email approval.</p>
 </section>
 </main>
 <dialog id="unlock-dialog" class="dialog" aria-labelledby="modal-heading"><div class="dialog-top"></div><div class="dialog-content">
 <button type="button" class="dialog-close" id="unlock-close" aria-label="Close">×</button>
 <h2 id="modal-heading">Unlock Chat with Vee ♡</h2>
 <p>Want to message Vee and Bluia Sisters? Sign in using your email address and become a Close Friends member.</p>
-<div class="notice"><strong>Use the same email for your $5/month Stripe subscription.</strong> After your payment is verified and your email is approved for chat, you'll be able to send messages here. Payment alone does not unlock chat automatically yet.</div>
+<div class="notice"><strong>Use the same email for your $5/month Stripe subscription.</strong> You can chat using that same email 24 hours after your Stripe payment, once the payment and email have been verified and access approved. Activation is manual, not instant.</div>
 <form id="email-form"><label for="email">Your email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required><button type="submit" class="action" id="email-button">Send secure sign-in link</button></form>
 <p id="auth-status" role="status" aria-live="polite"></p>
 <a class="action secondary" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Subscribe to Close Friends — $5/month ↗</a>
@@ -79,7 +79,7 @@ textarea:focus,input:focus{outline:2px solid #df85b4;outline-offset:1px}
 <dialog id="photo-dialog" class="photo-dialog" aria-label="Full-size chat photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Full-size photo"></div></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,onValue,query,limitToLast,push,serverTimestamp,get} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {getDatabase,ref,onValue,query,limitToLast,orderByKey,endAt,push,serverTimestamp,get} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 import {getAuth,onAuthStateChanged,sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const app=initializeApp(config),db=getDatabase(app),auth=getAuth(app);
@@ -90,12 +90,38 @@ const modal=document.getElementById("unlock-dialog"),authStatus=document.getElem
 const compose=document.getElementById("send-form"),unlock=document.getElementById("unlock"),input=document.getElementById("message"),send=document.getElementById("send");
 let connected=false,allowed=false,subscribed=false,sending=false;
 const validPhoto=url=>typeof url==="string"&&url.startsWith(R2_PUBLIC)&&url.length<2048;
+const PAGE_SIZE=35;
+const loaded=new Map();
+let oldestKey=null,hasMore=true,loadingOlder=false,initialized=false,lastScrollTop=0;
+function updateOldest(){oldestKey=loaded.size?[...loaded.keys()].sort()[0]:null;}
+function orderedEntries(){return [...loaded.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([,value])=>value);}
+async function loadOlder(){
+ if(loadingOlder||!hasMore||!oldestKey||!initialized)return;
+ loadingOlder=true;
+ const previousHeight=feed.scrollHeight,previousTop=feed.scrollTop;
+ try{
+  const snapshot=await get(query(messagesRef,orderByKey(),endAt(oldestKey),limitToLast(PAGE_SIZE+1)));
+  let added=0,total=0;
+  snapshot.forEach(child=>{total++;if(child.key!==oldestKey&&!loaded.has(child.key)){const val=child.val();if(val){loaded.set(child.key,val);added++;}}});
+  if(total<PAGE_SIZE+1||added===0)hasMore=false;
+  updateOldest();
+  if(added)render(orderedEntries(),{preserve:"prepend",previousHeight,previousTop});
+ }catch(err){
+  chatStatus.textContent="Older messages couldn't load ("+(err.code||"connection error")+").";
+ }finally{loadingOlder=false;}
+}
+feed.addEventListener("scroll",()=>{
+ const top=feed.scrollTop;
+ const upward=top<lastScrollTop;
+ lastScrollTop=top;
+ if(initialized&&upward&&top<110)loadOlder();
+},{passive:true});
 function setComposer(){compose.hidden=!allowed;unlock.hidden=allowed;send.disabled=!allowed||sending||!connected||!subscribed||!input.value.trim();document.getElementById("bottom-note").textContent=allowed?"Signed in and approved. Your messages are shared in Vee's room.":"Read the conversation for free. Verified members can send messages.";}
 const photoDialog=document.getElementById("photo-dialog"),fullPhoto=document.getElementById("photo-full");
 document.getElementById("photo-close").onclick=()=>photoDialog.close();
 photoDialog.addEventListener("click",event=>{if(event.target===photoDialog)photoDialog.close();});
 photoDialog.addEventListener("close",()=>fullPhoto.removeAttribute("src"));
-function render(messages){
+function render(messages,options={}){
  const bottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<100;
  feed.replaceChildren();
  if(!messages.length){feed.append(empty);return;}
@@ -110,10 +136,20 @@ function render(messages){
   const time=document.createElement("time");time.className="stamp";const ts=typeof item.createdAt==="number"?item.createdAt:Date.now();time.dateTime=new Date(ts).toISOString();time.textContent=new Date(ts).toLocaleString(undefined,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
   article.append(bubble,time);feed.append(article);
  }
- if(bottom||!render.seen)feed.scrollTop=feed.scrollHeight;render.seen=true;
+ if(options.preserve==="prepend")feed.scrollTop=options.previousTop+(feed.scrollHeight-options.previousHeight);
+ else if(bottom||!render.seen)feed.scrollTop=feed.scrollHeight;
+ lastScrollTop=feed.scrollTop;render.seen=true;
 }
 onValue(ref(db,".info/connected"),snap=>{connected=snap.val()===true;online.textContent=connected?"Live":"Offline";online.className="pill "+(connected?"online":"offline");setComposer();});
-onValue(query(messagesRef,limitToLast(200)),snap=>{subscribed=true;const entries=[];snap.forEach(child=>{const val=child.val();if(val)entries.push(val);});render(entries);setComposer();},err=>{subscribed=false;feed.replaceChildren();const e=document.createElement("div");e.className="empty";e.textContent="Unable to load messages ("+(err.code||"database access denied")+").";feed.append(e);setComposer();});
+onValue(query(messagesRef,orderByKey(),limitToLast(PAGE_SIZE)),snap=>{
+ subscribed=true;let recentCount=0;
+ snap.forEach(child=>{const val=child.val();if(val){loaded.set(child.key,val);recentCount++;}});
+ if(!initialized){hasMore=recentCount===PAGE_SIZE;initialized=true;}
+ updateOldest();render(orderedEntries());setComposer();
+},err=>{
+ subscribed=false;feed.replaceChildren();const e=document.createElement("div");e.className="empty";
+ e.textContent="Unable to load messages ("+(err.code||"database access denied")+").";feed.append(e);setComposer();
+});
 unlock.addEventListener("click",()=>modal.showModal());
 document.getElementById("unlock-close").onclick=()=>modal.close();
 modal.addEventListener("click",e=>{if(e.target===modal)modal.close();});
@@ -133,7 +169,7 @@ onAuthStateChanged(auth,async user=>{
  if(!user)return;
  allowed=await checkMembership(user);
  setComposer();
- if(allowed){modal.close();chatStatus.textContent="";}else{authStatus.textContent="Email verified. Chat access is not activated for this email yet. If you've paid, contact support for verification.";}
+ if(allowed){modal.close();chatStatus.textContent="";}else{authStatus.textContent="Email verified. Chat access is normally activated within 24 hours after Stripe payment and approval. If it has been longer, contact support.";}
 });
 document.getElementById("email-form").addEventListener("submit",async e=>{
  e.preventDefault();const email=document.getElementById("email").value.trim().toLowerCase();
