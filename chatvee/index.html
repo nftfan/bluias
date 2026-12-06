@@ -53,6 +53,13 @@ footer{flex:none;text-align:center;padding:11px 12px max(11px,env(safe-area-inse
 .channel-presence.is-online{color:#8ce4ad}.channel-presence.is-online .presence-dot{background:#45d781;box-shadow:0 0 0 2px #45d78122}
 .subscribe{min-height:33px;padding:7px 9px;border-radius:9px;font-size:10px;gap:5px;box-shadow:none}
 .subscribe svg{width:14px;height:14px}
+.archive-banner{flex:none;display:flex;align-items:center;width:100%;text-align:left;gap:11px;padding:10px 14px;background:linear-gradient(110deg,#38243d,#2a1e31);border:0;border-bottom:1px solid #73506c;color:#ffe4f2;cursor:pointer}
+.archive-banner .archive-lock{font-size:18px;color:#ffd2e8}
+.archive-banner span:nth-child(2){flex:1;min-width:0}
+.archive-banner strong,.archive-banner small{display:block}
+.archive-banner strong{font-size:11px;line-height:1.35}
+.archive-banner small{font-size:10px;color:#d4bdcf;margin-top:2px}
+.archive-banner span:last-child{font-size:21px;color:#e5bed6}
 </style></head>
 <body><main class="app">
 <header class="top">
@@ -60,14 +67,15 @@ footer{flex:none;text-align:center;padding:11px 12px max(11px,env(safe-area-inse
 <div class="header-title"><h1>Bluia Sisters Channel</h1><p class="channel-presence" id="channel-presence"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Connecting…</span></p></div>
 <button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe</button>
 </header>
-<section class="feed" id="feed" role="feed" aria-label="Bluia Sisters Channel updates"><div class="empty" id="empty"><strong>Welcome to Bluia Sisters Channel ♡</strong>See photos and updates from our channel.</div></section>
+<button class="archive-banner" type="button" id="archive-button"><span class="archive-lock" aria-hidden="true">♛</span><span><strong>Previous posts are for subscribers</strong><small>Subscribe to unlock all previous posts</small></span><span aria-hidden="true">›</span></button>
+<section class="feed" id="feed" role="feed" aria-label="Bluia Sisters Channel updates"><div class="empty" id="empty"><strong>Welcome to Bluia Sisters Channel ♡</strong>No posts yet today. Check back for the latest updates.</div></section>
 <footer>© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
 <dialog id="subscribe-dialog" class="dialog" aria-labelledby="modal-heading"><div class="dialog-line"></div><div class="dialog-content">
 <button type="button" class="dialog-close" id="dialog-close" aria-label="Close">×</button>
 <div class="dialog-crown" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg></div>
-<h2 id="modal-heading">Unlock the Full Channel ♡</h2>
-<p>Subscribe to the full Bluia Sisters Channel for the latest updates, exclusive photos, videos and more from behind the scenes.</p>
+<h2 id="modal-heading">Unlock Previous Posts ♡</h2>
+<p>Subscribe to unlock all previous Bluia Sisters Channel posts, exclusive photos, videos, and future updates.</p>
 <div class="notice"><strong>Use your preferred email at Stripe checkout.</strong><p>You'll receive full channel access information at the same email address you use for payment, after your subscription is verified.</p></div>
 <div class="price">$5 <small>/ month</small></div>
 <a class="pay" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Subscribe with Stripe ↗</a>
@@ -76,7 +84,7 @@ footer{flex:none;text-align:center;padding:11px 12px max(11px,env(safe-area-inse
 <dialog id="photo-dialog" class="photo-dialog" aria-label="View full-size photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Channel photo enlarged"></div></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,onValue,query,limitToLast,orderByKey,endAt,get} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {getDatabase,ref,onValue,query,orderByChild,startAt} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
 const presence=document.getElementById("channel-presence"),presenceText=document.getElementById("presence-text");
@@ -89,6 +97,7 @@ onValue(ref(db,".info/connected"),snapshot=>{
 });
 const feed=document.getElementById("feed"),empty=document.getElementById("empty"),modal=document.getElementById("subscribe-dialog");
 document.getElementById("subscribe").addEventListener("click",()=>modal.showModal());
+document.getElementById("archive-button").addEventListener("click",()=>modal.showModal());
 document.getElementById("dialog-close").addEventListener("click",()=>modal.close());
 modal.addEventListener("click",event=>{if(event.target===modal)modal.close();});
 const photoDialog=document.getElementById("photo-dialog"),fullPhoto=document.getElementById("photo-full");
@@ -97,12 +106,19 @@ photoDialog.addEventListener("click",event=>{if(event.target===photoDialog)photo
 photoDialog.addEventListener("close",()=>fullPhoto.removeAttribute("src"));
 const R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
 const validPhoto=url=>typeof url==="string"&&url.startsWith(R2_PUBLIC)&&url.length<2048;
-const PAGE_SIZE=35,loaded=new Map();
-let oldestKey=null,hasMore=true,loadingOlder=false,initialized=false,lastScrollTop=0;
-function updateOldest(){oldestKey=loaded.size?[...loaded.keys()].sort()[0]:null;}
-function orderedEntries(){return [...loaded.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([,val])=>val);}
+// Calendar day based on the channel's Europe/Brussels time zone.
+const channelDay=(ms)=>new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms));
+function brusselsMidnight(){
+ const now=new Date(),dateParts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+ const part=key=>Number(dateParts.find(p=>p.type===key).value);
+ const utcMidnight=Date.UTC(part("year"),part("month")-1,part("day"));
+ const offsetText=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Brussels",timeZoneName:"shortOffset"}).formatToParts(new Date(utcMidnight+12*3600000)).find(p=>p.type==="timeZoneName").value;
+ const match=offsetText.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+ const offset=match?(match[1]==="-"?-1:1)*(Number(match[2])*60+Number(match[3]||0)):60;
+ return utcMidnight-offset*60000;
+}
 function showError(message){let el=document.getElementById("feed-error");if(!el){el=document.createElement("div");el.id="feed-error";el.className="feed-error";feed.prepend(el);}el.textContent=message;}
-function render(messages,options={}){
+function render(messages){
  const atBottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<110;
  feed.replaceChildren();
  if(!messages.length){feed.append(empty);return;}
@@ -117,30 +133,23 @@ function render(messages,options={}){
   const stamp=document.createElement("time");stamp.className="stamp";const ts=typeof item.createdAt==="number"?item.createdAt:Date.now();stamp.dateTime=new Date(ts).toISOString();stamp.textContent=new Date(ts).toLocaleString(undefined,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
   post.append(bubble,stamp);feed.append(post);
  }
- if(options.preserve==="prepend")feed.scrollTop=options.previousTop+(feed.scrollHeight-options.previousHeight);
- else if(atBottom||!render.seen)feed.scrollTop=feed.scrollHeight;
- lastScrollTop=feed.scrollTop;render.seen=true;
+ if(atBottom||!render.seen)feed.scrollTop=feed.scrollHeight;
+ render.seen=true;
 }
-async function loadOlder(){
- if(loadingOlder||!hasMore||!oldestKey||!initialized)return;
- loadingOlder=true;const previousHeight=feed.scrollHeight,previousTop=feed.scrollTop;
- try{
-  const snapshot=await get(query(messagesRef,orderByKey(),endAt(oldestKey),limitToLast(PAGE_SIZE+1)));
-  let added=0,total=0;
-  snapshot.forEach(child=>{total++;if(child.key!==oldestKey&&!loaded.has(child.key)){const value=child.val();if(value){loaded.set(child.key,value);added++;}}});
-  if(total<PAGE_SIZE+1||added===0)hasMore=false;
-  updateOldest();if(added)render(orderedEntries(),{preserve:"prepend",previousHeight,previousTop});
- }catch(err){showError("Unable to load older updates ("+(err.code||"connection error")+").");}
- finally{loadingOlder=false;}
+let unsubscribeToday=null;
+function watchToday(){
+ if(unsubscribeToday)unsubscribeToday();
+ const currentDay=channelDay(Date.now());
+ const todayStart=brusselsMidnight();
+ unsubscribeToday=onValue(query(messagesRef,orderByChild("createdAt"),startAt(todayStart)),snapshot=>{
+  const posts=[];snapshot.forEach(child=>{const val=child.val();if(val&&typeof val.createdAt==="number"&&channelDay(val.createdAt)===currentDay)posts.push(val);});
+  render(posts);
+ },err=>{
+  feed.replaceChildren();showError("Today's updates are unavailable ("+(err.code||"database access denied")+").");
+ });
 }
-feed.addEventListener("scroll",()=>{
- const top=feed.scrollTop,upward=top<lastScrollTop;lastScrollTop=top;
- if(initialized&&upward&&top<110)loadOlder();
-},{passive:true});
-onValue(query(messagesRef,orderByKey(),limitToLast(PAGE_SIZE)),snapshot=>{
- let recentCount=0;
- snapshot.forEach(child=>{const value=child.val();if(value){loaded.set(child.key,value);recentCount++;}});
- if(!initialized){hasMore=recentCount===PAGE_SIZE;initialized=true;}
- updateOldest();render(orderedEntries());
-},err=>{feed.replaceChildren();showError("Channel updates are unavailable ("+(err.code||"database access denied")+").");});
+watchToday();
+// Refresh the day's selection if a viewer keeps the page open past midnight.
+setInterval(()=>{if(channelDay(Date.now())!==activeDay){activeDay=channelDay(Date.now());render.seen=false;watchToday();}},60000);
+let activeDay=channelDay(Date.now());
 </script></body></html>
