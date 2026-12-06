@@ -1,189 +1,111 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0c0c10"><meta name="description" content="Vee Bluia Chat Room — a private, locally saved chat notebook with photos.">
+<meta name="theme-color" content="#0c0c10"><meta name="description" content="Vee Bluia online text chat room.">
 <link rel="canonical" href="https://www.bluias.com/vee/"><title>Vee Bluia Chat Room</title>
 <style>
-:root{color-scheme:dark;--background:#0b0b10;--surface:#181720;--line:#302b37;--text:#f9f4f8;--muted:#a9a0ad;--pink:#f3bfd9;--gradient:linear-gradient(115deg,#833ab4,#c13584 50%,#e1306c,#f77737)}
+:root{color-scheme:dark;--background:#0b0b10;--surface:#181720;--line:#302b37;--text:#f9f4f8;--muted:#a9a0ad;--gradient:linear-gradient(115deg,#833ab4,#c13584 50%,#e1306c,#f77737)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{background:var(--background);color:var(--text);font:13px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 button,textarea{font:inherit}
 .app{height:100dvh;height:100svh;min-height:320px;max-width:780px;margin:0 auto;display:flex;flex-direction:column;background:#101016;border-inline:1px solid #242029}
-.top{display:flex;flex:none;align-items:center;gap:12px;padding:13px 15px;background:#15131b;border-bottom:1px solid var(--line);box-shadow:0 3px 25px #0002;z-index:2}
-.avatar{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:50%;background:var(--gradient);padding:2px}
-.avatar span{width:100%;height:100%;display:grid;place-items:center;background:#2c1e31;border-radius:50%;font-weight:850;font-size:19px;color:#ffe4f2}
+.top{display:flex;flex:none;align-items:center;gap:9px;padding:8px 11px;min-height:54px;background:#15131b;border-bottom:1px solid var(--line);z-index:2}
+.avatar{display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:50%;background:var(--gradient);padding:2px;overflow:hidden}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%;background:#342032}
 .head-info{min-width:0;flex:1}
-h1{font-size:15px;line-height:1.2;font-weight:780;letter-spacing:-.3px;margin:0}
-.head-info p{margin:4px 0 0;color:#c2b5c3;font-size:10px}
-.local-chip{display:inline-flex;align-items:center;gap:5px;color:#e5b4ce;font-size:10px;padding:6px 9px;border:1px solid #69435d;border-radius:20px;white-space:nowrap}
-.local-chip:before{content:"";width:6px;height:6px;border-radius:50%;background:#79daa4}
-.feed{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 14px 18px;display:flex;flex-direction:column;gap:11px;scrollbar-color:#514352 transparent;scrollbar-width:thin}
-.intro{text-align:center;align-self:center;max-width:320px;margin:auto 0;color:var(--muted);padding:30px 12px}
-.intro .symbol{font-size:30px;margin-bottom:12px}.intro strong{display:block;color:#ffedf7;font-size:16px;margin-bottom:7px}.intro p{font-size:12px;line-height:1.65;margin:0}
-.message{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:5px;max-width:min(86%,455px)}
-.bubble{min-width:70px;max-width:100%;word-break:break-word;overflow:hidden;padding:10px 12px;border-radius:17px 17px 5px 17px;background:linear-gradient(130deg,#a13d92,#d74885 70%,#db607b);box-shadow:0 4px 15px #0003}
-.bubble.has-photo{padding:5px}
-.bubble img{display:block;max-width:100%;max-height:430px;width:auto;height:auto;object-fit:contain;border-radius:12px;background:#251923}
-.bubble p{margin:0;white-space:pre-wrap;font-size:13px;line-height:1.55}.bubble.has-photo p{padding:8px 8px 7px}
-.meta{font-size:10px;color:#8f8794;padding:0 5px;display:flex;gap:8px;align-items:center}
-.delete-one{border:0;background:transparent;color:#9e93a2;cursor:pointer;font-size:10px;padding:1px 3px}
-.delete-one:hover{color:#ffb6cd}
-.compose{flex:none;padding:10px 12px max(11px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#15131b}
-.preview{display:none;align-items:center;gap:10px;padding:9px;margin-bottom:10px;background:#26202b;border:1px solid #443549;border-radius:12px}
-.preview.visible{display:flex}
-.preview img{height:58px;width:58px;object-fit:cover;border-radius:8px}
-.preview .preview-text{flex:1;color:#e7dce5;font-size:11px;min-width:0}
-.remove-photo{border:0;border-radius:50%;width:30px;height:30px;cursor:pointer;color:#fff;background:#4b3449;font-size:20px}
-.form-row{display:flex;align-items:flex-end;gap:9px}
-.attach{flex:none;width:43px;height:43px;display:grid;place-items:center;background:#29232e;border:1px solid #4d3d50;color:#f5c2dd;border-radius:12px;cursor:pointer}
-.attach svg{width:21px;height:21px}
-textarea{flex:1;min-width:0;max-height:130px;resize:none;overflow-y:auto;background:#24202a;border:1px solid #514052;border-radius:14px;min-height:43px;padding:11px 12px;color:white;font-size:16px;line-height:1.3;outline:none}
+h1{font-size:13px;line-height:1.2;font-weight:780;letter-spacing:-.2px;margin:0}
+.head-info p{margin:2px 0 0;color:#c2b5c3;font-size:9px}
+.online-chip{display:inline-flex;align-items:center;gap:6px;color:#d4bdcb;font-size:10px;padding:5px 9px;border:1px solid #69435d;border-radius:20px;white-space:nowrap}
+.online-chip:before{content:"";width:7px;height:7px;border-radius:50%;background:#a9a3ad}
+.online-chip.connected:before{background:#75dda0}
+.online-chip.disconnected:before{background:#ffab8b}
+.feed{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 10px 10px;display:flex;flex-direction:column;gap:7px;scrollbar-color:#514352 transparent;scrollbar-width:thin}
+.intro{text-align:center;align-self:center;max-width:330px;margin:auto 0;color:var(--muted);padding:15px 8px}
+.intro .symbol{font-size:24px;margin-bottom:7px}.intro strong{display:block;color:#ffedf7;font-size:14px;margin-bottom:7px}.intro p{font-size:11px;line-height:1.65;margin:0}
+.message{align-self:flex-start;display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:min(83%,410px)}
+.bubble{min-width:40px;max-width:100%;word-break:break-word;overflow:hidden;padding:7px 10px;border-radius:13px 13px 13px 4px;background:linear-gradient(130deg,#a13d92,#d74885 70%,#db607b);box-shadow:0 4px 15px #0003}
+.bubble p{margin:0;white-space:pre-wrap;font-size:12px;line-height:1.4}
+.meta{font-size:9px;color:#a49aaa;padding:0 5px}
+.compose{flex:none;padding:7px 9px max(7px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#15131b}
+.form-row{display:flex;align-items:flex-end;gap:6px}
+textarea{flex:1;min-width:0;max-height:110px;resize:none;overflow-y:auto;background:#24202a;border:1px solid #514052;border-radius:11px;min-height:38px;padding:9px 10px;color:white;font-size:16px;line-height:1.3;outline:none}
 textarea::placeholder{color:#a296a5}
 textarea:focus{border-color:#d97bb1}
-.send{width:44px;height:43px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;cursor:pointer;background:var(--gradient);color:#fff}
-.send svg{width:22px;height:22px}
+.send{width:39px;height:38px;flex:none;display:grid;place-items:center;border:0;border-radius:10px;cursor:pointer;background:var(--gradient);color:#fff}
+.send svg{width:19px;height:19px}
 .send:disabled{opacity:.55;cursor:default}
-.compose-note{margin-top:7px;color:#948998;text-align:center;font-size:9px}
+.compose-note{margin-top:5px;color:#948998;text-align:center;font-size:9px}
 .error{min-height:0;color:#ffb4c5;font-size:11px;margin:0 0 6px}
-.tools{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:12px}
-.tools span{font-size:10px;color:#a49aaa}
-.clear{border:0;background:transparent;font-size:10px;color:#d7adca;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-input[type=file]{display:none}
+.footer-info{display:flex;align-items:center;justify-content:space-between;margin-top:5px;gap:12px;font-size:9px;color:#a49aaa}
 @media(min-width:781px){.app{border-inline:1px solid #37303d}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-/* Compact chat layout and circular Vee portrait */
-.top{padding:8px 11px;gap:9px;min-height:54px}
-.avatar{width:37px;height:37px;padding:2px;overflow:hidden}
-.avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%;background:#342032}
-h1{font-size:13px;letter-spacing:-.2px}
-.head-info p{margin:2px 0 0;font-size:9px}
-.local-chip{font-size:9px;padding:4px 7px}
-.feed{padding:12px 10px 10px;gap:7px}
-.message{gap:2px;max-width:min(83%,410px)}
-.bubble{padding:7px 10px;border-radius:13px 13px 4px 13px}
-.bubble.has-photo{padding:4px}
-.bubble img{max-height:230px;max-width:210px;border-radius:9px}
-.bubble p{font-size:12px;line-height:1.4}.bubble.has-photo p{padding:5px 6px}
-.meta{font-size:9px;gap:6px}
-.compose{padding:7px 9px max(7px,env(safe-area-inset-bottom))}
-.preview{padding:5px;gap:8px;margin-bottom:6px;border-radius:9px}
-.preview img{width:34px;height:34px;border-radius:6px}
-.preview .preview-text{font-size:10px}
-.remove-photo{width:25px;height:25px;font-size:17px}
-.form-row{gap:6px}
-.attach{width:38px;height:38px;border-radius:10px}
-.attach svg{width:19px;height:19px}
-textarea{min-height:38px;max-height:94px;padding:9px 10px;border-radius:11px}
-.send{width:39px;height:38px;border-radius:10px}
-.send svg{width:19px;height:19px}
-.tools{margin-top:5px}.tools span,.clear{font-size:9px}
-.compose-note{margin-top:3px;font-size:8px}
-.intro{padding:15px 8px}.intro .symbol{font-size:24px;margin-bottom:7px}.intro strong{font-size:14px}.intro p{font-size:11px}
-/* Left-aligned messages, minimal photo framing, full-screen viewer */
-.message{align-self:flex-start;align-items:flex-start}
-.bubble{border-radius:13px 13px 13px 4px}
-.bubble.has-photo{padding:1px;background:transparent;box-shadow:none;border:0}
-.bubble.has-photo img{border-radius:5px;max-width:min(65vw,270px);max-height:240px;cursor:zoom-in}
-.bubble.has-photo p{margin-top:3px;border-radius:7px;background:#a13d92;padding:6px 9px}
-.photo-open{border:0;background:transparent;padding:0;display:block;cursor:zoom-in;text-align:left}
-.photo-open:focus-visible{outline:2px solid #f3bfd9;outline-offset:3px}
-.photo-dialog{position:fixed;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:#050507;color:#fff;overflow:hidden}
-.photo-dialog::backdrop{background:#000}
-.photo-dialog .viewer{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:55px 10px 24px}
-.photo-dialog img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.viewer-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:#27242bcc;color:#fff;font-size:28px;line-height:1;cursor:pointer}
 </style></head>
 <body><main class="app">
-<header class="top"><div class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Vee Bluia" width="36" height="36"></div><div class="head-info"><h1>Vee Bluia Chat Room</h1><p>Your photo &amp; message room</p></div><span class="local-chip">On this device</span></header>
+<header class="top"><div class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Vee Bluia" width="36" height="36"></div><div class="head-info"><h1>Vee Bluia Chat Room</h1><p>Shared text chat</p></div><span id="connection" class="online-chip" role="status">Connecting…</span></header>
 <section class="feed" id="feed" role="log" aria-live="polite" aria-label="Chat messages">
-<div class="intro" id="intro"><div class="symbol">♡</div><strong>Welcome to Vee's chat room</strong><p>Write a message or attach a photo. Everything you add stays saved in this browser on this device.</p></div>
+<div class="intro" id="intro"><div class="symbol">♡</div><strong>Welcome to Vee's chat room</strong><p>Text messages appear here in real time for visitors using this chat room.</p></div>
 </section>
 <section class="compose" aria-label="Compose a message">
-<div class="preview" id="preview"><img id="preview-image" alt="Photo ready to attach"><div class="preview-text">Photo attached — ready to send</div><button class="remove-photo" id="remove-photo" type="button" aria-label="Remove attached photo">×</button></div>
 <p class="error" id="error" role="alert"></p>
 <form id="compose-form" class="form-row">
-<label for="photo-input" class="attach" title="Attach photo" aria-label="Attach photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/><path d="M3 16v4a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-4"/></svg></label>
-<input id="photo-input" type="file" accept="image/*">
-<textarea id="message-input" rows="1" placeholder="Write a message…" aria-label="Message"></textarea>
-<button id="send" class="send" type="submit" title="Send message" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+<textarea id="message-input" rows="1" maxlength="1000" placeholder="Write a message…" aria-label="Message" required></textarea>
+<button id="send" class="send" type="submit" title="Send message" aria-label="Send message" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
 </form>
-<div class="tools"><span id="count">0 messages</span><button class="clear" type="button" id="clear">Clear local chat</button></div>
-<div class="compose-note">Local-only chat · Not sent to Vee or other devices</div>
+<div class="footer-info"><span id="count">Loading messages…</span><span>Text only · Shared online</span></div>
+<div class="compose-note">Messages are visible to other visitors. Do not share sensitive information.</div>
 </section>
 </main>
-<dialog id="photo-dialog" class="photo-dialog" aria-label="Full-size chat photo"><button id="viewer-close" type="button" class="viewer-close" aria-label="Close photo">×</button><div class="viewer"><img id="viewer-image" alt="Full-size attached photo"></div></dialog>
-<script>
-(()=>{
-'use strict';
-const KEY='bluia_vee_local_chat_v1';
-const feed=document.getElementById('feed'),intro=document.getElementById('intro'),input=document.getElementById('message-input');
-const fileInput=document.getElementById('photo-input'),preview=document.getElementById('preview'),previewImage=document.getElementById('preview-image');
-const error=document.getElementById('error'),count=document.getElementById('count'),send=document.getElementById('send');
-let messages=[],pendingImage=null,busy=false;
-try{const data=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(data))messages=data.filter(x=>x&&typeof x.id==='string'&&(typeof x.text==='string'||typeof x.image==='string')).slice(-500);}catch(e){error.textContent='Saved messages could not be loaded.';}
-function persist(next){try{localStorage.setItem(KEY,JSON.stringify(next));return true;}catch(e){error.textContent='Device storage is full. Delete older photos/messages to make space.';return false;}}
-const photoDialog=document.getElementById('photo-dialog'),viewerImage=document.getElementById('viewer-image');
-function showPhoto(src){viewerImage.src=src;photoDialog.showModal();}
-document.getElementById('viewer-close').addEventListener('click',()=>photoDialog.close());
-photoDialog.addEventListener('click',event=>{if(event.target===photoDialog)photoDialog.close();});
-photoDialog.addEventListener('close',()=>viewerImage.removeAttribute('src'));
-function render(){
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getDatabase,ref,push,onValue,query,limitToLast,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f",measurementId:"G-S46CHYYQT7"};
+const feed=document.getElementById("feed"),intro=document.getElementById("intro"),input=document.getElementById("message-input"),send=document.getElementById("send"),error=document.getElementById("error"),count=document.getElementById("count"),connection=document.getElementById("connection");
+const db=getDatabase(initializeApp(config));
+const messagesRef=ref(db,"veeChatMessages");
+let connected=false,subscribed=false,sending=false;
+function refreshSend(){send.disabled=!connected||!subscribed||sending||!input.value.trim();}
+function resize(){input.style.height="38px";input.style.height=Math.min(110,Math.max(38,input.scrollHeight))+"px";}
+function setStatus(ok){connected=ok;connection.textContent=ok?"Online":"Offline";connection.className="online-chip "+(ok?"connected":"disconnected");refreshSend();}
+onValue(ref(db,".info/connected"),snapshot=>setStatus(snapshot.val()===true),()=>setStatus(false));
+function render(messages){
+ const wasAtBottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<95;
  feed.replaceChildren();
- if(!messages.length){feed.append(intro);count.textContent='0 messages';return;}
+ if(!messages.length){feed.append(intro);count.textContent="0 messages";return;}
  for(const item of messages){
- const message=document.createElement('article');message.className='message';
- const bubble=document.createElement('div');bubble.className='bubble'+(item.image?' has-photo':'');
- if(item.image){const open=document.createElement('button');open.type='button';open.className='photo-open';open.setAttribute('aria-label','View attached photo full screen');const img=document.createElement('img');img.src=item.image;img.alt='Attached photo';img.loading='lazy';open.append(img);open.addEventListener('click',()=>showPhoto(item.image));bubble.append(open);}
- if(item.text){const p=document.createElement('p');p.textContent=item.text;bubble.append(p);}
- const meta=document.createElement('div');meta.className='meta';
- const stamp=document.createElement('time');stamp.dateTime=new Date(item.date||Date.now()).toISOString();stamp.textContent=new Date(item.date||Date.now()).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
- const del=document.createElement('button');del.type='button';del.className='delete-one';del.textContent='Delete';del.setAttribute('aria-label','Delete message');del.addEventListener('click',()=>{const next=messages.filter(m=>m.id!==item.id);if(persist(next)){messages=next;render();}});
- meta.append(stamp,del);message.append(bubble,meta);feed.append(message);
+  if(typeof item.text!=="string"||!item.text.trim())continue;
+  const article=document.createElement("article");article.className="message";
+  const bubble=document.createElement("div");bubble.className="bubble";
+  const p=document.createElement("p");p.textContent=item.text;bubble.append(p);
+  const stamp=document.createElement("time");stamp.className="meta";
+  const ms=typeof item.createdAt==="number"?item.createdAt:Date.now();
+  stamp.dateTime=new Date(ms).toISOString();
+  stamp.textContent=new Date(ms).toLocaleString(undefined,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  article.append(bubble,stamp);feed.append(article);
  }
- count.textContent=messages.length+' message'+(messages.length===1?'':'s');
- feed.scrollTop=feed.scrollHeight;
+ count.textContent=messages.length+" message"+(messages.length===1?"":"s");
+ if(wasAtBottom||!render.initialized){feed.scrollTop=feed.scrollHeight;}
+ render.initialized=true;
 }
-function setPreview(image){
- pendingImage=image;preview.classList.toggle('visible',!!image);previewImage.src=image||'';
-}
-function resizeImage(file){
- return new Promise((resolve,reject)=>{
-  const image=new Image(),url=URL.createObjectURL(file);
-  image.onload=()=>{
-   URL.revokeObjectURL(url);
-   const ratio=Math.min(1,1200/Math.max(image.naturalWidth,image.naturalHeight));
-   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(image.naturalHeight*ratio));
-   const ctx=canvas.getContext('2d');if(!ctx){reject(new Error('Image processing unavailable'));return;}
-   ctx.drawImage(image,0,0,canvas.width,canvas.height);
-   resolve(canvas.toDataURL('image/jpeg',.76));
-  };
-  image.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Unable to read photo'));};
-  image.src=url;
- });
-}
-fileInput.addEventListener('change',async()=>{
- const file=fileInput.files&&fileInput.files[0];fileInput.value='';if(!file)return;
- if(!file.type.startsWith('image/')){error.textContent='Please select a photo.';return;}
- if(file.size>20*1024*1024){error.textContent='Choose a photo smaller than 20 MB.';return;}
- error.textContent='';busy=true;send.disabled=true;
- try{const img=await resizeImage(file);setPreview(img);}
- catch(e){error.textContent='This photo could not be attached. Try a JPEG or PNG.';}
- finally{busy=false;send.disabled=false;}
+onValue(query(messagesRef,limitToLast(200)),snapshot=>{
+ subscribed=true;error.textContent="";
+ const messages=[];snapshot.forEach(child=>{const value=child.val();if(value&&typeof value.text==="string")messages.push(value);});
+ render(messages);refreshSend();
+},failure=>{
+ subscribed=false;refreshSend();count.textContent="Chat unavailable";
+ error.textContent="Cannot load chat ("+(failure.code||"database access error")+"). Firebase permissions may need to allow veeChatMessages.";
 });
-document.getElementById('remove-photo').addEventListener('click',()=>setPreview(null));
-function adjust(){input.style.height='43px';input.style.height=Math.min(130,Math.max(43,input.scrollHeight))+'px';}
-input.addEventListener('input',adjust);
-input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('compose-form').requestSubmit();}});
-document.getElementById('compose-form').addEventListener('submit',e=>{
- e.preventDefault();if(busy)return;const text=input.value.trim();if(!text&&!pendingImage)return;
- const item={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),text,image:pendingImage,date:Date.now()};
- const next=[...messages,item];error.textContent='';
- if(!persist(next))return;
- messages=next;input.value='';adjust();setPreview(null);render();input.focus();
+input.addEventListener("input",()=>{resize();refreshSend();});
+input.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();document.getElementById("compose-form").requestSubmit();}});
+document.getElementById("compose-form").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const text=input.value.trim();if(!text||text.length>1000||sending||!connected||!subscribed)return;
+ sending=true;refreshSend();error.textContent="";
+ try{
+  await push(messagesRef,{text,createdAt:serverTimestamp()});
+  input.value="";resize();refreshSend();feed.scrollTop=feed.scrollHeight;
+ }catch(e){error.textContent="Message wasn't sent ("+(e.code||"network error")+"). Please try again.";}
+ finally{sending=false;refreshSend();}
 });
-document.getElementById('clear').addEventListener('click',()=>{if(!messages.length)return;if(!confirm('Delete all saved chat messages and photos from this device?'))return;if(persist([])){messages=[];render();}});
-window.addEventListener('storage',e=>{if(e.key!==KEY)return;try{const data=JSON.parse(e.newValue||'[]');if(Array.isArray(data)){messages=data;render();}}catch(e){}});
-render();
-})();
+refreshSend();
 </script></body></html>
