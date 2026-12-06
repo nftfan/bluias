@@ -53,11 +53,6 @@ footer{flex:none;text-align:center;padding:11px 12px max(11px,env(safe-area-inse
 .channel-presence.is-online{color:#8ce4ad}.channel-presence.is-online .presence-dot{background:#45d781;box-shadow:0 0 0 2px #45d78122}
 .subscribe{min-height:33px;padding:7px 9px;border-radius:9px;font-size:10px;gap:5px;box-shadow:none}
 .subscribe svg{width:14px;height:14px}
-.locked-group{align-self:flex-start;width:min(86%,455px);margin:2px 0 7px;padding:14px 15px;border:1px solid #73506c;border-radius:14px;background:linear-gradient(135deg,#2c2031,#201923);box-shadow:0 6px 21px #0003}
-.locked-label{display:inline-flex;align-items:center;gap:6px;color:#ffd9eb;font-size:10px;font-weight:850;letter-spacing:.7px;text-transform:uppercase}
-.locked-group h2{margin:8px 0 4px;font-size:15px;line-height:1.35;letter-spacing:-.3px}
-.locked-group p{margin:0 0 12px;color:#cabccc;font-size:11px;line-height:1.55}
-.locked-cta{border:1px solid #9d6d94;border-radius:9px;background:#603c59;color:#fff;min-height:36px;padding:8px 13px;font-size:11px;font-weight:750}
 </style></head>
 <body><main class="app">
 <header class="top">
@@ -111,32 +106,17 @@ function render(messages,options={}){
  const atBottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<110;
  feed.replaceChildren();
  if(!messages.length){feed.append(empty);return;}
- // Count from newest so the latest post is public, followed by five member-only posts.
- const valid=messages.filter(item=>item&&typeof item==="object"&&((typeof item.text==="string"&&item.text.trim())||validPhoto(item.photoUrl)));
- const publicIndices=new Set();
- for(let i=valid.length-1;i>=0;i-=6)publicIndices.add(i);
- let hiddenCount=0;
- function addLocked(){
-  if(!hiddenCount)return;
-  const group=document.createElement("section");group.className="locked-group";group.setAttribute("aria-label","Members Only posts");
-  const tag=document.createElement("div");tag.className="locked-label";tag.textContent="♛ Only for Members";
-  const title=document.createElement("h2");title.textContent=hiddenCount+" exclusive post"+(hiddenCount===1?"":"s")+" hidden";
-  const desc=document.createElement("p");desc.textContent="Subscribe to unlock the full Bluia Sisters Channel and more exclusive updates.";
-  const cta=document.createElement("button");cta.type="button";cta.className="locked-cta";cta.textContent="Unlock full channel";cta.addEventListener("click",()=>modal.showModal());
-  group.append(tag,title,desc,cta);feed.append(group);hiddenCount=0;
- }
- valid.forEach((item,index)=>{
-  if(!publicIndices.has(index)){hiddenCount++;return;}
-  addLocked();
+ for(const item of messages){
+  if(!item||typeof item!=="object")continue;
   const text=typeof item.text==="string"?item.text:"",photo=validPhoto(item.photoUrl);
+  if(!text.trim()&&!photo)continue;
   const post=document.createElement("article");post.className="post";
   const bubble=document.createElement("div");bubble.className="bubble"+(photo?" has-photo":"");
   if(photo){const button=document.createElement("button");button.type="button";button.className="photo-button";button.setAttribute("aria-label","View photo full screen");const img=document.createElement("img");img.src=item.photoUrl;img.loading="lazy";img.alt="Channel photo";button.append(img);button.addEventListener("click",()=>{fullPhoto.src=item.photoUrl;photoDialog.showModal();});bubble.append(button);}
   if(text.trim()){const p=document.createElement("p");p.textContent=text;bubble.append(p);}
   const stamp=document.createElement("time");stamp.className="stamp";const ts=typeof item.createdAt==="number"?item.createdAt:Date.now();stamp.dateTime=new Date(ts).toISOString();stamp.textContent=new Date(ts).toLocaleString(undefined,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
   post.append(bubble,stamp);feed.append(post);
- });
- addLocked();
+ }
  if(options.preserve==="prepend")feed.scrollTop=options.previousTop+(feed.scrollHeight-options.previousHeight);
  else if(atBottom||!render.seen)feed.scrollTop=feed.scrollHeight;
  lastScrollTop=feed.scrollTop;render.seen=true;
