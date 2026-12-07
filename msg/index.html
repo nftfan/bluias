@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#130f19"><meta name="description" content="Messages sent to Bluia Sisters Channel">
+<link rel="canonical" href="https://www.bluias.com/msg/"><title>Messages · Bluia Sisters</title>
+<style>
+:root{color-scheme:dark;--gradient:linear-gradient(112deg,#833ab4,#c13584 50%,#e1306c,#f77737)}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#100d15;color:#ffeff8;font:13px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.container{max-width:780px;margin:0 auto;min-height:100dvh;background:#15111b;border-inline:1px solid #342a39}
+header{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid #4a344f;background:#1a1520;position:sticky;top:0;z-index:2}
+.icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--gradient);font-size:19px}
+h1{font-size:16px;line-height:1.2;margin:0}header p{font-size:10px;color:#c7b5ca;margin:3px 0 0}
+a{color:#ffb8d9;text-decoration:none}
+.back{margin-left:auto;font-size:11px}
+main{padding:15px 12px 30px}
+#status{padding:32px 16px;text-align:center;color:#c3b4c6;font-size:12px}
+.message{margin:0 0 10px;padding:13px 14px;border:1px solid #604162;border-radius:13px;background:#241b2a}
+.message p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 9px;font-size:13px;line-height:1.55}
+.message time{display:block;color:#b29fb4;font-size:10px}
+h2{font-size:12px;letter-spacing:.3px;font-weight:650;color:#d8b8ce;margin:0 0 12px}
+</style></head>
+<body><div class="container"><header><span class="icon" aria-hidden="true">✉</span><div><h1>Bluia Sisters Messages</h1><p>Messages from channel visitors</p></div><a class="back" href="/">View Channel</a></header>
+<main><h2>Recent visitor messages</h2><div id="status" role="status">Loading messages…</div><div id="messages" role="feed" aria-label="Visitor messages"></div></main></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getDatabase,ref,query,limitToLast,onValue} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
+const db=getDatabase(initializeApp(config));
+const list=document.getElementById("messages"),status=document.getElementById("status");
+onValue(query(ref(db,"bluiaVisitorMessages"),limitToLast(300)),snapshot=>{
+ const items=[];snapshot.forEach(child=>{const val=child.val();if(val&&typeof val.text==="string")items.push(val);});
+ list.replaceChildren();status.textContent=items.length?"":"No visitor messages yet.";
+ for(const item of items.reverse()){
+  const article=document.createElement("article");article.className="message";
+  const p=document.createElement("p");p.textContent=item.text;
+  const time=document.createElement("time");
+  const stamp=typeof item.createdAt==="number"?item.createdAt:Date.now();
+  time.dateTime=new Date(stamp).toISOString();
+  time.textContent=new Date(stamp).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
+  article.append(p,time);list.append(article);
+ }
+},err=>{status.textContent="Unable to load visitor messages ("+(err.code||"database access denied")+"). Check Firebase rules for bluiaVisitorMessages.";});
+</script></body></html>
