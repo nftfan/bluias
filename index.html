@@ -125,11 +125,11 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 <dialog id="close-friends-dialog" class="dialog friends-dialog" aria-labelledby="friends-heading"><div class="dialog-line"></div><div class="dialog-content">
 <button type="button" class="dialog-close" id="friends-close" aria-label="Close">×</button>
 <h2 id="friends-heading">Instagram Close Friends ♡</h2>
-<p><strong>You must be an active subscriber to become my Close Friend on Instagram.</strong> You can submit your username anyway. We'll review it for eligibility.</p>
+<p><strong>You must be an active subscriber to become my Close Friend on Instagram.</strong> Submit your Instagram username and the email used for your Stripe payment. You can submit your details even before subscribing.</p>
 <form id="friends-form">
 <label class="visitor-label" for="instagram-username">Instagram username</label>
 <input id="instagram-username" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="@yourusername" required aria-label="Instagram username">
-<button type="submit" class="visitor-submit" id="friends-submit">Submit Instagram username</button>
+<label class="visitor-label" for="friends-payment-email">Email used for Stripe payment</label><input id="friends-payment-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required><button type="submit" class="visitor-submit" id="friends-submit">Submit Close Friends request</button>
 </form>
 <p id="friends-status" class="visitor-status" role="status" aria-live="polite"></p>
 <button type="button" class="visitor-upgrade" id="friends-subscribe">Subscribe to Close Friends ♛</button>
@@ -158,13 +158,13 @@ friendsDialog.addEventListener("click",e=>{if(e.target===friendsDialog)friendsDi
 document.getElementById("friends-subscribe").addEventListener("click",()=>{friendsDialog.close();modal.showModal();});
 friendsForm.addEventListener("submit",async e=>{
  e.preventDefault();
- const username=friendsInput.value.trim().replace(/^@/,"");
+ const username=friendsInput.value.trim().replace(/^@/,"");const paymentEmail=document.getElementById("friends-payment-email").value.trim().toLowerCase();
  if(!/^[A-Za-z0-9._]{1,30}$/.test(username)){friendsStatus.textContent="Please enter a valid Instagram username.";return;}
  friendsSend.disabled=true;friendsStatus.textContent="Submitting…";
  try{
-  await push(ref(db,"closeFriendsSignups"),{instagramUsername:username,requestType:"instagram_close_friends_request",paymentStatus:"unverified",submittedAt:serverTimestamp()});
+  await push(ref(db,"closeFriendsSignups"),{instagramUsername:username,paymentEmail,requestType:"instagram_close_friends_request",paymentStatus:"unverified",submittedAt:serverTimestamp()});
   friendsStatus.textContent="Username submitted! Close Friends access requires an active subscription.";
-  friendsInput.value="";
+  friendsInput.value="";document.getElementById("friends-payment-email").value="";
  }catch(err){friendsStatus.textContent="Could not submit ("+(err.code||"database error")+"). Please try again.";}
  finally{friendsSend.disabled=false;}
 });
