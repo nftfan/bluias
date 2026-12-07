@@ -57,6 +57,14 @@ footer{flex:none;height:10px;min-height:10px;padding:0;line-height:9px;text-alig
 .bubble:not(.text-post){display:inline-block;width:fit-content;max-width:100%;padding:2px;border:2px solid #765277;background:transparent;border-radius:12px;overflow:hidden}
 .bubble video{display:block;width:min(48vw,190px);height:236px;aspect-ratio:auto;max-height:none;object-fit:contain;background:transparent;border-radius:9px}
 .viewer-inner img{max-width:100%;max-height:100%;object-fit:contain;border-radius:16px}
+/* Natural-size thumbnails: no fixed aspect-ratio letterboxing. */
+.bubble:not(.text-post){display:inline-flex;flex-direction:column;width:auto;max-width:100%;padding:2px;border:2px solid #765277;background:transparent;border-radius:12px;overflow:hidden}
+.media-button{display:block;width:auto;height:auto;max-width:min(48vw,190px);max-height:none;aspect-ratio:auto;min-width:0;min-height:0;border:0;background:transparent;animation:none;overflow:visible}
+.media-button img{display:block;width:auto;height:auto;max-width:min(48vw,190px);max-height:300px;object-fit:contain;opacity:1;border-radius:8px;background:transparent;transition:none}
+.media-button.is-loaded,.media-button.is-failed{background:transparent}
+.bubble video{display:block;width:auto;height:auto;max-width:min(48vw,190px);max-height:300px;aspect-ratio:auto;object-fit:contain;border-radius:8px;background:transparent}
+.viewer-inner img{border-radius:16px}
+#older-loader[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
 </style></head>
 <body><main class="app">
@@ -141,7 +149,7 @@ function rebuild(){
   if(after.nextElementSibling!==node)after.after(node);
   after=node;
  }
- loader.hidden=start===0;
+ loader.hidden=true;
  if(wasAtBottom)jumpToLatest();
  else if(anchor?.isConnected)feed.scrollTop+=anchor.getBoundingClientRect().top-oldTop;
  previousScroll=feed.scrollTop;
@@ -161,10 +169,10 @@ function createPost(item){
  const hasVideo=isVideoUrl(item.videoUrl||item.url);
  const photoUrl=isPhotoUrl(item.photoUrl||item.url)?(item.photoUrl||item.url):null;
  if(hasVideo){
-  const video=document.createElement("video");video.controls=true;video.preload="none";video.playsInline=true;video.src=item.videoUrl||item.url;video.style.aspectRatio="auto";video.setAttribute("aria-label","Bluia Sisters video");bubble.append(video);
+  const video=document.createElement("video");video.controls=true;video.preload="none";video.playsInline=true;video.src=item.videoUrl||item.url;video.setAttribute("aria-label","Bluia Sisters video");bubble.append(video);
  }else if(photoUrl){
   const open=document.createElement("button");open.type="button";open.className="media-button";open.setAttribute("aria-label","View Pro Channel photo");
-  const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.dataset.src=photoUrl;img.alt="Bluia Sisters Pro photo";img.width=190;img.height=236;
+  const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.dataset.src=photoUrl;img.alt="Bluia Sisters Pro photo";
   open.append(img);watchImage(img);open.addEventListener("click",()=>{large.src=photoUrl;viewer.showModal();});bubble.append(open);
  }
  if(item.text){const p=document.createElement("p");p.className="post-text"+(hasVideo||photoUrl?" with-media":"");p.textContent=item.text;bubble.append(p);}
@@ -180,7 +188,7 @@ function createPost(item){
 function renderVisible(){
  if(imageObserver)imageObserver.disconnect();
  feed.replaceChildren(loader);
- loader.hidden=start===0;
+ loader.hidden=true;
  if(!posts.length){feed.append(empty);loader.hidden=true;return;}
  const fragment=document.createDocumentFragment();
  for(let i=start;i<posts.length;i++)fragment.append(createPost(posts[i]));
@@ -188,7 +196,7 @@ function renderVisible(){
 }
 function loadPrevious(){
  const now=Date.now();
- if(loading||start===0||!started||now-lastLoadAt<550)return;
+ if(loading||start===0||!started||now-lastLoadAt<450)return;
  loading=true;lastLoadAt=now;
  const anchor=firstVisiblePost(),oldTop=anchor?.getBoundingClientRect().top??0;
  const next=Math.max(0,start-batchSize);
@@ -196,7 +204,7 @@ function loadPrevious(){
  for(let i=next;i<start;i++)fragment.append(createPost(posts[i]));
  loader.after(fragment);
  start=next;
- loader.hidden=start===0;
+ loader.hidden=true;
  if(anchor?.isConnected)feed.scrollTop+=anchor.getBoundingClientRect().top-oldTop;
  previousScroll=feed.scrollTop;
  loading=false;
