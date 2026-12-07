@@ -104,6 +104,10 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .preview-tabs::-webkit-scrollbar{display:none}
 .preview-tab{flex:none;padding:7px 13px;border:0;border-radius:9px;background:transparent;color:#cbb6cc;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer}
 .preview-tab[aria-selected="true"]{background:var(--gradient);color:white}
+.preview-tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:none;overflow:visible}
+.tab-media-count{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;min-width:17px;width:max-content;height:17px;padding:0 5px;background:#e52d46;color:#fff;border-radius:999px;font-size:10px;font-weight:800;line-height:17px;white-space:nowrap;letter-spacing:0;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1px #ffffff18}
+.preview-tab[aria-selected="true"] .tab-media-count{background:#e32640;color:#fff}
+
 .preview-feed{padding:14px 12px 25px;align-items:stretch;justify-content:flex-start;gap:15px}
 .preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start}
 .preview-tile{position:relative;display:grid;place-items:center;min-width:0;width:100%;aspect-ratio:3/4;border:2px solid #785577;border-radius:12px;background:#241a2b;overflow:hidden;padding:0;cursor:zoom-in}
@@ -279,6 +283,20 @@ function channelDay(value){
 function currentPictures(){
  return [...veeGallery.values(),...proGallery.values()].sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
 }
+function addTabCount(tab,count){
+ const badge=document.createElement("span");
+ badge.className="tab-media-count";
+ badge.textContent=String(count);
+ badge.setAttribute("aria-label",count+" media");
+ tab.append(badge);
+}
+function refreshLatestCount(){
+ const badge=previewTabs.querySelector(".preview-tab:first-child .tab-media-count");
+ if(!badge)return;
+ const count=todaysPosts().filter(p=>p.url||p.videoUrl).length;
+ badge.textContent=String(count);
+ badge.setAttribute("aria-label",count+" media");
+}
 function makePreviewTile(post){
  const button=document.createElement("button");button.type="button";button.className="preview-tile";button.setAttribute("aria-label","View channel photo");
  const img=document.createElement("img");img.src=post.url;img.alt=post.tag?post.tag+" photo":"Bluia Sisters photo";img.loading="lazy";img.decoding="async";
@@ -347,10 +365,10 @@ function renderGallery(){
  const entries=[...groups].sort((a,b)=>b[1].latest-a[1].latest||a[1].name.localeCompare(b[1].name));
  if(activeGallery!=="latest"&&!groups.has(activeGallery))activeGallery="latest";
  const buttons=document.createDocumentFragment();
- const latest=document.createElement("button");latest.type="button";latest.className="preview-tab";latest.setAttribute("role","tab");latest.setAttribute("aria-selected",String(activeGallery==="latest"));latest.textContent="Latest";
+ const latest=document.createElement("button");latest.type="button";latest.className="preview-tab";latest.setAttribute("role","tab");latest.setAttribute("aria-selected",String(activeGallery==="latest"));latest.textContent="Latest";addTabCount(latest,todaysPosts().filter(p=>p.url||p.videoUrl).length);
  latest.addEventListener("click",()=>{activeGallery="latest";latestInitialized=false;previousPromptShown=false;renderGallery();});buttons.append(latest);
  for(const [key,group] of entries){
-  const tab=document.createElement("button");tab.type="button";tab.className="preview-tab";tab.setAttribute("role","tab");tab.setAttribute("aria-selected",String(activeGallery===key));tab.textContent=group.name;
+  const tab=document.createElement("button");tab.type="button";tab.className="preview-tab";tab.setAttribute("role","tab");tab.setAttribute("aria-selected",String(activeGallery===key));tab.textContent=group.name;addTabCount(tab,group.posts.length);
   tab.addEventListener("click",()=>{activeGallery=key;renderGallery();});
   buttons.append(tab);
  }
@@ -393,7 +411,7 @@ function receiveToday(kind,snapshot){
   next.set(child.key,{key:kind+"-"+child.key,time,url,videoUrl,text,tag:normalizeTag(val.photoTag)});
  });
  if(kind==="vee"){veeToday=next;veeTodayLoaded=true;}else{proToday=next;proTodayLoaded=true;}
- renderLatest();
+ renderLatest();refreshLatestCount();
 }
 onValue(query(ref(db,"veeChatMessages"),limitToLast(300)),snap=>receiveGallery("vee",snap),()=>{veeLoaded=true;renderGallery();});
 onValue(query(ref(db,"proChannelMedia"),limitToLast(300)),snap=>receiveGallery("pro",snap),()=>{proLoaded=true;renderGallery();});
@@ -406,7 +424,7 @@ setInterval(()=>{
   veeToday=new Map([...veeToday].filter(([,item])=>channelDay(item.time)===channelDay(Date.now())));
   proToday=new Map([...proToday].filter(([,item])=>channelDay(item.time)===channelDay(Date.now())));
   latestInitialized=false;
-  renderLatest();
+  renderLatest();refreshLatestCount();
  }
 },60000);
 </script></body></html>
