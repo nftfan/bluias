@@ -102,9 +102,11 @@ footer{flex:none;height:10px;min-height:10px;padding:0;line-height:9px;text-alig
 .more-note[hidden]{display:none}
 #latest-pane .empty{margin:auto;align-self:center}
 @media(prefers-reduced-motion:reduce){.archive-tile img{transition:none}}
+.heading h1{display:flex;align-items:center;gap:6px}
+.pro-crown{display:inline-block;width:17px;height:17px;flex:none;color:#f04458;filter:drop-shadow(0 0 3px #ef2e4933)}
 </style></head>
 <body><main class="app">
-<header><span class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters"></span><div class="heading"><h1>Bluia Sisters Pro Channel</h1><p>Live posts · Photos &amp; videos</p></div><a href="/" class="back">Channel</a></header>
+<header><span class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters"></span><div class="heading"><h1>Bluia Sisters Pro <svg class="pro-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Pro crown"><path d="M2 8l5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg></h1><p>Live posts · Photos &amp; videos</p></div><a href="/" class="back">Channel</a></header>
 <nav class="pro-tabs" id="pro-tabs" role="tablist" aria-label="Pro Channel sections"><button id="tab-latest" class="pro-tab" type="button" role="tab" aria-selected="true" aria-controls="latest-pane">Latest</button></nav>
 <section id="latest-pane" class="channel-pane" role="tabpanel" aria-labelledby="tab-latest"><div class="empty" id="latest-empty">Loading latest posts…</div></section>
 
