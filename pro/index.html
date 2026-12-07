@@ -42,7 +42,9 @@ header{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding
 footer{flex:none;height:10px;min-height:10px;padding:0;line-height:9px;text-align:center;font-size:7px;color:#a89aaf;overflow:hidden;border-top:1px solid #332a36;background:#1b1621}
 .viewer{inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;background:#030305}
 .viewer::backdrop{background:#000}.viewer-inner{display:flex;align-items:center;justify-content:center;height:100%;padding:55px 10px 20px}
-.viewer-inner img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer-inner img{display:block;width:min(96vw,1100px);height:min(91dvh,1200px);max-width:100%;max-height:100%;object-fit:contain;border-radius:18px}
+.viewer-inner{padding:46px 5px 8px}
+
 .close{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;width:42px;height:42px;border:0;border-radius:50%;color:#fff;background:#312936;font-size:27px}
 /* Edge-to-edge Pro media: 2px outline, no dark letterbox bars. */
 .bubble:not(.text-post){padding:0;border:2px solid #765277;background:transparent;border-radius:12px;overflow:hidden}
@@ -68,7 +70,15 @@ footer{flex:none;height:10px;min-height:10px;padding:0;line-height:9px;text-alig
 @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
 
 /* Pro channel tabs — independent scroll positions */
-.pro-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px 9px;background:#1a1420;border-bottom:1px solid #463048;flex:none}
+.pro-tabs{display:flex;align-items:center;gap:5px;padding:5px 9px;background:#1a1420;border-bottom:1px solid #463048;flex:none;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.pro-tabs::-webkit-scrollbar{display:none}
+.pro-tab{flex:none;padding-inline:16px;white-space:nowrap}
+.pro-tab.tag-tab{padding-inline:13px}
+.tag-pane{padding:7px;scroll-padding-bottom:16px}
+.tag-heading{color:#d5b9d1;font-size:11px;margin:6px 3px 11px;font-weight:650}
+.tag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.tag-grid .archive-tile{border-color:#705372}
+
 .pro-tab{min-height:34px;background:transparent;border:0;border-radius:8px;color:#bfaec3;font-size:12px;font-weight:750}
 .pro-tab[aria-selected="true"]{background:linear-gradient(112deg,#713394,#b33883);color:#fff}
 .channel-pane{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:auto;overflow-anchor:auto;scrollbar-color:#694b72 transparent}
@@ -95,7 +105,7 @@ footer{flex:none;height:10px;min-height:10px;padding:0;line-height:9px;text-alig
 </style></head>
 <body><main class="app">
 <header><span class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters"></span><div class="heading"><h1>Bluia Sisters Pro Channel</h1><p>Pro media archive · Photos &amp; videos</p></div><a href="/" class="back">Channel</a></header>
-<nav class="pro-tabs" role="tablist" aria-label="Pro Channel sections"><button id="tab-latest" class="pro-tab" type="button" role="tab" aria-selected="true" aria-controls="latest-pane">Latest</button><button id="tab-archive" class="pro-tab" type="button" role="tab" aria-selected="false" aria-controls="archive-pane">Archive</button></nav>
+<nav class="pro-tabs" id="pro-tabs" role="tablist" aria-label="Pro Channel sections"><button id="tab-latest" class="pro-tab" type="button" role="tab" aria-selected="true" aria-controls="latest-pane">Latest</button><button id="tab-archive" class="pro-tab" type="button" role="tab" aria-selected="false" aria-controls="archive-pane">Archive</button></nav>
 <section id="latest-pane" class="channel-pane" role="tabpanel" aria-labelledby="tab-latest"><div class="empty" id="latest-empty">Loading latest posts…</div></section>
 <section id="archive-pane" class="channel-pane" role="tabpanel" aria-labelledby="tab-archive" hidden><div class="archive-grid" id="archive-grid"></div><div class="more-note" id="archive-more">Scroll down for more photos</div></section>
 <footer>© 2026 Bluia Sisters. All rights reserved.</footer>
@@ -116,16 +126,76 @@ function openPhoto(url){large.src=url;viewer.showModal();}
 document.getElementById("close").addEventListener("click",()=>viewer.close());
 viewer.addEventListener("click",event=>{if(event.target===viewer)viewer.close();});
 viewer.addEventListener("close",()=>large.removeAttribute("src"));
+const tabBar=document.getElementById("pro-tabs");
+const tagSections=new Map();
+let activeSection="latest";
 function activate(which){
- const showLatest=which==="latest";
- latest.hidden=!showLatest;archive.hidden=showLatest;
+ activeSection=which;
+ const showLatest=which==="latest",showArchive=which==="archive";
+ latest.hidden=!showLatest;archive.hidden=!showArchive;
  latestTab.setAttribute("aria-selected",String(showLatest));
- archiveTab.setAttribute("aria-selected",String(!showLatest));
- if(!showLatest){appendArchive();requestAnimationFrame(maybeArchive);}
- else if(!latestOpened){latestOpened=true;requestAnimationFrame(()=>{latest.scrollTop=latest.scrollHeight;});}
+ archiveTab.setAttribute("aria-selected",String(showArchive));
+ for(const [key,section] of tagSections){
+  const selected=key===which;
+  section.pane.hidden=!selected;
+  section.tab.setAttribute("aria-selected",String(selected));
+ }
+ if(showArchive){appendArchive();requestAnimationFrame(maybeArchive);}
+ else if(showLatest&&!latestOpened){latestOpened=true;requestAnimationFrame(()=>{latest.scrollTop=latest.scrollHeight;});}
 }
 latestTab.addEventListener("click",()=>activate("latest"));
 archiveTab.addEventListener("click",()=>activate("archive"));
+function tagName(value){
+ return typeof value==="string"?value.trim().replace(/\s+/g," ").slice(0,40):"";
+}
+function refreshTagSections(){
+ const groups=new Map();
+ for(const post of [...veePosts.values(),...proPosts.values()]){
+  const name=tagName(post.photoTag);
+  if(!name||!post.photoUrl)continue;
+  const key=name.toLocaleLowerCase();
+  if(!groups.has(key))groups.set(key,{name,posts:[]});
+  groups.get(key).posts.push(post);
+ }
+ for(const [key,section] of [...tagSections]){
+  if(groups.has(key))continue;
+  section.tab.remove();section.pane.remove();tagSections.delete(key);
+  if(activeSection===key)activate("latest");
+ }
+ for(const [key,group] of [...groups].sort((a,b)=>a[1].name.localeCompare(b[1].name))){
+  let section=tagSections.get(key);
+  if(!section){
+   const tab=document.createElement("button");
+   tab.type="button";tab.className="pro-tab tag-tab";tab.setAttribute("role","tab");tab.setAttribute("aria-selected","false");tab.textContent="#"+group.name;
+   const pane=document.createElement("section");pane.className="channel-pane tag-pane";pane.setAttribute("role","tabpanel");pane.hidden=true;
+   const heading=document.createElement("div");heading.className="tag-heading";
+   const photoGrid=document.createElement("div");photoGrid.className="tag-grid";
+   pane.append(heading,photoGrid);archive.after(pane);tabBar.append(tab);
+   tab.addEventListener("click",()=>activate(key));
+   section={tab,pane,heading,grid:photoGrid,signature:""};
+   tagSections.set(key,section);
+  }
+  section.tab.textContent="#"+group.name;
+  section.heading.textContent=group.posts.length+" photo"+(group.posts.length===1?"":"s")+" · "+group.name;
+  const sorted=group.posts.sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
+  const signature=sorted.map(p=>p.key+"|"+p.photoUrl).join("\n");
+  if(section.signature===signature)continue;
+  section.signature=signature;
+  const fragment=document.createDocumentFragment();
+  for(const post of sorted){
+   const tile=document.createElement("button");tile.type="button";tile.className="archive-tile";
+   tile.setAttribute("aria-label","Open "+group.name+" photo");
+   const img=document.createElement("img");img.src=post.photoUrl;img.alt=group.name+" photo";img.loading="lazy";img.decoding="async";
+   img.addEventListener("load",()=>tile.classList.add("loaded"),{once:true});
+   img.addEventListener("error",()=>tile.classList.add("failed"),{once:true});
+   if(img.complete&&img.naturalWidth)tile.classList.add("loaded");
+   tile.append(img);tile.addEventListener("click",()=>openPhoto(post.photoUrl));fragment.append(tile);
+  }
+  section.grid.replaceChildren(fragment);
+  section.pane.hidden=activeSection!==key;
+  section.tab.setAttribute("aria-selected",String(activeSection===key));
+ }
+}
 // Static URL photos belong exclusively to Archive. Add tiles in small batches.
 let archiveIndex=0,archiveLoading=false;
 const archiveBatch=15;
@@ -252,10 +322,11 @@ function receive(refName,snapshot){
   const photoUrl=isPhotoUrl(val.photoUrl||val.imageUrl)?(val.photoUrl||val.imageUrl):null;
   const videoUrl=isVideoUrl(val.videoUrl)?val.videoUrl:null;
   if(!text&&!photoUrl&&!videoUrl)return;
-  next.set(child.key,{key:refName+"-"+child.key,text,photoUrl,videoUrl,time:typeof val.createdAt==="number"?val.createdAt:0});
+  next.set(child.key,{key:refName+"-"+child.key,text,photoUrl,videoUrl,photoTag:tagName(val.photoTag),time:typeof val.createdAt==="number"?val.createdAt:0});
  });
  if(refName==="vee"){veePosts=next;veeReady=true;}else{proPosts=next;proReady=true;}
  updateLatest();
+ refreshTagSections();
 }
 onValue(query(ref(db,"veeChatMessages"),limitToLast(200)),snapshot=>receive("vee",snapshot),()=>{veeReady=true;updateLatest();});
 onValue(query(ref(db,"proChannelMedia"),limitToLast(200)),snapshot=>receive("pro",snapshot),()=>{proReady=true;updateLatest();});
