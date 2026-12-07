@@ -109,9 +109,11 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .preview-tab[aria-selected="true"] .tab-media-count{background:#e32640;color:#fff}
 
 .preview-feed{padding:14px 12px 25px;align-items:stretch;justify-content:flex-start;gap:15px}
-.preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start}
+.preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:start}
 .preview-tile{position:relative;display:grid;place-items:center;min-width:0;width:100%;aspect-ratio:3/4;border:2px solid #785577;border-radius:12px;background:#241a2b;overflow:hidden;padding:0;cursor:zoom-in}
-.preview-tile img{width:100%;height:100%;object-fit:contain;display:block}
+.preview-tile img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(11px);transform:scale(1.13);pointer-events:none}
+.preview-grid .preview-tile{border-width:1px;border-radius:8px;cursor:pointer;background:#241a2b}
+.preview-grid .preview-tile:focus-visible{outline:2px solid #e48cba;outline-offset:2px}
 .preview-loading{margin:auto;align-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;color:#d4bad1}
 .preview-empty{text-align:center;color:#cbb9c9;padding:24px 12px;font-size:12px}
 .gallery-subscribe{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 16px;border:1px solid #72506d;border-radius:16px;background:linear-gradient(135deg,#33213a,#201827);gap:7px}
@@ -298,9 +300,9 @@ function refreshLatestCount(){
  badge.setAttribute("aria-label",count+" media");
 }
 function makePreviewTile(post){
- const button=document.createElement("button");button.type="button";button.className="preview-tile";button.setAttribute("aria-label","View channel photo");
+ const button=document.createElement("button");button.type="button";button.className="preview-tile";button.setAttribute("aria-label","Subscribe to unlock this photo");
  const img=document.createElement("img");img.src=post.url;img.alt=post.tag?post.tag+" photo":"Bluia Sisters photo";img.loading="lazy";img.decoding="async";
- button.append(img);button.addEventListener("click",()=>{fullPhoto.src=post.url;photoDialog.showModal();});
+ button.append(img);button.addEventListener("click",()=>modal.showModal());
  return button;
 }
 function makeSubscribeCard(){
@@ -378,7 +380,7 @@ function renderGallery(){
  const fragment=document.createDocumentFragment();
  if(chosen.length){
   const row=document.createElement("div");row.className="preview-grid";
-  chosen.slice(0,2).forEach(item=>row.append(makePreviewTile(item)));
+  chosen.slice(0,6).forEach(item=>row.append(makePreviewTile(item)));
   fragment.append(row);
  }else{
   const empty=document.createElement("p");empty.className="preview-empty";empty.textContent="No photos in this section yet.";fragment.append(empty);
