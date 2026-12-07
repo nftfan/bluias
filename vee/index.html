@@ -75,6 +75,8 @@ textarea:focus{border-color:#d97bb1}
 .photo-viewer{height:100%;width:100%;display:flex;justify-content:center;align-items:center;padding:56px 10px 24px}
 .photo-viewer img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .viewer-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:#27242bcc;color:white;font-size:28px;line-height:1;cursor:pointer}
+/* Prevent iOS Safari auto-zoom when focusing message and photo tag fields. */
+#message-input,#photo-tag-input{font-size:16px!important;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Vee Bluia" width="36" height="36"></div><div class="head-info"><h1>Vee Bluia Chat Room</h1><p>Shared messages &amp; photos</p></div><span id="connection" class="online-chip" role="status">Connecting…</span></header>
