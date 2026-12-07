@@ -104,6 +104,9 @@ footer{flex:none;height:10px;min-height:10px;padding:0;line-height:9px;text-alig
 @media(prefers-reduced-motion:reduce){.archive-tile img{transition:none}}
 .heading h1{display:flex;align-items:center;gap:6px}
 .pro-crown{display:inline-block;width:17px;height:17px;flex:none;color:#f04458;filter:drop-shadow(0 0 3px #ef2e4933)}
+/* Compact, slim Pro Channel tabs */
+.pro-tabs{gap:3px;padding:3px 6px}
+.pro-tab,.pro-tab.tag-tab{padding:4px 8px;min-height:24px;border-radius:6px;font-size:10px;line-height:1.2;font-weight:700}
 </style></head>
 <body><main class="app">
 <header><span class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters"></span><div class="heading"><h1>Bluia Sisters Pro <svg class="pro-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Pro crown"><path d="M2 8l5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg></h1><p>Live posts · Photos &amp; videos</p></div><a href="/" class="back">Channel</a></header>
@@ -161,7 +164,10 @@ function refreshTagSections(){
   section.tab.remove();section.pane.remove();tagSections.delete(key);
   if(activeSection===key)activate("latest");
  }
- for(const [key,group] of [...groups].sort((a,b)=>a[1].name.localeCompare(b[1].name))){
+ for(const [key,group] of [...groups].sort((a,b)=>{
+ const aTime=Math.max(...a[1].posts.map(p=>p.time||0)),bTime=Math.max(...b[1].posts.map(p=>p.time||0));
+ return bTime-aTime||a[1].name.localeCompare(b[1].name);
+ })){
   let section=tagSections.get(key);
   if(!section){
    const tab=document.createElement("button");
@@ -174,6 +180,8 @@ function refreshTagSections(){
    section={tab,pane,heading,grid:photoGrid,signature:""};
    tagSections.set(key,section);
   }
+  // Reinsert in newest-upload-first order; Latest stays first.
+  tabBar.append(section.tab);
   section.tab.textContent=group.name;
   section.heading.textContent=group.posts.length+" photo"+(group.posts.length===1?"":"s")+" · "+group.name;
   const sorted=group.posts.sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
@@ -199,7 +207,13 @@ function refreshTagSections(){
 let veePosts=new Map(),proPosts=new Map(),veeReady=false,proReady=false,latestOpened=false;
 const latestBatch=8;
 let items=[],visibleStart=0,latestReady=false,latestLoading=false,lastLoad=0;
-function allLatest(){return [...veePosts.values(),...proPosts.values()].sort((a,b)=>(a.time-b.time)||a.key.localeCompare(b.key));}
+const brusselsDay=ms=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms));
+function allLatest(){
+ const today=brusselsDay(Date.now());
+ return [...veePosts.values(),...proPosts.values()]
+ .filter(item=>item.time>0&&brusselsDay(item.time)===today)
+ .sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key));
+}
 function card(item){
  const article=document.createElement("article");article.className="latest-post";article.dataset.key=item.key;
  const box=document.createElement("div");box.className="latest-bubble"+(!item.photoUrl&&!item.videoUrl?" text-only":"");
@@ -289,5 +303,14 @@ function receive(refName,snapshot){
 }
 onValue(query(ref(db,"veeChatMessages"),limitToLast(200)),snapshot=>receive("vee",snapshot),()=>{veeReady=true;updateLatest();});
 onValue(query(ref(db,"proChannelMedia"),limitToLast(200)),snapshot=>receive("pro",snapshot),()=>{proReady=true;updateLatest();});
-setTimeout(()=>{if(!veeReady)veeReady=true;if(!proReady)proReady=true;updateLatest();},3500);
+setTimeout(()=>{if(!veeReady)veeReady=true;if(!proReady)proReady=true;updateLatest();refreshTagSections();},3500);
+let lastCalendarDay=brusselsDay(Date.now());
+setInterval(()=>{
+ const nowDay=brusselsDay(Date.now());
+ if(nowDay!==lastCalendarDay){
+  lastCalendarDay=nowDay;
+  latestReady=false;latestOpened=false;
+  updateLatest();
+ }
+},60000);
 </script></body></html>
