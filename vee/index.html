@@ -48,6 +48,13 @@ textarea:focus{border-color:#d97bb1}
 .attach.disabled{opacity:.45;pointer-events:none}
 .upload-preview{display:flex;align-items:center;gap:8px;margin-bottom:7px;padding:5px;border:1px solid #403544;border-radius:10px;background:#26202b}
 .upload-preview[hidden]{display:none}
+.upload-preview{display:block;max-height:180px;overflow-y:auto}
+.batch-header{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.batch-header span{flex:1;font-size:11px;color:#e3cddc}
+.batch-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%;margin-top:7px}
+.batch-tile{position:relative;min-width:0;aspect-ratio:3/4;border:1px solid #6c526a;border-radius:7px;overflow:hidden;background:#1a1420}
+.batch-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.batch-tile button{position:absolute;top:2px;right:2px;border:0;border-radius:50%;background:#211827de;color:#fff;width:21px;height:21px;font-size:16px;cursor:pointer}
 .photo-tags[hidden]{display:none}
 .photo-tags{margin-bottom:7px;padding:8px 9px;border:1px solid #554059;background:#211b28;border-radius:10px}
 .photo-tags label{display:block;color:#f5dcec;font-size:11px;font-weight:700;margin-bottom:5px}
@@ -89,7 +96,7 @@ textarea:focus{border-color:#d97bb1}
 <div class="intro" id="intro"><div class="symbol">♡</div><strong>Welcome to Vee's chat room</strong><p>Share a message or photo. They appear in real time for everyone in this room.</p></div>
 </section>
 <section class="compose" aria-label="Compose a message">
-<div class="upload-preview" id="upload-preview" hidden><img id="preview-image" alt="Photo ready to send"><span id="preview-description">Photo ready</span><button type="button" class="remove-photo" id="remove-photo" aria-label="Remove photo">×</button></div>
+<div class="upload-preview" id="upload-preview" hidden><div class="batch-header"><span id="preview-description">Photos selected</span><button type="button" class="remove-photo" id="remove-photo" aria-label="Clear selected photos">×</button></div><div class="batch-grid" id="batch-grid"></div></div>
 <div class="photo-tags" id="photo-tags" hidden>
 <label for="photo-tag-input">Photo tag <span>(optional)</span></label>
 <input id="photo-tag-input" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Morning run" aria-label="Tag this photo">
@@ -98,7 +105,7 @@ textarea:focus{border-color:#d97bb1}
 <p class="error" id="error" role="alert"></p>
 <form id="compose-form" class="form-row">
 <label class="attach" for="photo-input" title="Attach photo" aria-label="Attach photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5Z"/><circle cx="9" cy="9" r="1.4"/><path d="m5 17 4.5-4.5 3.2 3.2 2.6-2.6L20 18"/></svg></label>
-<input id="photo-input" type="file" accept="image/*" hidden>
+<input id="photo-input" type="file" accept="image/*" multiple hidden>
 <textarea id="message-input" rows="1" maxlength="1000" placeholder="Write a message…" aria-label="Message"></textarea>
 <button id="send" class="send" type="submit" title="Send message" aria-label="Send message" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
 </form>
@@ -112,7 +119,7 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getDatabase,ref,push,onValue,query,limitToLast,serverTimestamp,remove,update} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f",measurementId:"G-S46CHYYQT7"};
 const feed=document.getElementById("feed"),intro=document.getElementById("intro"),input=document.getElementById("message-input"),send=document.getElementById("send"),error=document.getElementById("error"),count=document.getElementById("count"),connection=document.getElementById("connection");
-const fileInput=document.getElementById("photo-input"),preview=document.getElementById("upload-preview"),previewImage=document.getElementById("preview-image"),previewDescription=document.getElementById("preview-description"),attach=document.querySelector(".attach");
+const fileInput=document.getElementById("photo-input"),preview=document.getElementById("upload-preview"),batchGrid=document.getElementById("batch-grid"),previewDescription=document.getElementById("preview-description"),attach=document.querySelector(".attach");
 const viewer=document.getElementById("photo-dialog"),viewerImage=document.getElementById("viewer-image");
 const photoTags=document.getElementById("photo-tags"),tagInput=document.getElementById("photo-tag-input"),recentTags=document.getElementById("recent-tags"),tagChips=document.getElementById("tag-chips");
 const TAGS_KEY="veeRecentPhotoTags",MAX_RECENT_TAGS=12;
@@ -138,15 +145,47 @@ renderRecentTags();
 
 const db=getDatabase(initializeApp(config));
 const messagesRef=ref(db,"veeChatMessages");
-let connected=false,subscribed=false,sending=false,preparing=false,pendingFile=null,previewUrl=null;
-function refreshSend(){send.disabled=!connected||!subscribed||sending||preparing||(!input.value.trim()&&!pendingFile);attach.classList.toggle("disabled",sending||preparing);}
+let connected=false,subscribed=false,sending=false,preparing=false,pendingFiles=[];
+function refreshSend(){
+ send.disabled=!connected||!subscribed||sending||preparing||(!input.value.trim()&&!pendingFiles.length);
+ attach.classList.toggle("disabled",sending||preparing);
+}
 function showPhoto(url){viewerImage.src=url;viewer.showModal();}
 document.getElementById("viewer-close").addEventListener("click",()=>viewer.close());
 viewer.addEventListener("click",event=>{if(event.target===viewer)viewer.close();});
 viewer.addEventListener("close",()=>viewerImage.removeAttribute("src"));
-function clearPhoto(){pendingFile=null;preview.hidden=true;photoTags.hidden=true;tagInput.value="";previewImage.removeAttribute("src");fileInput.value="";if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}refreshSend();}
-document.getElementById("remove-photo").addEventListener("click",clearPhoto);
-fileInput.addEventListener("change",()=>{const file=fileInput.files?.[0];if(!file)return;error.textContent="";if(!file.type.startsWith("image/")||file.size>10*1024*1024){error.textContent="Select an image smaller than 10 MB.";fileInput.value="";return;}clearPhoto();pendingFile=file;previewUrl=URL.createObjectURL(file);previewImage.src=previewUrl;previewDescription.textContent="Photo attached · "+Math.ceil(file.size/1024)+" KB";preview.hidden=false;photoTags.hidden=false;refreshSend();});
+function renderPreviews(){
+ batchGrid.replaceChildren();
+ preview.hidden=pendingFiles.length===0;
+ photoTags.hidden=pendingFiles.length===0;
+ previewDescription.textContent=pendingFiles.length+" photo"+(pendingFiles.length===1?"":"s")+" selected · max 10";
+ for(const entry of pendingFiles){
+  const tile=document.createElement("div");tile.className="batch-tile";
+  const image=document.createElement("img");image.src=entry.preview;image.alt="Selected photo";tile.append(image);
+  const removeButton=document.createElement("button");removeButton.type="button";removeButton.textContent="×";removeButton.disabled=sending;removeButton.setAttribute("aria-label","Remove selected photo");
+  removeButton.addEventListener("click",()=>{if(sending)return;URL.revokeObjectURL(entry.preview);pendingFiles=pendingFiles.filter(e=>e!==entry);renderPreviews();refreshSend();});
+  tile.append(removeButton);batchGrid.append(tile);
+ }
+ refreshSend();
+}
+function clearPhoto(){
+ for(const entry of pendingFiles)URL.revokeObjectURL(entry.preview);
+ pendingFiles=[];fileInput.value="";tagInput.value="";renderPreviews();
+}
+document.getElementById("remove-photo").addEventListener("click",()=>{if(!sending)clearPhoto();});
+fileInput.addEventListener("change",()=>{
+ const files=Array.from(fileInput.files||[]);fileInput.value="";
+ if(!files.length||sending)return;
+ const available=10-pendingFiles.length;
+ if(available<=0){error.textContent="Maximum 10 photos per batch. Send these before selecting more.";return;}
+ let rejected=0;
+ for(const file of files.slice(0,available)){
+  if(!file.type.startsWith("image/")||file.size>10*1024*1024){rejected++;continue;}
+  pendingFiles.push({file,preview:URL.createObjectURL(file)});
+ }
+ error.textContent=files.length>available?"Only 10 photos can be selected per batch.":rejected?rejected+" unsupported or oversized photo(s) skipped.":"";
+ renderPreviews();
+});
 const PROOF_PROXY_URL="https://upload-proxy.gotshotu.workers.dev";
 const PROOF_R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
 function compressImage(file){return new Promise(resolve=>{if(file.size<300*1024){resolve(file);return;}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{try{let w=img.naturalWidth,h=img.naturalHeight;if(Math.max(w,h)>1280){const ratio=1280/Math.max(w,h);w=Math.round(w*ratio);h=Math.round(h*ratio);}const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(img,0,0,w,h);canvas.toBlob(blob=>{URL.revokeObjectURL(url);if(blob&&blob.size<file.size){resolve(new File([blob],(file.name||"photo").replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}));}else resolve(file);},"image/jpeg",.72);}catch(e){URL.revokeObjectURL(url);resolve(file);}};img.onerror=()=>{URL.revokeObjectURL(url);resolve(file);};img.src=url;});}
@@ -219,19 +258,40 @@ input.addEventListener("input",()=>{resize();refreshSend();});
 input.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();document.getElementById("compose-form").requestSubmit();}});
 document.getElementById("compose-form").addEventListener("submit",async event=>{
  event.preventDefault();
- const text=input.value.trim(),file=pendingFile;
- if((!text&&!file)||text.length>1000||sending||!connected||!subscribed)return;
+ const text=input.value.trim(),files=[...pendingFiles];
+ if((!text&&!files.length)||text.length>1000||sending||!connected||!subscribed)return;
  sending=true;refreshSend();error.textContent="";
+ const tag=normalTag(tagInput.value);
+ let delivered=0;
  try{
-  let photoUrl=null;
-  if(file){previewDescription.textContent="Compressing and uploading photo…";photoUrl=await uploadPhoto(file);}
-  const record={text,createdAt:serverTimestamp()};
-  if(photoUrl){record.photoUrl=photoUrl;const tag=normalTag(tagInput.value);if(tag)record.photoTag=tag;}
-  await push(messagesRef,record);
-  if(record.photoTag)saveRecentTag(record.photoTag);
-  input.value="";clearPhoto();resize();feed.scrollTop=feed.scrollHeight;
- }catch(e){error.textContent="Could not send: "+(e.message||"Upload or database error")+". Try again.";if(file)previewDescription.textContent="Photo attached · retry sending";}
- finally{sending=false;refreshSend();}
+  if(!files.length){
+   await push(messagesRef,{text,createdAt:serverTimestamp()});
+   input.value="";
+  }else{
+   // Upload sequentially to limit peak memory and network usage on mobile.
+   for(let i=0;i<files.length;i++){
+    const entry=files[i];
+    previewDescription.textContent="Uploading "+(i+1)+" of "+files.length+"…";
+    try{
+     const photoUrl=await uploadPhoto(entry.file);
+     const record={text:i===0?text:"",photoUrl,createdAt:serverTimestamp()};
+     if(tag)record.photoTag=tag;
+     await push(messagesRef,record);
+     delivered++;
+     URL.revokeObjectURL(entry.preview);
+     pendingFiles=pendingFiles.filter(e=>e!==entry);
+    }catch(err){
+     error.textContent="Uploaded "+delivered+" of "+files.length+". "+(err.message||"Upload failed")+". Retry to send remaining photos.";
+     break;
+    }
+   }
+   if(delivered){if(tag)saveRecentTag(tag);input.value="";}
+  }
+  if(!pendingFiles.length){clearPhoto();resize();feed.scrollTop=feed.scrollHeight;}
+  else renderPreviews();
+  if(delivered===files.length&&files.length)error.textContent=delivered+" photos posted successfully.";
+ }catch(e){error.textContent="Could not send: "+(e.message||"Firebase error")+". Try again.";}
+ finally{sending=false;renderPreviews();refreshSend();}
 });
 refreshSend();
 </script></body></html>
