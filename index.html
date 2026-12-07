@@ -295,7 +295,6 @@ function renderLatest(){
  if(posts.length){for(const post of posts)container.append(todayPost(post));}
  else{const empty=document.createElement("p");empty.className="preview-empty";empty.textContent="No posts yet today.";container.append(empty);}
  // Keep the subscription action for the previous posts and complete gallery.
- container.append(makeSubscribeCard());
  feed.replaceChildren(container);
  if(!latestInitialized||atBottom)feed.scrollTop=feed.scrollHeight;
  latestInitialized=true;latestDay=channelDay(Date.now());
