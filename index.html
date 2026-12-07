@@ -81,12 +81,32 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .visitor-upgrade[hidden]{display:none}
 .visitor-status{min-height:0;margin:9px 0 0!important;font-size:11px!important;color:#ffd2e6!important}
 @media(max-width:390px){.top{gap:5px;padding-inline:7px}.header-title h1{font-size:11px}.subscribe{padding-inline:7px;font-size:9px}.chat-trigger{width:31px;height:31px}}
+
+.header-actions{display:flex;align-items:center;gap:5px;flex:none}
+.top{min-height:45px;padding:5px 8px;gap:6px}
+.avatar{width:30px;height:30px}
+.header-title{min-width:0}
+.header-title h1{font-size:11px;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-title .channel-presence{font-size:9px;margin:1px 0 0}
+.header-icon,.chat-trigger{display:grid;place-items:center;flex:none;width:29px;height:29px;padding:0;border:1px solid #6b4c6a;border-radius:8px;color:#ffe1ef;background:#302333;cursor:pointer;text-decoration:none}
+.header-icon svg,.chat-trigger svg{width:16px;height:16px}
+.telegram-icon{color:#74c9f8}
+.close-friends-icon{color:#9ff0b9}
+.subscribe{min-height:29px;padding:6px 7px;font-size:9px;gap:3px;border-radius:8px}
+.subscribe svg{width:12px;height:12px}
+.friends-dialog input{display:block;width:100%;height:43px;margin:0 0 13px;border:1px solid #785674;border-radius:10px;padding:10px 12px;color:#fff;background:#120f17;font-size:16px}
+.friends-dialog input:focus{outline:2px solid #ce8ab7}
+.friends-dialog .visitor-upgrade{margin-top:11px}
+@media(max-width:390px){.top{gap:4px;padding-inline:5px}.avatar{width:27px;height:27px}.header-title h1{font-size:10px}.header-actions{gap:3px}.header-icon,.chat-trigger{width:27px;height:27px}.subscribe{padding-inline:5px;font-size:8px}}
 </style></head>
 <body><main class="app">
 <header class="top">
 <div class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters"></div>
 <div class="header-title"><h1>Bluia Sisters Channel</h1><p class="channel-presence" id="channel-presence"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Connecting…</span></p></div>
-<button class="chat-trigger" type="button" id="chat-trigger" aria-label="Send a message" title="Send a message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.5 9.5 0 0 1-4-.9L3 21l1.9-5.5a9.5 9.5 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/><path d="M8.5 11.5h8"/></svg></button><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe</button>
+<div class="header-actions">
+<a class="header-icon telegram-icon" href="https://t.me/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Bluia on Telegram" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.2 2.8 10.4c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 1.8 5.7c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.4-2.4 5 3.7c.9.5 1.6.2 1.8-.9l3.2-15c.4-1.4-.5-2-1.9-1.5ZM8.1 13.1l10.4-6.6c.5-.3 1-.2.6.2l-8.6 7.8-.3 3.1-2.1-4.5Z"/></svg></a>
+<button class="header-icon close-friends-icon" type="button" id="close-friends-trigger" aria-label="Join Instagram Close Friends" title="Instagram Close Friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 13.2 2.6 2.5L16.5 9"/></svg></button>
+<button class="chat-trigger" type="button" id="chat-trigger" aria-label="Send a message" title="Send a message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.5 9.5 0 0 1-4-.9L3 21l1.9-5.5a9.5 9.5 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/><path d="M8.5 11.5h8"/></svg></button><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe</button></div>
 </header>
 <button class="archive-banner" type="button" id="archive-button"><span class="archive-lock" aria-hidden="true">♛</span><span><strong>Previous posts are for subscribers</strong><small>Subscribe to unlock all previous posts</small></span><span aria-hidden="true">›</span></button>
 <section class="feed" id="feed" role="feed" aria-label="Bluia Sisters Channel updates"><div class="today-loading" id="today-loading" role="status" aria-live="polite"><div class="loading-spinner" aria-hidden="true"></div><strong>Loading today\'s posts</strong><span>Getting the latest from Bluia Sisters…</span></div><div class="empty" id="empty"><strong>Welcome to Bluia Sisters Channel ♡</strong>No posts yet today. Check back for the latest updates.</div></section>
@@ -101,6 +121,18 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 <div class="price">$5 <small>/ month</small></div>
 <a class="pay" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Subscribe with Stripe ↗</a>
 <p class="small">Recurring monthly subscription. Access is arranged after payment verification. Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p>
+</div></dialog>
+<dialog id="close-friends-dialog" class="dialog friends-dialog" aria-labelledby="friends-heading"><div class="dialog-line"></div><div class="dialog-content">
+<button type="button" class="dialog-close" id="friends-close" aria-label="Close">×</button>
+<h2 id="friends-heading">Instagram Close Friends ♡</h2>
+<p><strong>You must be an active subscriber to become my Close Friend on Instagram.</strong> You can submit your username anyway. We'll review it for eligibility.</p>
+<form id="friends-form">
+<label class="visitor-label" for="instagram-username">Instagram username</label>
+<input id="instagram-username" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="@yourusername" required aria-label="Instagram username">
+<button type="submit" class="visitor-submit" id="friends-submit">Submit Instagram username</button>
+</form>
+<p id="friends-status" class="visitor-status" role="status" aria-live="polite"></p>
+<button type="button" class="visitor-upgrade" id="friends-subscribe">Subscribe to Close Friends ♛</button>
 </div></dialog>
 <dialog id="visitor-chat-dialog" class="dialog visitor-chat-dialog" aria-labelledby="visitor-chat-heading"><div class="dialog-line"></div><div class="dialog-content"><button type="button" class="dialog-close" id="visitor-chat-close" aria-label="Close">×</button><h2 id="visitor-chat-heading">Message Bluia Sisters ♡</h2><p>Send one free text message per day. Have more to say? Subscribe for more exclusive updates.</p><form id="visitor-chat-form"><label class="visitor-label" for="visitor-chat-message">Your message</label><textarea id="visitor-chat-message" rows="4" maxlength="500" required placeholder="Write your message…" aria-label="Your message"></textarea><div class="visitor-count"><span>1 free message per day</span><span id="visitor-chars">0 / 500</span></div><button class="visitor-submit" type="submit" id="visitor-send">Send message</button></form><p id="visitor-chat-status" class="visitor-status" role="status" aria-live="polite"></p><button id="visitor-upgrade" class="visitor-upgrade" type="button" hidden>Subscribe for more ♛</button></div></dialog>
 <dialog id="photo-dialog" class="photo-dialog" aria-label="View full-size photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Channel photo enlarged"></div></dialog>
@@ -119,6 +151,24 @@ onValue(ref(db,".info/connected"),snapshot=>{
 });
 const feed=document.getElementById("feed"),empty=document.getElementById("empty"),modal=document.getElementById("subscribe-dialog"),loading=document.getElementById("today-loading");
 document.getElementById("subscribe").addEventListener("click",()=>modal.showModal());
+const friendsDialog=document.getElementById("close-friends-dialog"),friendsForm=document.getElementById("friends-form"),friendsInput=document.getElementById("instagram-username"),friendsStatus=document.getElementById("friends-status"),friendsSend=document.getElementById("friends-submit");
+document.getElementById("close-friends-trigger").addEventListener("click",()=>{friendsStatus.textContent="";friendsDialog.showModal();});
+document.getElementById("friends-close").addEventListener("click",()=>friendsDialog.close());
+friendsDialog.addEventListener("click",e=>{if(e.target===friendsDialog)friendsDialog.close();});
+document.getElementById("friends-subscribe").addEventListener("click",()=>{friendsDialog.close();modal.showModal();});
+friendsForm.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const username=friendsInput.value.trim().replace(/^@/,"");
+ if(!/^[A-Za-z0-9._]{1,30}$/.test(username)){friendsStatus.textContent="Please enter a valid Instagram username.";return;}
+ friendsSend.disabled=true;friendsStatus.textContent="Submitting…";
+ try{
+  await push(ref(db,"closeFriendsSignups"),{instagramUsername:username,requestType:"instagram_close_friends_request",paymentStatus:"unverified",submittedAt:serverTimestamp()});
+  friendsStatus.textContent="Username submitted! Close Friends access requires an active subscription.";
+  friendsInput.value="";
+ }catch(err){friendsStatus.textContent="Could not submit ("+(err.code||"database error")+"). Please try again.";}
+ finally{friendsSend.disabled=false;}
+});
+
 const visitorDialog=document.getElementById("visitor-chat-dialog"),visitorForm=document.getElementById("visitor-chat-form"),visitorText=document.getElementById("visitor-chat-message"),visitorStatus=document.getElementById("visitor-chat-status"),visitorUpgrade=document.getElementById("visitor-upgrade"),visitorSend=document.getElementById("visitor-send");
 const VISITOR_KEY="bluiaSistersVisitorMessageDay";
 const visitorDay=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
