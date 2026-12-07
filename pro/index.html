@@ -44,6 +44,13 @@ footer{flex:none;height:10px;min-height:10px;padding:0;line-height:9px;text-alig
 .viewer::backdrop{background:#000}.viewer-inner{display:flex;align-items:center;justify-content:center;height:100%;padding:55px 10px 20px}
 .viewer-inner img{max-width:100%;max-height:100%;object-fit:contain}
 .close{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;width:42px;height:42px;border:0;border-radius:50%;color:#fff;background:#312936;font-size:27px}
+/* Edge-to-edge Pro media: 2px outline, no dark letterbox bars. */
+.bubble:not(.text-post){padding:0;border:2px solid #765277;background:transparent;border-radius:12px;overflow:hidden}
+.media-button{width:min(74vw,390px);aspect-ratio:3/4;max-height:430px;border:0;border-radius:10px;background:linear-gradient(110deg,#35263b 8%,#503655 20%,#35263b 38%)}
+.media-button.is-loaded{background:transparent}
+.media-button img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;background:transparent;border-radius:10px}
+.bubble video{width:min(74vw,390px);aspect-ratio:3/4;object-fit:cover;max-height:430px;border-radius:10px;background:transparent}
+.viewer-inner img{max-width:100%;max-height:100%;object-fit:contain;border-radius:16px}
 @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
 </style></head>
 <body><main class="app">
