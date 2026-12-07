@@ -1,196 +1,164 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08090b"><meta name="description" content="Bluia Sisters Close Friends — join for $5/month.">
-<link rel="canonical" href="https://www.bluias.com/"><title>Bluia Sisters Close Friends</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e16"><meta name="description" content="Bluia Sisters Channel — photos, stories and the latest updates.">
+<link rel="canonical" href="https://www.bluias.com/"><title>Bluia Sisters Channel</title>
 <style>
-:root{color-scheme:dark;--bg:#08090b;--muted:#a19ca5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#faf5f7;font:12px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:620px;margin:0 auto;padding:0 16px}
-header{height:64px;display:flex;align-items:center}
-.brand{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:-.2px;font-weight:750}
-.brand img{width:43px;height:43px;object-fit:contain;background:#fff;padding:3px;border-radius:10px}
-.hero-photo{margin:0 -16px;background:var(--bg)}
-.hero-photo{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;overflow:hidden}.hero-photo img{width:100%;height:100%;display:block;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%)}
-.content{max-width:475px;margin:-8px auto 0;position:relative;text-align:center}
-.icons{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:12px}
-.icons img{width:36px;height:36px;object-fit:contain;background:#fff;padding:2px;border-radius:9px}
-.insta{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:linear-gradient(140deg,#833ab4,#fd1d1d 60%,#fcb045);color:#fff}
-.insta svg{width:25px;height:25px}
-/* Slow, endlessly alternating Close Friends / Instagram icon positions */
-.icons img,.icons .insta{flex:0 0 36px;will-change:transform}
-.icons img{animation:swap-right 8s ease-in-out infinite;position:relative;z-index:2}
-.icons .insta{animation:swap-left 8s ease-in-out infinite;position:relative;z-index:1}
-@keyframes swap-right{0%,14%{transform:translateX(0)}40%,60%{transform:translateX(44px)}86%,100%{transform:translateX(0)}}
-@keyframes swap-left{0%,14%{transform:translateX(0)}40%,60%{transform:translateX(-44px)}86%,100%{transform:translateX(0)}}
-@media(prefers-reduced-motion:reduce){.icons img,.icons .insta{animation:none;will-change:auto}}
-
-.bubble{position:relative;background:#1a1b20;border:1px solid #383239;color:#f5eaf0;border-radius:17px;padding:17px 18px;font-size:14px;font-weight:550;line-height:1.55;text-align:center;margin:0 0 23px;box-shadow:0 8px 26px #0005}
-.bubble strong{display:block;font-size:16px;line-height:1.4;margin-bottom:5px}.bubble span{display:block;color:#cbbcc6;font-size:11px;font-weight:450}
-.membership-action{margin:12px 0 0}.primary-cta{min-height:50px;background:#ffe0ef;box-shadow:0 6px 24px #e58dbb24;font-size:13px;font-weight:800}.primary-cta:hover{background:#fff0f8}.checkout-note{margin:8px 0 0;color:#a89aa6;font-size:10px}
-.signup-intro{font-size:11px;color:#c2b5bf;line-height:1.65;margin:0 0 16px}.signup-intro strong{color:#f6e2ec}
-.membership-help{margin:17px 0 0;padding:13px 15px;background:#151419;border:1px solid #302b34;border-radius:10px;text-align:left}.membership-help p{font-size:10px;line-height:1.65;color:#b9adb8;margin:0}.membership-help p+p{margin-top:11px}.membership-help strong{color:#f6ebf1}.membership-help a{color:#f2c5dd;text-underline-offset:2px}
-.bubble:after{content:"";position:absolute;top:-7px;left:calc(50% - 7px);width:12px;height:12px;transform:rotate(45deg);background:#1a1b20;border-top:1px solid #383239;border-left:1px solid #383239}
-.close-accounts{border:1px solid #3a3039;border-radius:11px;background:#17151a;padding:14px;margin:0 0 20px;text-align:left}.close-accounts strong{display:block;color:#f5e4ef;font-size:11px;line-height:1.55;font-weight:650}.account-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.account-links a{display:inline-flex;align-items:center;padding:7px 9px;border:1px solid #554352;background:#241d25;border-radius:8px;color:#f6cbdf;font-size:11px;font-weight:700;text-decoration:none}.account-links a:hover{background:#382a37}
-.quick-steps{list-style:none;padding:0;margin:-7px 0 22px;display:grid;gap:7px;text-align:left}.quick-steps li{display:flex;align-items:baseline;gap:10px;font-size:10px;color:#c7c0c8;line-height:1.55}.quick-steps li span{font-size:9px;color:#e4aec9;font-weight:800;letter-spacing:.5px;flex:none}
-.price{font-size:23px;font-weight:750;line-height:1.1;margin:0 0 12px}.price small{font-size:11px;color:#aca3ac;font-weight:450}
-.btn{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;padding:11px;border:0;border-radius:9px;background:#f1d0e0;color:#1b1118;text-decoration:none;cursor:pointer;font:750 12px Inter,Arial,sans-serif}
-.btn:hover{background:#ffedf6}.btn:disabled{opacity:.55}
-.signup{margin-top:24px;padding-top:23px;border-top:1px solid #29282d;text-align:left}
-.signup h2{margin:0 0 13px;font-size:15px;font-weight:650;letter-spacing:-.2px}
-label{display:block;color:#d4ccd3;font-size:11px;font-weight:650;margin-bottom:5px}
-.field{margin-bottom:13px}input{display:block;width:100%;min-height:43px;background:#151519;border:1px solid #39343d;border-radius:8px;color:#fff;padding:9px 12px;font:16px Inter,Arial,sans-serif}
-input:focus{outline:2px solid #bd84a1}input::placeholder{color:#827984}
-#status{font-size:11px;margin:9px 0 0;color:#c6a9b8}#status.success{color:#85d5a5}#status.error{color:#f3a0a9}
-.close-gallery{margin-top:30px;padding-top:22px;border-top:1px solid #29282d}.close-gallery h2{margin:0 0 15px;text-align:center;font-size:15px;line-height:1.45;letter-spacing:-.2px;font-weight:650}.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.gallery-tile{position:relative;align-self:start;min-width:0;background:#151519;border-radius:8px;overflow:hidden}.gallery-tile img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain}.gallery-tile .star{position:absolute;top:6px;left:6px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#16131a;font-size:13px;line-height:1;box-shadow:0 2px 6px #0005}@media(max-width:360px){.gallery-grid{gap:5px}.gallery-tile .star{width:19px;height:19px;top:4px;left:4px;font-size:11px}}
-.doll-feature{margin-top:24px;padding:12px;display:grid;grid-template-columns:minmax(0,115px) minmax(0,1fr);gap:15px;align-items:center;background:#17171b;border:1px solid #33303a;border-radius:12px;text-align:left}.doll-feature img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#0e0e11;border-radius:8px;display:block}.doll-feature-copy{min-width:0}.doll-feature-label{font-size:8px;letter-spacing:1.2px;font-weight:800;color:#e3a9c9}.doll-feature h2{font-size:17px;font-weight:700;letter-spacing:-.4px;margin:6px 0}.doll-feature p{font-size:11px;color:#b8adb8;line-height:1.55;margin:0 0 11px}.doll-feature-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#f1d0e0;color:#171016;font-size:10px;font-weight:750;border-radius:7px;min-height:33px;padding:8px 11px}@media(max-width:370px){.doll-feature{grid-template-columns:90px minmax(0,1fr);gap:11px}.doll-feature h2{font-size:15px}.doll-feature p{font-size:10px}}
-.support-contact{margin-bottom:9px;color:#b8aeb6;font-size:11px}.support-contact a{color:#f1d0e0;text-decoration:none}.support-contact a:hover{text-decoration:underline}
-:root{--ig-gradient:linear-gradient(115deg,#833ab4,#c13584 45%,#e1306c 72%,#fd8a4b)}
-.brand img{border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #c13584}
-.insta-heading{display:flex;align-items:center;gap:8px;margin-bottom:9px;color:#e3bacf;font-size:10px;font-weight:750}
-.green-dot{width:9px;height:9px;background:#48d36b;border-radius:50%;box-shadow:0 0 0 3px #2b623b55}
-.signup{margin-top:22px;border:1px solid #39313e;border-radius:17px;padding:20px 17px;background:#141218}
-.signup h2{font-size:20px;letter-spacing:-.6px;margin-bottom:6px;color:#fff}
-.signup-intro{font-size:12px}
-.primary-cta{background:var(--ig-gradient);color:white;min-height:48px;font-size:13px;font-weight:790;box-shadow:0 9px 25px #ae357026}
-.primary-cta:hover{background:linear-gradient(115deg,#9948c4,#d8428e,#ef3975,#ffa35e)}
-.form-small{font-size:10px;color:#a89eaa;line-height:1.55;margin:13px 0 0;text-align:center}
-.close-accounts{border-color:#3a3340}.account-links a{border-color:#483044}
-.join-dialog{width:min(440px,calc(100vw - 28px));padding:0;border:1px solid #544457;border-radius:21px;background:#19151e;color:#fff;box-shadow:0 25px 100px #000b;max-height:calc(100dvh - 26px);overflow:auto}
-.join-dialog::backdrop{background:#030204d9;backdrop-filter:blur(7px)}
-.join-dialog[open]{animation:join-appear .24s ease-out both}
-@keyframes join-appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-.dialog-top{height:6px;background:var(--ig-gradient)}
-.dialog-inner{padding:24px 21px 20px}
-.dialog-close{float:right;border:0;background:#342b39;color:#fff;border-radius:50%;font-size:21px;line-height:1;width:30px;height:30px;cursor:pointer}
-.dialog-icon{width:47px;height:47px;margin:2px 0 11px;display:grid;place-items:center;border-radius:15px;background:var(--ig-gradient);font-size:25px}
-.join-dialog h2{font-size:22px;letter-spacing:-.8px;line-height:1.17;margin:0 0 9px}
-.join-dialog p{font-size:12px;color:#beb2c2;line-height:1.7;margin:0 0 14px}
-.join-dialog .priority{border:1px solid #66465b;border-radius:13px;padding:14px;background:#251b29;margin:17px 0 10px}
-.priority-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:10px}
-.priority-head strong{font-size:14px}.priority-head span{font-size:10px;color:#efd7e4;font-weight:700}
-.join-dialog .priority p{font-size:11px;margin:0 0 13px}
-.join-dialog .free{width:100%;margin-top:9px;background:transparent;color:#e6d9e3;border:1px solid #6a5a68;min-height:44px}
-.join-dialog .free:hover{background:#2c2430}
-.join-dialog .fineprint{font-size:10px;color:#978e9a;margin:13px 0 0}
-#dialog-status{min-height:0;margin:8px 0;color:#ffbdc6;font-size:11px}
-@media(prefers-reduced-motion:reduce){.join-dialog[open]{animation:none}}
-/* Higher-contrast Instagram-style typography and readable cards */
-body{line-height:1.55}
-.bubble{background:#211b25;border-color:#554050;box-shadow:0 12px 30px #0006}
-.bubble strong{font-size:17px;color:#fff}.bubble span{font-size:12px;color:#e3d4de}
-.close-accounts{background:#1b1720;border-color:#534052;border-radius:13px}
-.close-accounts strong{font-size:12px;color:#fff}
-.account-links a{background:#312333;border-color:#69445e;color:#ffe1ef;font-size:12px}
-.signup{background:#201a23;border-color:#644859;box-shadow:0 10px 38px #0006}
-.insta-heading{font-size:11px;color:#f7d5e8}
-.signup h2{font-size:22px;line-height:1.25}
-.signup-intro{font-size:13px;line-height:1.65;color:#eee0e9;background:#2b222e;border:1px solid #554057;border-radius:10px;padding:12px 13px}
-.signup-intro strong{color:#fff;font-weight:790}
-.field label{font-size:12px;color:#f8eaf3}
-.field input{background:#100f14;border-color:#796578;color:#fff;font-size:16px;min-height:47px}
-.field-hint{margin:6px 0 0;font-size:11px;color:#f4c9df;line-height:1.5}
-.form-small{font-size:11px;color:#d0beca}
-.join-dialog{background:#211a25;border-color:#82627c}
-.dialog-inner{padding:24px 21px 22px}
-.join-dialog h2{font-size:23px}
-.join-dialog p{color:#eddee9;font-size:13px}
-.join-dialog .priority{background:#312337;border:1px solid #9a6688}
-.priority-head strong{font-size:16px;color:#fff}
-.priority-head span{font-size:12px;color:#fff4fa;background:#643c56;border-radius:20px;padding:5px 9px}
-.join-dialog .priority p{font-size:12px;color:#eee0e9}
-.match-email{margin:11px 0 14px;padding:12px;border-radius:10px;background:#120f16;border:1px solid #9f668a;overflow-wrap:anywhere}
-.match-email strong{display:block;color:#ffdfed;font-size:12px;margin:0 0 3px}
-.match-email span{display:block;color:#fff;font-size:14px;font-weight:780;line-height:1.5}
-.match-email small{display:block;color:#d1b7c8;margin-top:5px;font-size:11px;line-height:1.5}
-.join-dialog .free{background:#342c38;color:#fff;border-color:#8b7288;font-size:12px;font-weight:700}
-.join-dialog .fineprint{font-size:11px;color:#c6b6c4;line-height:1.6}
-
-.access-options{text-align:left;margin:24px auto 0;max-width:475px}.access-options>h2{text-align:center;font-size:21px;color:#fff;margin:0 0 4px;letter-spacing:-.6px}.options-subtitle{text-align:center;font-size:12px;color:#cbbcc8;margin:0 0 16px}
-.option-card{border:1px solid #625363;border-radius:17px;padding:20px 17px;background:#1e1b23;box-shadow:0 10px 30px #0005}.vip-card{background:linear-gradient(145deg,#32243b,#18161e 70%);border-color:#b56f9e}.free-card{background:#1b1b22;border-color:#57505b}
-.option-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.option-top strong{font-size:23px;color:#fff}.option-top small{font-size:11px;color:#c8b7c8;font-weight:450}
-.option-pill{border-radius:100px;padding:6px 10px;font-size:10px;font-weight:850;letter-spacing:.7px}.vip-pill{background:linear-gradient(115deg,#833ab4,#d42f85);color:#fff}.free-pill{background:#39333e;color:#f6eafa}
-.option-card h3{margin:0 0 5px;font-size:17px;letter-spacing:-.3px}.option-card>p{margin:0 0 16px;font-size:12px;line-height:1.55;color:#d4c7d2}
-.option-card form{display:grid;gap:7px}.option-card label{margin:3px 0 0;font-size:12px;font-weight:700;color:#f6e9f4}.option-card input{width:100%;height:47px;min-height:47px;padding:11px 12px;border:1px solid #8e758a;border-radius:9px;background:#100f16;color:#fff;font:16px Inter,Arial,sans-serif}.option-card input::placeholder{color:#8f8692}.option-card input:focus{outline:2px solid #e8a4c9}
-.email-notice{margin:4px 0 5px;padding:10px 12px;border:1px solid #875a76;border-radius:9px;background:#432c3c;color:#ffe1ed;font-size:11px;line-height:1.5}
-.option-button{width:100%;border:0;border-radius:9px;min-height:47px;padding:12px;cursor:pointer;font:800 12px Inter,Arial,sans-serif;margin-top:8px}.option-button:disabled{opacity:.55}.vip-button{color:white;background:linear-gradient(110deg,#833ab4,#c13584,#e1306c,#f77737)}.free-button{color:#fff;background:#393340;border:1px solid #948299}
-.or-rule{margin:14px 0;text-align:center;position:relative;font-size:10px;font-weight:800;color:#c6b7c6}.or-rule:before{content:"";position:absolute;top:50%;left:0;right:0;border-top:1px solid #3b333d}.or-rule span{position:relative;background:#08090b;padding:0 14px}
-.form-response{margin:5px 0 0;font-size:11px;color:#f6c7d8;line-height:1.5}.form-response.ok{color:#a7e7b6}.form-response.error{color:#ffb1b9}
-.bubble{background:linear-gradient(145deg,#322332 0%,#251e2c 60%,#1b1b26 100%)!important;border:1px solid #6a4e68!important;border-radius:20px;padding:22px 19px!important;box-shadow:0 12px 35px #0005,0 0 25px #b85b9120!important}
-.bubble:after{background:#28202d!important;border-color:#6a4e68!important}
-.bubble .intro-kicker{display:block;color:#f0b5d6;font-size:9px;font-weight:800;letter-spacing:1.55px;margin-bottom:10px}
-.bubble strong{font-size:clamp(17px,4.5vw,21px)!important;letter-spacing:-.4px;line-height:1.3;color:#fff!important;margin:0 auto 10px;max-width:390px}
-.bubble .intro-copy{display:block;color:#e4d5e0!important;font-size:12px!important;font-weight:450;line-height:1.7;max-width:410px;margin:auto}
-.bubble .intro-finish{display:block;color:#f5c5df!important;font-size:11px!important;font-weight:650;margin-top:12px}
-.stripe-fallback[hidden]{display:none}.stripe-fallback{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:12px}
-footer{text-align:center;color:#807c84;font-size:10px;padding:28px 0 26px}
+:root{color-scheme:dark;--bg:#100d15;--line:#3a2a3d;--muted:#c0b3c2;--gradient:linear-gradient(112deg,#833ab4,#c13584 50%,#e1306c,#f77737)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:13px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:#fff8fc;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}a{color:#ffe0ef}
+.app{height:100dvh;height:100svh;min-height:320px;max-width:780px;margin:auto;display:flex;flex-direction:column;background:#121019;border-inline:1px solid #302533}
+.top{display:flex;align-items:center;gap:9px;min-height:62px;padding:9px 11px;background:#1a1520;border-bottom:1px solid var(--line);flex:none;z-index:2}
+.avatar{flex:none;width:39px;height:39px;border-radius:50%;background:var(--gradient);padding:2px}.avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 20%}
+.header-title{min-width:0;flex:1}.header-title h1{font-size:14px;line-height:1.15;letter-spacing:-.3px;font-weight:800;margin:0}.header-title p{color:#ccbdcd;font-size:10px;margin:3px 0 0}
+.subscribe{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:37px;white-space:nowrap;padding:9px 11px;border:0;border-radius:10px;background:var(--gradient);color:white;font-size:11px;font-weight:800;box-shadow:0 6px 20px #9a3e782a}
+.subscribe svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.feed{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:13px 10px 12px;display:flex;flex-direction:column;gap:9px;scrollbar-color:#694f6c transparent;scrollbar-width:thin}
+.empty{margin:auto;align-self:center;max-width:340px;padding:24px;text-align:center;color:#c5b7c8;font-size:12px}.empty strong{display:block;color:white;font-size:16px;margin-bottom:8px}
+.post{align-self:flex-start;max-width:min(86%,455px);display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.bubble{padding:9px 11px;border-radius:14px 14px 14px 4px;background:linear-gradient(125deg,#803981,#b14480);overflow-wrap:anywhere;box-shadow:0 3px 13px #0004}
+.bubble p{margin:0;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.bubble.has-photo{padding:1px;border-radius:8px;background:transparent;box-shadow:none}
+.photo-button{display:block;padding:0;background:transparent;border:0;cursor:zoom-in}
+.photo-button img{display:block;max-width:min(67vw,270px);max-height:250px;border-radius:5px;object-fit:contain}
+.bubble.has-photo p{padding:8px 10px;margin-top:3px;border-radius:9px;background:#9e3e89}
+.stamp{padding:0 4px;font-size:9px;color:#ada1b2}
+.feed-error{color:#ffbfd1;font-size:11px;text-align:center;padding:8px}
+footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382b3e;background:#191520;color:#aca0af;font-size:7px;line-height:9px;text-align:center;white-space:nowrap;overflow:hidden}
+.dialog{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 26px);padding:0;border:1px solid #785574;border-radius:21px;background:#211927;color:white;overflow:auto;box-shadow:0 24px 80px #000a}
+.dialog::backdrop{background:#07030adb;backdrop-filter:blur(7px)}
+.dialog-line{height:6px;background:var(--gradient)}
+.dialog-content{padding:24px 20px 21px}
+.dialog-close{float:right;width:31px;height:31px;border:0;border-radius:50%;background:#3f3044;color:#fff;font-size:22px}
+.dialog-crown{width:47px;height:47px;display:grid;place-items:center;border-radius:15px;background:var(--gradient);margin:0 0 13px}
+.dialog-crown svg{height:26px;width:26px;stroke:#fff;stroke-width:1.8;fill:none}
+.dialog h2{margin:0 0 10px;font-size:23px;letter-spacing:-.6px;line-height:1.25}
+.dialog p{color:#e5d5e4;font-size:12px;line-height:1.7;margin:0 0 13px}
+.notice{padding:13px 14px;border:1px solid #805b79;border-radius:12px;background:#342638;margin:16px 0}
+.notice strong{display:block;color:#ffdfef;font-size:13px;margin:0 0 5px}
+.notice p{margin:0;font-size:12px}
+.price{font-size:23px;font-weight:850;margin:10px 0}.price small{font-size:12px;color:#e0c6d9;font-weight:500}
+.pay{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 15px;border-radius:11px;background:var(--gradient);min-height:48px;color:white;font-weight:800;font-size:13px;text-align:center}
+.dialog .small{margin:12px 0 0;font-size:10px;color:#c3b4c5}
+.photo-dialog{inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;padding:0;margin:0;border:0;background:#030305;overflow:hidden}
+.photo-dialog::backdrop{background:#000}.viewer{height:100%;width:100%;display:flex;align-items:center;justify-content:center;padding:55px 10px 22px}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;border:0;width:42px;height:42px;border-radius:50%;background:#302b35;color:#fff;font-size:27px}
+/* Slim channel header with live Firebase connection indicator */
+.top{min-height:49px;padding:6px 10px;gap:8px;background:#17131c}
+.avatar{width:34px;height:34px}
+.header-title h1{font-size:12px;line-height:1.2;letter-spacing:-.15px}
+.header-title .channel-presence{display:flex;align-items:center;gap:5px;margin:2px 0 0;font-size:10px;font-weight:650;color:#b9adb9}
+.presence-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#928997}
+.channel-presence.is-online{color:#8ce4ad}.channel-presence.is-online .presence-dot{background:#45d781;box-shadow:0 0 0 2px #45d78122}
+.subscribe{min-height:33px;padding:7px 9px;border-radius:9px;font-size:10px;gap:5px;box-shadow:none}
+.subscribe svg{width:14px;height:14px}
+.archive-banner{flex:none;display:flex;align-items:center;width:100%;text-align:left;gap:11px;padding:10px 14px;background:linear-gradient(110deg,#38243d,#2a1e31);border:0;border-bottom:1px solid #73506c;color:#ffe4f2;cursor:pointer}
+.archive-banner .archive-lock{font-size:18px;color:#ffd2e8}
+.archive-banner span:nth-child(2){flex:1;min-width:0}
+.archive-banner strong,.archive-banner small{display:block}
+.archive-banner strong{font-size:11px;line-height:1.35}
+.archive-banner small{font-size:10px;color:#d4bdcf;margin-top:2px}
+.archive-banner span:last-child{font-size:21px;color:#e5bed6}
+.today-loading{margin:auto;align-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px;text-align:center;color:#e8cadd;animation:loading-in .25s ease both}
+.today-loading strong{font-size:13px;font-weight:750;color:#ffe9f5}
+.today-loading span{font-size:10px;color:#b9a7ba}
+.loading-spinner{width:37px;height:37px;border:3px solid #55405c;border-top-color:#f47cb6;border-right-color:#c64f9d;border-radius:50%;animation:channel-spin .85s linear infinite;box-shadow:0 0 16px #cf47862b}
+@keyframes channel-spin{to{transform:rotate(360deg)}}
+@keyframes loading-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.loading-spinner{animation:none;border-color:#c64f9d}.today-loading{animation:none}}
 </style></head>
-<body><main class="wrap">
-<header><div class="brand"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyz2z19CCq-_qWDHvrHw7iZEdKPkOUlA83Ug3d1j_A9A&amp;s" alt="Close Friends icon">Bluia Sisters Close Friends</div></header>
-<div class="hero-photo"><img src="https://huggingface.co/buckets/Bluia/see/resolve/E2B664C0-674B-4547-9967-EBA720452D09.png?download=true" alt="Bluia Sisters portrait"></div>
-<div class="content">
-<div class="icons"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyz2z19CCq-_qWDHvrHw7iZEdKPkOUlA83Ug3d1j_A9A&amp;s" alt="Close Friends"><span class="insta" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.4"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.8" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></span></div>
-<div class="bubble"><span class="intro-kicker">♡ THE PRIVATE SIDE OF BLUIA SISTERS</span><strong>See what I only share with my Close Friends.</strong><span class="intro-copy">Unlock hundreds of unseen Bluia Sisters photos and videos, exclusive Instagram stories, behind-the-scenes moments, and new Bluia Dolls.</span><span class="intro-finish">A closer look. A more personal experience. ✨</span></div>
-<section class="close-accounts" aria-label="Instagram Close Friends accounts"><strong>Request access to these Instagram Close Friends lists:</strong><div class="account-links"><a href="https://www.instagram.com/bluia_sisters/" target="_blank" rel="noopener noreferrer">@bluia_sisters ↗</a><a href="https://www.instagram.com/bluia_dolls/" target="_blank" rel="noopener noreferrer">@bluia_dolls ↗</a><a href="https://www.instagram.com/vebluia/" target="_blank" rel="noopener noreferrer">@vebluia ↗</a></div></section>
-<section class="access-options" id="submit-details"><h2>Choose your access ♡</h2><p class="options-subtitle">Two ways to join my Instagram Close Friends.</p>
-<div class="option-card vip-card"><div class="option-top"><span class="option-pill vip-pill">✦ VIP ACCESS</span><strong>$5 <small>/ month</small></strong></div><h3>Skip the free waiting list</h3><p>Priority processing after payment verification.</p>
-<form id="vip-form">
-<label for="vip-username">Instagram username</label><input id="vip-username" placeholder="@username" autocomplete="off" maxlength="31" pattern="@?[A-Za-z0-9._]{1,30}" required>
-<label for="vip-email">Stripe payment email</label><input id="vip-email" placeholder="you@example.com" type="email" autocomplete="email" maxlength="254" required>
-<p class="email-notice">Use the <strong>same email</strong> when you pay on Stripe.</p>
-<button type="submit" class="option-button vip-button" id="vip-submit">Continue to Stripe — $5/month ↗</button><p class="form-response" id="vip-response" role="status" aria-live="polite"></p><a id="stripe-fallback" class="option-button vip-button stripe-fallback" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer" hidden>Open secure Stripe checkout ↗</a>
-</form></div>
-<div class="or-rule"><span>OR</span></div>
-<div class="option-card free-card"><div class="option-top"><span class="option-pill free-pill">♡ FREE ACCESS</span><strong>$0</strong></div><h3>Join the waiting list</h3><p>No payment. Free requests take longer and approval isn't guaranteed.</p>
-<form id="free-form"><label for="free-username">Instagram username</label><input id="free-username" placeholder="@username" autocomplete="off" maxlength="31" pattern="@?[A-Za-z0-9._]{1,30}" required>
-<button type="submit" class="option-button free-button" id="free-submit">Request free access →</button><p class="form-response" id="free-response" role="status" aria-live="polite"></p></form></div>
-</section>
-</div><section class="close-gallery" aria-labelledby="gallery-title"><h2 id="gallery-title">Here is what I share with my Close Friends on Instagram — so join now!</h2><div class="gallery-grid"><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/015259FA-70A8-4A7A-9C83-C6866EB6B534.png?download=true" alt="Close Friends photo 1" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/2184DAD8-91FF-4DDE-B089-3D972B6013E3.png?download=true" alt="Close Friends photo 2" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/28B17FE1-048C-4ABA-A3CE-4CBEE15257F5.png?download=true" alt="Close Friends photo 3" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/304208A3-5E58-4041-AD76-B18394E82ACD.png?download=true" alt="Close Friends photo 4" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/69D06378-88B6-414C-8D7A-5246848ED181.png?download=true" alt="Close Friends photo 5" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/6BE28F8E-F7A3-4038-B51D-7521F73299FF.png?download=true" alt="Close Friends photo 6" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/6FDBDC7D-E7B1-49CF-9096-3406E77BF2A8.png?download=true" alt="Close Friends photo 7" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/9A5B6CCD-10D8-494E-924A-0974323745AF.png?download=true" alt="Close Friends photo 8" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/E4AAC304-27ED-4F27-9A7F-33B1A3776C1B.png?download=true" alt="Close Friends photo 9" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/E80F090B-EC96-4507-A756-0FFB0AF3CEE4.png?download=true" alt="Close Friends photo 10" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/EEA6B55D-8B81-41EF-AEEF-D028ED1C8A9F.png?download=true" alt="Close Friends photo 11" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/EEDEADAB-89A8-4F14-8E8B-76341982C0CF.png?download=true" alt="Close Friends photo 12" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div><div class="gallery-tile"><img src="https://huggingface.co/buckets/Bluia/see/resolve/FE78F124-B34B-4972-B0B6-9FEA319660FD.png?download=true" alt="Close Friends photo 13" loading="lazy" decoding="async"><span class="star" aria-hidden="true">★</span></div></div></section><section class="doll-feature" aria-labelledby="doll-feature-title"><img src="https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true" alt="Bluia Doll from the Close Friends collection" loading="lazy" decoding="async"><div class="doll-feature-copy"><span class="doll-feature-label">CLOSE FRIENDS EXCLUSIVE</span><h2 id="doll-feature-title">Bluia Dolls</h2><p>Discover my Bluia Dolls collection and new creations shared with Close Friends on Instagram.</p><a href="/dollsubs/" class="doll-feature-btn">Explore Bluia Dolls ↗</a></div></section><footer><div class="support-contact">Support: <a href="mailto:vbluia@outlook.com">vbluia@outlook.com</a></div>© 2026 Bluia Sisters. All rights reserved.</footer>
+<body><main class="app">
+<header class="top">
+<div class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters"></div>
+<div class="header-title"><h1>Bluia Sisters Channel</h1><p class="channel-presence" id="channel-presence"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Connecting…</span></p></div>
+<button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe</button>
+</header>
+<button class="archive-banner" type="button" id="archive-button"><span class="archive-lock" aria-hidden="true">♛</span><span><strong>Previous posts are for subscribers</strong><small>Subscribe to unlock all previous posts</small></span><span aria-hidden="true">›</span></button>
+<section class="feed" id="feed" role="feed" aria-label="Bluia Sisters Channel updates"><div class="today-loading" id="today-loading" role="status" aria-live="polite"><div class="loading-spinner" aria-hidden="true"></div><strong>Loading today\'s posts</strong><span>Getting the latest from Bluia Sisters…</span></div><div class="empty" id="empty"><strong>Welcome to Bluia Sisters Channel ♡</strong>No posts yet today. Check back for the latest updates.</div></section>
+<footer>© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
-
+<dialog id="subscribe-dialog" class="dialog" aria-labelledby="modal-heading"><div class="dialog-line"></div><div class="dialog-content">
+<button type="button" class="dialog-close" id="dialog-close" aria-label="Close">×</button>
+<div class="dialog-crown" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg></div>
+<h2 id="modal-heading">Unlock Previous Posts ♡</h2>
+<p>Subscribe to unlock all previous Bluia Sisters Channel posts, exclusive photos, videos, and future updates.</p>
+<div class="notice"><strong>Use your preferred email at Stripe checkout.</strong><p>You'll receive full channel access information at the same email address you use for payment, after your subscription is verified.</p></div>
+<div class="price">$5 <small>/ month</small></div>
+<a class="pay" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Subscribe with Stripe ↗</a>
+<p class="small">Recurring monthly subscription. Access is arranged after payment verification. Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p>
+</div></dialog>
+<dialog id="photo-dialog" class="photo-dialog" aria-label="View full-size photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Channel photo enlarged"></div></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,push} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f",measurementId:"G-S46CHYYQT7"};
-const db=getDatabase(initializeApp(config));
-const stripe="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a";
-function username(id){return document.getElementById(id).value.trim().replace(/^@/,"");}
-async function submit(data,button,status){
- const label=button.textContent;button.disabled=true;button.textContent="Saving…";status.textContent="";status.className="form-response";
- try{await push(ref(db,"closeFriendsSignups"),{...data,paymentStatus:"unverified",submittedAt:Date.now()});return true;}
- catch(e){status.textContent="Could not save your request ("+(e.code||"connection error")+"). Please try again or email vbluia@outlook.com.";status.className="form-response error";return false;}
- finally{button.disabled=false;button.textContent=label;}
+import {getDatabase,ref,onValue,query,orderByChild,startAt} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
+const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
+const presence=document.getElementById("channel-presence"),presenceText=document.getElementById("presence-text");
+onValue(ref(db,".info/connected"),snapshot=>{
+ const online=snapshot.val()===true;
+ presence.classList.toggle("is-online",online);
+ presenceText.textContent=online?"Online":"Offline";
+},()=>{
+ presence.classList.remove("is-online");presenceText.textContent="Offline";
+});
+const feed=document.getElementById("feed"),empty=document.getElementById("empty"),modal=document.getElementById("subscribe-dialog"),loading=document.getElementById("today-loading");
+document.getElementById("subscribe").addEventListener("click",()=>modal.showModal());
+document.getElementById("archive-button").addEventListener("click",()=>modal.showModal());
+document.getElementById("dialog-close").addEventListener("click",()=>modal.close());
+modal.addEventListener("click",event=>{if(event.target===modal)modal.close();});
+const photoDialog=document.getElementById("photo-dialog"),fullPhoto=document.getElementById("photo-full");
+document.getElementById("photo-close").addEventListener("click",()=>photoDialog.close());
+photoDialog.addEventListener("click",event=>{if(event.target===photoDialog)photoDialog.close();});
+photoDialog.addEventListener("close",()=>fullPhoto.removeAttribute("src"));
+const R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
+const validPhoto=url=>typeof url==="string"&&url.startsWith(R2_PUBLIC)&&url.length<2048;
+// Calendar day based on the channel's Europe/Brussels time zone.
+const channelDay=(ms)=>new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms));
+function brusselsMidnight(){
+ const now=new Date(),dateParts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+ const part=key=>Number(dateParts.find(p=>p.type===key).value);
+ const utcMidnight=Date.UTC(part("year"),part("month")-1,part("day"));
+ const offsetText=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Brussels",timeZoneName:"shortOffset"}).formatToParts(new Date(utcMidnight+12*3600000)).find(p=>p.type==="timeZoneName").value;
+ const match=offsetText.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+ const offset=match?(match[1]==="-"?-1:1)*(Number(match[2])*60+Number(match[3]||0)):60;
+ return utcMidnight-offset*60000;
 }
-document.getElementById("vip-form").addEventListener("submit",async e=>{
- e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;
- const u=username("vip-username"),email=document.getElementById("vip-email").value.trim().toLowerCase();
- const st=document.getElementById("vip-response");
- if(!/^[A-Za-z0-9._]{1,30}$/.test(u)){st.textContent="Invalid Instagram username.";return;}
- // Create the tab during the click, before the asynchronous Firebase save.
- const paymentTab=window.open("about:blank","_blank");
- if(paymentTab){
-  paymentTab.document.title="Opening secure Stripe checkout";
-  paymentTab.document.body.innerHTML='<p style="font:16px sans-serif;padding:24px;color:#333">Saving your details before opening secure Stripe checkout…</p>';
-  paymentTab.opener=null;
+function showError(message){let el=document.getElementById("feed-error");if(!el){el=document.createElement("div");el.id="feed-error";el.className="feed-error";feed.prepend(el);}el.textContent=message;}
+function render(messages){
+ const atBottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<110;
+ feed.replaceChildren();
+ if(!messages.length){feed.append(empty);return;}
+ for(const item of messages){
+  if(!item||typeof item!=="object")continue;
+  const text=typeof item.text==="string"?item.text:"",photo=validPhoto(item.photoUrl);
+  if(!text.trim()&&!photo)continue;
+  const post=document.createElement("article");post.className="post";
+  const bubble=document.createElement("div");bubble.className="bubble"+(photo?" has-photo":"");
+  if(photo){const button=document.createElement("button");button.type="button";button.className="photo-button";button.setAttribute("aria-label","View photo full screen");const img=document.createElement("img");img.src=item.photoUrl;img.loading="lazy";img.alt="Channel photo";button.append(img);button.addEventListener("click",()=>{fullPhoto.src=item.photoUrl;photoDialog.showModal();});bubble.append(button);}
+  if(text.trim()){const p=document.createElement("p");p.textContent=text;bubble.append(p);}
+  const stamp=document.createElement("time");stamp.className="stamp";const ts=typeof item.createdAt==="number"?item.createdAt:Date.now();stamp.dateTime=new Date(ts).toISOString();stamp.textContent=new Date(ts).toLocaleString(undefined,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  post.append(bubble,stamp);feed.append(post);
  }
- const ok=await submit({instagramUsername:u,paymentEmail:email,requestType:"priority_payment_pending"},document.getElementById("vip-submit"),st);
- if(!ok){if(paymentTab&&!paymentTab.closed)paymentTab.close();return;}
- st.className="form-response ok";
- st.textContent="Details saved. Use "+email+" at Stripe checkout. Payment will be verified separately.";
- if(paymentTab&&!paymentTab.closed){paymentTab.location.replace(stripe);}
- else{
-  const fallback=document.getElementById("stripe-fallback");
-  fallback.hidden=false;fallback.href=stripe;
-  st.textContent+=" Tap the button below to open Stripe in a new tab.";
- }
-});
-document.getElementById("free-form").addEventListener("submit",async e=>{
- e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;
- const u=username("free-username"),st=document.getElementById("free-response");
- if(!/^[A-Za-z0-9._]{1,30}$/.test(u)){st.textContent="Invalid Instagram username.";return;}
- const ok=await submit({instagramUsername:u,requestType:"free_waitlist"},document.getElementById("free-submit"),st);
- if(!ok)return;
- form.reset();st.className="form-response ok";st.textContent="Request saved! You're on the free waiting list. Approval isn't guaranteed.";
-});
-</script>
-
-</body></html>
+ if(atBottom||!render.seen)feed.scrollTop=feed.scrollHeight;
+ render.seen=true;
+}
+let unsubscribeToday=null;
+function showLoading(){feed.replaceChildren(loading);}
+function watchToday(){
+ showLoading();
+ if(unsubscribeToday)unsubscribeToday();
+ const currentDay=channelDay(Date.now());
+ const todayStart=brusselsMidnight();
+ unsubscribeToday=onValue(query(messagesRef,orderByChild("createdAt"),startAt(todayStart)),snapshot=>{
+  const posts=[];snapshot.forEach(child=>{const val=child.val();if(val&&typeof val.createdAt==="number"&&channelDay(val.createdAt)===currentDay)posts.push(val);});
+  render(posts);
+ },err=>{
+  feed.replaceChildren();showError("Today's updates are unavailable ("+(err.code||"database access denied")+").");
+ });
+}
+watchToday();
+// Refresh the day's selection if a viewer keeps the page open past midnight.
+setInterval(()=>{if(channelDay(Date.now())!==activeDay){activeDay=channelDay(Date.now());render.seen=false;watchToday();}},60000);
+let activeDay=channelDay(Date.now());
+</script></body></html>
