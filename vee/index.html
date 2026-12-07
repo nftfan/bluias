@@ -69,6 +69,11 @@ textarea:focus{border-color:#d97bb1}
 .photo-open{display:block;border:0;padding:0;background:transparent;cursor:zoom-in;text-align:left}
 .photo-open img{display:block;max-width:min(65vw,270px);max-height:250px;object-fit:contain;border-radius:5px}
 .photo-open:focus-visible{outline:2px solid #f3bfd9;outline-offset:3px}
+.photo-actions{display:flex;align-items:center;gap:7px;align-self:flex-start;margin:3px 0}
+.delete-photo{background:#33242f;border:1px solid #80526b;border-radius:8px;color:#ffdce7;font-size:10px;padding:5px 9px;min-height:29px;cursor:pointer}
+.delete-photo:disabled{opacity:.5;cursor:default}
+.delete-photo:focus-visible{outline:2px solid #f3bfd9}
+
 .photo-bubble p{margin-top:4px;padding:7px 10px;border-radius:9px;background:linear-gradient(130deg,#a13d92,#d74885 70%,#db607b)}
 .photo-dialog{position:fixed;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:#050507;overflow:hidden}
 .photo-dialog::backdrop{background:#000}
@@ -104,7 +109,7 @@ textarea:focus{border-color:#d97bb1}
 <dialog id="photo-dialog" class="photo-dialog" aria-label="Full-size chat photo"><button id="viewer-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="photo-viewer"><img id="viewer-image" alt="Full-size chat photo"></div></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,push,onValue,query,limitToLast,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {getDatabase,ref,push,onValue,query,limitToLast,serverTimestamp,remove,update} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f",measurementId:"G-S46CHYYQT7"};
 const feed=document.getElementById("feed"),intro=document.getElementById("intro"),input=document.getElementById("message-input"),send=document.getElementById("send"),error=document.getElementById("error"),count=document.getElementById("count"),connection=document.getElementById("connection");
 const fileInput=document.getElementById("photo-input"),preview=document.getElementById("upload-preview"),previewImage=document.getElementById("preview-image"),previewDescription=document.getElementById("preview-description"),attach=document.querySelector(".attach");
@@ -150,6 +155,21 @@ function isUploadedPhoto(url){return typeof url==="string"&&url.startsWith(PROOF
 function resize(){input.style.height="38px";input.style.height=Math.min(110,Math.max(38,input.scrollHeight))+"px";}
 function setStatus(ok){connected=ok;connection.textContent=ok?"Online":"Offline";connection.className="online-chip "+(ok?"connected":"disconnected");refreshSend();}
 onValue(ref(db,".info/connected"),snapshot=>setStatus(snapshot.val()===true),()=>setStatus(false));
+async function deletePhoto(item,button){
+ if(!item.key||!isUploadedPhoto(item.photoUrl))return;
+ if(!confirm("Delete this photo from the Vee channel? This cannot be undone. The Cloudflare image file itself will not be deleted."))return;
+ button.disabled=true;button.textContent="Deleting…";
+ try{
+  const path=ref(db,"veeChatMessages/"+item.key);
+  // Retain a message's text when its attached photo is removed.
+  if(typeof item.text==="string"&&item.text.trim())await update(path,{photoUrl:null,photoTag:null});
+  else await remove(path);
+  error.textContent="";
+ }catch(e){
+  error.textContent="Could not delete photo ("+(e.code||e.message||"Firebase permission denied")+").";
+  button.disabled=false;button.textContent="Delete photo";
+ }
+}
 function render(messages){
  const wasAtBottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<95;
  feed.replaceChildren();
@@ -160,6 +180,13 @@ function render(messages){
   const bubble=document.createElement("div");bubble.className="bubble"+(isUploadedPhoto(item.photoUrl)?" photo-bubble":"");
   if(isUploadedPhoto(item.photoUrl)){const viewButton=document.createElement("button");viewButton.className="photo-open";viewButton.type="button";viewButton.setAttribute("aria-label","View photo full screen");const photo=document.createElement("img");photo.src=item.photoUrl;photo.alt="Shared chat photo";photo.loading="lazy";viewButton.append(photo);viewButton.addEventListener("click",()=>showPhoto(item.photoUrl));bubble.append(viewButton);}
   if(typeof item.text==="string"&&item.text.trim()){const p=document.createElement("p");p.textContent=item.text;bubble.append(p);}
+  if(isUploadedPhoto(item.photoUrl)&&item.key){
+   const actions=document.createElement("div");actions.className="photo-actions";
+   const deleteButton=document.createElement("button");deleteButton.type="button";deleteButton.className="delete-photo";
+   deleteButton.textContent="Delete photo";deleteButton.setAttribute("aria-label","Delete photo from channel");
+   deleteButton.addEventListener("click",()=>deletePhoto(item,deleteButton));
+   actions.append(deleteButton);bubble.append(actions);
+  }
   if(isUploadedPhoto(item.photoUrl)&&normalTag(item.photoTag)){
    const badge=document.createElement("span");badge.className="photo-tag-badge";badge.textContent="#"+normalTag(item.photoTag);bubble.append(badge);
   }
@@ -175,7 +202,7 @@ function render(messages){
 }
 onValue(query(messagesRef,limitToLast(200)),snapshot=>{
  subscribed=true;error.textContent="";
- const messages=[];snapshot.forEach(child=>{const value=child.val();if(value&&(typeof value.text==="string"||isUploadedPhoto(value.photoUrl)))messages.push(value);});
+ const messages=[];snapshot.forEach(child=>{const value=child.val();if(value&&(typeof value.text==="string"||isUploadedPhoto(value.photoUrl)))messages.push({...value,key:child.key});});
  // Recover recent photo tags from Firebase so tags are reusable on other devices too.
  const serverTags=[];
  for(let i=messages.length-1;i>=0;i--){
