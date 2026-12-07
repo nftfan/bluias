@@ -66,13 +66,38 @@ footer{flex:none;height:10px;min-height:10px;padding:0;line-height:9px;text-alig
 .viewer-inner img{border-radius:16px}
 #older-loader[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+
+/* Pro channel tabs — independent scroll positions */
+.pro-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px 9px;background:#1a1420;border-bottom:1px solid #463048;flex:none}
+.pro-tab{min-height:34px;background:transparent;border:0;border-radius:8px;color:#bfaec3;font-size:12px;font-weight:750}
+.pro-tab[aria-selected="true"]{background:linear-gradient(112deg,#713394,#b33883);color:#fff}
+.channel-pane{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:auto;overflow-anchor:auto;scrollbar-color:#694b72 transparent}
+.channel-pane[hidden]{display:none!important}
+#latest-pane{display:flex;flex-direction:column;gap:10px;padding:12px 10px 15px}
+#archive-pane{padding:7px;scroll-padding-bottom:16px}
+.archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.archive-tile{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;overflow:hidden;border:1px solid #624b67;border-radius:7px;background:#201826}
+.archive-tile img{width:100%;height:100%;display:block;object-fit:contain;opacity:0;transition:opacity .2s ease}
+.archive-tile.loaded img{opacity:1}
+.archive-tile.failed::after{content:"Image unavailable";position:absolute;inset:0;display:grid;place-items:center;padding:8px;color:#aa93aa;font-size:10px;text-align:center}
+.latest-post{align-self:flex-start;max-width:min(86%,455px);display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.latest-bubble{border:2px solid #765277;border-radius:11px;overflow:hidden;max-width:100%;background:transparent}
+.latest-bubble.text-only{border:0;background:linear-gradient(130deg,#923c89,#bd4682);padding:10px 12px;border-radius:13px 13px 13px 4px}
+.latest-bubble img{display:block;width:auto;height:auto;max-width:min(60vw,220px);max-height:320px;object-fit:contain}
+.latest-bubble video{display:block;max-width:min(60vw,220px);max-height:320px;background:transparent}
+.latest-bubble p{margin:0;padding:8px 10px;color:white;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.latest-bubble.text-only p{padding:0}
+.latest-time{font-size:9px;color:#ad9bac;padding-left:4px}
+.more-note{text-align:center;color:#ab9aaf;font-size:10px;padding:8px 0 12px}
+.more-note[hidden]{display:none}
+#latest-pane .empty{margin:auto;align-self:center}
+@media(prefers-reduced-motion:reduce){.archive-tile img{transition:none}}
 </style></head>
 <body><main class="app">
 <header><span class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters"></span><div class="heading"><h1>Bluia Sisters Pro Channel</h1><p>Pro media archive · Photos &amp; videos</p></div><a href="/" class="back">Channel</a></header>
-<section class="feed" id="feed" aria-label="Pro channel posts" role="feed">
-<div id="older-loader" class="loading" hidden><span class="spinner" aria-hidden="true"></span><span>Loading previous posts…</span></div>
-<div class="empty" id="empty">Loading Pro Channel media…</div>
-</section>
+<nav class="pro-tabs" role="tablist" aria-label="Pro Channel sections"><button id="tab-latest" class="pro-tab" type="button" role="tab" aria-selected="true" aria-controls="latest-pane">Latest</button><button id="tab-archive" class="pro-tab" type="button" role="tab" aria-selected="false" aria-controls="archive-pane">Archive</button></nav>
+<section id="latest-pane" class="channel-pane" role="tabpanel" aria-labelledby="tab-latest"><div class="empty" id="latest-empty">Loading latest posts…</div></section>
+<section id="archive-pane" class="channel-pane" role="tabpanel" aria-labelledby="tab-archive" hidden><div class="archive-grid" id="archive-grid"></div><div class="more-note" id="archive-more">Scroll down for more photos</div></section>
 <footer>© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
 <dialog id="viewer" class="viewer" aria-label="Enlarged Pro Channel photo"><button id="close" class="close" type="button" aria-label="Close image">×</button><div class="viewer-inner"><img id="large-image" alt="Bluia Sisters photo"></div></dialog>
@@ -82,177 +107,157 @@ import {getDatabase,ref,onValue,query,limitToLast} from "https://www.gstatic.com
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config));
 const sources=["https://huggingface.co/buckets/Bluia/see/resolve/015259FA-70A8-4A7A-9C83-C6866EB6B534.png?download=true","https://huggingface.co/buckets/Bluia/see/resolve/2184DAD8-91FF-4DDE-B089-3D972B6013E3.png?download=true","https://huggingface.co/buckets/Bluia/see/resolve/28B17FE1-048C-4ABA-A3CE-4CBEE15257F5.png?download=true","https://huggingface.co/buckets/Bluia/see/resolve/304208A3-5E58-4041-AD76-B18394E82ACD.png?download=true","https://huggingface.co/buckets/Bluia/see/resolve/69D06378-88B6-414C-8D7A-5246848ED181.png?download=true","https://huggingface.co/buckets/Bluia/see/resolve/6BE28F8E-F7A3-4038-B51D-7521F73299FF.png?download=true","https://huggingface.co/buckets/Bluia/see/resolve/6FDBDC7D-E7B1-49CF-9096-3406E77BF2A8.png?download=true","https://huggingface.co/buckets/Bluia/see/resolve/9A5B6CCD-10D8-494E-924A-0974323745AF.png?download=true","https://huggingface.co/buckets/Bluia/see/resolve/E4AAC304-27ED-4F27-9A7F-33B1A3776C1B.png?download=true","https://huggingface.co/buckets/Bluia/see/resolve/E80F090B-EC96-4507-A756-0FFB0AF3CEE4.png?download=true","https://huggingface.co/buckets/Bluia/see/resolve/EEA6B55D-8B81-41EF-AEEF-D028ED1C8A9F.png?download=true","https://huggingface.co/buckets/Bluia/see/resolve/EEDEADAB-89A8-4F14-8E8B-76341982C0CF.png?download=true","https://huggingface.co/buckets/Bluia/see/resolve/FE78F124-B34B-4972-B0B6-9FEA319660FD.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/2977770D-54FD-4BD9-9E87-0DBA207B81A7.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/345FA964-E24B-4105-AF88-1EBEF0A2B406.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/3A392B8B-73B2-49C7-9BD3-5F3B9BE62B51.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/3FD66B3C-BCC7-4C0E-A8FC-5C0AC3C54355.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/5CE15539-CF2C-41BC-AA2D-2FC6DA951809.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/601F38E9-6F6A-4648-B9DA-DE62638F4BEA.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/602E7B3D-3810-4F66-A1DA-A89F8AD8CC53.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/66F778D0-ADA9-4872-8DF4-4BC379540A15.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/710D085C-F0EE-4720-8E8E-9E4A2B35FAD1.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/7D5E9D63-DEA1-4BA1-BF0D-80BF8EE2A6D3.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/801449BE-F411-4A44-A7F5-8BC4BC1EF16B.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/A8148BFE-501D-46BA-9EC9-05FCC3866753.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/BC771750-4B57-4359-9A64-AB1EBF9F62DF.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/C38F24D8-72FD-45E9-9217-C84BD691B0B2.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/C8A44136-7677-4C1F-A0A4-0555EB4D0A05.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/F91E5726-8BA6-4202-AD1B-6DE71D2510CC.png?download=true","https://huggingface.co/buckets/Bluia/dolls/resolve/FDC1B030-60A4-4337-BFD1-87D2D44630D8.png?download=true","https://huggingface.co/buckets/Bluia/albums/resolve/517F833D-B5AE-4E89-8EAF-BBC4FA2685A6.png?download=true","https://huggingface.co/buckets/Bluia/albums/resolve/516FD390-989D-4654-A664-BC22E40C24B0.png?download=true","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9820.png?download=true","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9818.png?download=true","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9816.png?download=true","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_9667.png?download=true","https://huggingface.co/buckets/Bluia/albums/resolve/156F4FF5-5B53-4DDA-BCEC-5EA625D51269.png","https://huggingface.co/buckets/Bluia/albums/resolve/419010DC-D3C8-4DCB-8E55-E3476DCBD8C0.png","https://huggingface.co/buckets/Bluia/albums/resolve/6BC3F2CF-CCCE-4AB0-8692-90B649C225F8.png","https://huggingface.co/buckets/Bluia/albums/resolve/7EE2EF45-E9FB-48CB-825E-E9C4081E0DFE.png","https://huggingface.co/buckets/Bluia/albums/resolve/998032C2-129A-4CE8-9785-F7D6D18DB688.png","https://huggingface.co/buckets/Bluia/albums/resolve/A2A33852-D6FE-4562-8309-698488B0CAE9.png","https://huggingface.co/buckets/Bluia/albums/resolve/BF6DABCA-21A4-41DE-A634-EFC27F3FCEAD.png","https://huggingface.co/buckets/Bluia/albums/resolve/C822148E-C1AB-48E4-B436-C6E1D6D7E175.png","https://huggingface.co/buckets/Bluia/albums/resolve/F12BB69C-62A7-43C7-B8C6-F9B2EC896753.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9668.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9572.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9574.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9576.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9699.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9701.png","https://huggingface.co/buckets/Bluia/albums/resolve/IMG_9702.png","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_8088.jpeg?download=true","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_8089.jpeg?download=true","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_8091.jpeg?download=true","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_8092.jpeg?download=true","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_8093.jpeg?download=true","https://huggingface.co/buckets/Bluia/naughty/resolve/IMG_8094.jpeg?download=true","https://huggingface.co/buckets/Bluia/b1/resolve/IMG_8039.jpeg?download=true","https://huggingface.co/buckets/Bluia/b1/resolve/IMG_8026.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/C18847E5-C5BF-42DE-AFB3-896BC5408379.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/16141D9D-53F5-4BF7-9A7C-0997658D5487.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/C3E9D659-E1ED-4513-AA99-F492ED54A679.png?download=true","/b001-aszx/media/a3-4e86ad58-941.webp","/b001-aszx/media/a3-8c9b06ba-941.webp","/b001-aszx/media/spicy-img-6632-941.webp","/b001-aszx/media/images-f7fc2d52.webp","/b001-aszx/media/images-d3870542.webp","/b001-aszx/media/images-cfe69711.webp","/b001-aszx/media/images-8d64f7b1.webp","/b001-aszx/media/images-2b588214.webp","/b001-aszx/media/friends-01dbd6f0.webp","/b001-aszx/media/friends-b730ee5b.webp","/b001-aszx/media/friends-f71a2aa2.webp","/b001-aszx/media/a1-51bc113d-941.webp","/b001-aszx/media/a1-545e5844-940.webp","/b001-aszx/media/spicy-0a8cd444-941.webp","https://huggingface.co/buckets/Bluia/bimg/resolve/0F0B555D-6017-4B5A-9EEE-DC35C5803CC1.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/ADBC288B-9935-488F-85DA-E0D6B1CBFF34.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/BC0FC42D-5555-4B9F-AC32-D420F0680F24.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/C64421FB-EB99-40CE-BEE7-CD11FB2CB248.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/D7C107A4-F472-47E4-90E4-CB762259A4E2.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/1B370FA9-CACB-43A3-AEC0-237B100F268F.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/92BE2D2D-F90B-40C0-A22C-FA362B3DEC69.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/8CD15938-6272-4F89-94A9-889F22F12D71.png?download=true","/assets/boards/b1-6433-750.webp","/test/media/b2-960.webp","/test/media/b3-940.webp","/test/media/b5-736.webp","/test/media/cover-b7.webp","/test/media/cover-b8.webp","/test/media/cover-b9.webp","/test/media/cover-b10.webp","/test/media/cover-b12.webp","/test/media/cover-b13.webp","/test/media/cover-b14.webp","/test/media/cover-b15.webp","/test/media/cover-b16.webp","/test/media/cover-b17.webp","/test/media/cover-b18.webp","/test/media/cover-b19.webp","https://huggingface.co/buckets/Bluia/bimg/resolve/1781DFE8-1CD8-4166-888D-CAFD8B971DD2.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/6CD3A4C2-57D1-4002-9BBB-FA5A69FE0D64.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/6E5AF0A9-AA0F-4C02-94EA-A9D6CE819B07.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/8EDB81E3-F2BA-4FA6-93EA-BE3CE293B51A.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/96FFAEAB-C3B2-43FD-930C-49942637BFBE.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/BD6DE0E9-37A1-4BF3-A4EE-E2E317AF19F5.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6052.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6057.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6060.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6132.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6136.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6138.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6261.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6262.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_6263.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/CB41C504-F995-4471-AC6F-2D8DA7909017.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/6376DFDC-5696-4994-B1E5-6273DD959B73.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/0FB83428-CF4A-4A26-8B51-DB1F9234D2E3.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/B2041FE1-808D-4F35-9107-473F5A357623.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/960EE242-6C07-4D1A-B682-67997AACD51E.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/949F7146-EFE1-4F84-904E-5A352A2B6E00.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/IMG_4923.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/F434CB7E-6C2A-4DCD-B739-8D025984972E.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/DC7A7A10-5740-489B-9E2A-2686358B490D.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/B731E393-28EB-4A58-864D-CCF7E7656C02.png?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/84b068f8efcc6fe05686c33e99328ee4.jpeg?download=true","https://huggingface.co/buckets/Bluia/bimg/resolve/469AF640-2901-4D77-9B1B-1BD1E2B9A65C.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%205%2C%202026%2C%2011_08_28%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%205%2C%202026%2C%2011_08_08%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%204%2C%202026%2C%2010_01_28%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%204%2C%202026%2C%2010_01_37%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%204%2C%202026%2C%2010_01_49%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Sep%2029%2C%202026%2C%2009_48_51%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%204%2C%202026%2C%2010_13_47%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%204%2C%202026%2C%2010_13_28%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%202%2C%202026%2C%2007_19_21%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%202%2C%202026%2C%2007_18_43%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%202%2C%202026%2C%2007_19_05%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%201%2C%202026%2C%2010_27_11%20PM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%201%2C%202026%2C%2010_27_29%20PM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Oct%201%2C%202026%2C%2010_27_45%20PM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Sep%2029%2C%202026%2C%2009_49_12%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Sep%2029%2C%202026%2C%2009_49_27%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Sep%2029%2C%202026%2C%2009_49_33%20AM.png?download=true","https://huggingface.co/buckets/veebluia/bluiaimages/resolve/ChatGPT%20Image%20Sep%2029%2C%202026%2C%2009_49_44%20AM.png?download=true"];
-const feed=document.getElementById("feed"),loader=document.getElementById("older-loader"),empty=document.getElementById("empty"),viewer=document.getElementById("viewer"),large=document.getElementById("large-image");
-const batchSize=5;
-let posts=[],start=0,started=false,loading=false,previousScroll=0,channelPosts=new Map(),proPosts=new Map(),lastLoadAt=0;
-const imageObserver="IntersectionObserver" in window?new IntersectionObserver(entries=>{
- for(const entry of entries){
-  if(!entry.isIntersecting)continue;
-  imageObserver.unobserve(entry.target);
-  const img=entry.target;
-  const src=img.dataset.src;
-  if(!src)continue;
-  delete img.dataset.src;
-  img.addEventListener("load",()=>img.parentElement?.classList.add("is-loaded"),{once:true});
-  img.addEventListener("error",()=>img.parentElement?.classList.add("is-failed"),{once:true});
-  img.src=src;
-  if(img.complete&&img.naturalWidth)img.parentElement?.classList.add("is-loaded");
- }
-},{root:feed,rootMargin:"180px 0px",threshold:0.01}):null;
-function watchImage(img){
- if(imageObserver)imageObserver.observe(img);
- else{img.src=img.dataset.src;delete img.dataset.src;img.addEventListener("load",()=>img.parentElement?.classList.add("is-loaded"),{once:true});}
-}
-// Archive month labels are editorial groupings because original photo dates are unavailable.
-const monthLabels=["December 2026","November 2026","October 2026","September 2026","August 2026","July 2026","June 2026","May 2026","April 2026","March 2026","February 2026","January 2026","December 2025","November 2025","October 2025","September 2025"];
-const archiveImages=sources.map((url,i)=>({kind:"image",url,month:monthLabels[Math.min(monthLabels.length-1,Math.floor(i/10))],key:"static-"+i})).reverse();
+const latest=document.getElementById("latest-pane"),archive=document.getElementById("archive-pane"),grid=document.getElementById("archive-grid");
+const latestTab=document.getElementById("tab-latest"),archiveTab=document.getElementById("tab-archive"),more=document.getElementById("archive-more");
+const viewer=document.getElementById("viewer"),large=document.getElementById("large-image");
 const isVideoUrl=url=>typeof url==="string"&&/^https:\/\//.test(url)&&/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url)&&url.length<2048;
 const isPhotoUrl=url=>typeof url==="string"&&/^https:\/\//.test(url)&&(/\.(?:png|jpe?g|webp|gif)(?:[?#]|$)/i.test(url)||url.includes(".r2.dev/"))&&url.length<2048;
-function firstVisiblePost(){
- const top=feed.getBoundingClientRect().top;
- return [...feed.querySelectorAll(".post")].find(node=>node.getBoundingClientRect().bottom>top+1)||null;
+function openPhoto(url){large.src=url;viewer.showModal();}
+document.getElementById("close").addEventListener("click",()=>viewer.close());
+viewer.addEventListener("click",event=>{if(event.target===viewer)viewer.close();});
+viewer.addEventListener("close",()=>large.removeAttribute("src"));
+function activate(which){
+ const showLatest=which==="latest";
+ latest.hidden=!showLatest;archive.hidden=showLatest;
+ latestTab.setAttribute("aria-selected",String(showLatest));
+ archiveTab.setAttribute("aria-selected",String(!showLatest));
+ if(!showLatest){appendArchive();requestAnimationFrame(maybeArchive);}
+ else if(!latestOpened){latestOpened=true;requestAnimationFrame(()=>{latest.scrollTop=latest.scrollHeight;});}
 }
-function keepPosition(anchor,oldTop,wasAtBottom){
- if(wasAtBottom){feed.scrollTop=feed.scrollHeight;return;}
- if(anchor?.isConnected)feed.scrollTop+=anchor.getBoundingClientRect().top-oldTop;
+latestTab.addEventListener("click",()=>activate("latest"));
+archiveTab.addEventListener("click",()=>activate("archive"));
+// Static URL photos belong exclusively to Archive. Add tiles in small batches.
+let archiveIndex=0,archiveLoading=false;
+const archiveBatch=15;
+const archiveObserver="IntersectionObserver" in window?new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(!entry.isIntersecting)continue;
+  archiveObserver.unobserve(entry.target);
+  const image=entry.target;
+  const tile=image.parentElement;
+  image.addEventListener("load",()=>tile.classList.add("loaded"),{once:true});
+  image.addEventListener("error",()=>tile.classList.add("failed"),{once:true});
+  image.src=image.dataset.src;
+  delete image.dataset.src;
+  if(image.complete&&image.naturalWidth)tile.classList.add("loaded");
+ }
+},{root:archive,rootMargin:"150px"}):null;
+function watchArchiveImage(img){
+ if(archiveObserver)archiveObserver.observe(img);
+ else{img.src=img.dataset.src;delete img.dataset.src;img.addEventListener("load",()=>img.parentElement?.classList.add("loaded"),{once:true});}
 }
-let veeReady=false,proReady=false,initialFollowDone=false;
-function rebuild(){
- const dynamic=[...channelPosts.values(),...proPosts.values()].sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key));
- const newer=[...archiveImages,...dynamic];
- if(!veeReady||!proReady){posts=newer;return;}
- const oldPosts=posts;
- posts=newer;
- if(!started){
-  start=Math.max(0,posts.length-batchSize);
-  started=true;renderVisible();
-  jumpToLatest();
-  return;
+function appendArchive(){
+ if(archiveLoading||archiveIndex>=sources.length)return;
+ archiveLoading=true;
+ const fragment=document.createDocumentFragment();
+ for(let n=0;n<archiveBatch&&archiveIndex<sources.length;n++,archiveIndex++){
+  const url=sources[archiveIndex];
+  const tile=document.createElement("button");tile.type="button";tile.className="archive-tile";tile.setAttribute("aria-label","Open archive photo "+(archiveIndex+1));
+  const img=document.createElement("img");img.alt="Bluia Sisters Pro photo "+(archiveIndex+1);img.loading="lazy";img.decoding="async";img.dataset.src=url;
+  tile.append(img);tile.addEventListener("click",()=>openPhoto(url));fragment.append(tile);
  }
- const currentNodes=new Map();
- for(const node of feed.querySelectorAll(".post"))currentNodes.set(node.dataset.key,node);
- const oldRendered=oldPosts.slice(start);
- const oldestVisibleKey=oldRendered[0]?.key;
- const oldIndex=posts.findIndex(item=>item.key===oldestVisibleKey);
- // Keep the same earliest loaded post when new updates arrive.
- start=oldIndex>=0?oldIndex:Math.max(0,posts.length-Math.max(batchSize,currentNodes.size));
- const visible=posts.slice(start);
- const wanted=new Set(visible.map(item=>item.key));
- const anchor=firstVisiblePost(),oldTop=anchor?.getBoundingClientRect().top??0;
- const wasAtBottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<45;
- for(const [key,node] of currentNodes)if(!wanted.has(key))node.remove();
- // Append new content without remounting existing posts/images.
- let after=loader;
- for(const item of visible){
-  let node=currentNodes.get(item.key);
-  if(!node)node=createPost(item);
-  if(after.nextElementSibling!==node)after.after(node);
-  after=node;
- }
- loader.hidden=true;
- if(wasAtBottom)jumpToLatest();
- else if(anchor?.isConnected)feed.scrollTop+=anchor.getBoundingClientRect().top-oldTop;
- previousScroll=feed.scrollTop;
+ grid.append(fragment);
+ for(const img of grid.querySelectorAll("img[data-src]"))watchArchiveImage(img);
+ archiveLoading=false;
+ more.hidden=archiveIndex>=sources.length;
 }
-function jumpToLatest(){
- feed.scrollTop=feed.scrollHeight;
- // iOS Safari can apply the feed's final layout a frame after image placeholders mount.
- if(!initialFollowDone){
-  initialFollowDone=true;
-  requestAnimationFrame(()=>{feed.scrollTop=feed.scrollHeight;requestAnimationFrame(()=>{feed.scrollTop=feed.scrollHeight;previousScroll=feed.scrollTop;});});
- }
+function maybeArchive(){
+ if(archive.hidden||archiveIndex>=sources.length)return;
+ if(archive.scrollTop+archive.clientHeight>=archive.scrollHeight-380)appendArchive();
 }
-function createPost(item){
- const article=document.createElement("article");article.className="post";article.dataset.key=item.key;
- const month=document.createElement("span");month.className="month";month.textContent=item.month;
- const bubble=document.createElement("div");bubble.className="bubble"+(item.kind==="text"?" text-post":"");
- const hasVideo=isVideoUrl(item.videoUrl||item.url);
- const photoUrl=isPhotoUrl(item.photoUrl||item.url)?(item.photoUrl||item.url):null;
- if(hasVideo){
-  const video=document.createElement("video");video.controls=true;video.preload="none";video.playsInline=true;video.src=item.videoUrl||item.url;video.setAttribute("aria-label","Bluia Sisters video");bubble.append(video);
- }else if(photoUrl){
-  const open=document.createElement("button");open.type="button";open.className="media-button";open.setAttribute("aria-label","View Pro Channel photo");
-  const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.dataset.src=photoUrl;img.alt="Bluia Sisters Pro photo";
-  open.append(img);watchImage(img);open.addEventListener("click",()=>{large.src=photoUrl;viewer.showModal();});bubble.append(open);
+archive.addEventListener("scroll",maybeArchive,{passive:true});
+// Latest: Firebase posts only, no static photo URLs.
+let veePosts=new Map(),proPosts=new Map(),veeReady=false,proReady=false,latestOpened=false;
+const latestBatch=8;
+let items=[],visibleStart=0,latestReady=false,latestLoading=false,lastLoad=0;
+function allLatest(){return [...veePosts.values(),...proPosts.values()].sort((a,b)=>(a.time-b.time)||a.key.localeCompare(b.key));}
+function card(item){
+ const article=document.createElement("article");article.className="latest-post";article.dataset.key=item.key;
+ const box=document.createElement("div");box.className="latest-bubble"+(!item.photoUrl&&!item.videoUrl?" text-only":"");
+ if(item.photoUrl){
+  const button=document.createElement("button");button.type="button";button.className="media-button";button.style.width="auto";button.style.height="auto";button.style.aspectRatio="auto";button.style.background="transparent";button.style.animation="none";
+  const image=document.createElement("img");image.src=item.photoUrl;image.alt="Latest channel photo";image.loading="lazy";image.decoding="async";
+  button.append(image);button.addEventListener("click",()=>openPhoto(item.photoUrl));box.append(button);
  }
- if(item.text){const p=document.createElement("p");p.className="post-text"+(hasVideo||photoUrl?" with-media":"");p.textContent=item.text;bubble.append(p);}
- article.append(month,bubble);
- if(typeof item.time==="number"&&item.time>0){
-  const stamp=document.createElement("time");stamp.className="stamp";stamp.dateTime=new Date(item.time).toISOString();
-  stamp.textContent=new Date(item.time).toLocaleString(undefined,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});article.append(stamp);
- }else{
-  const caption=document.createElement("p");caption.className="caption";caption.textContent="Bluia Sisters Pro • Archive";article.append(caption);
- }
+ if(item.videoUrl){const video=document.createElement("video");video.controls=true;video.preload="none";video.playsInline=true;video.src=item.videoUrl;box.append(video);}
+ if(item.text){const p=document.createElement("p");p.textContent=item.text;box.append(p);}
+ article.append(box);
+ if(item.time){const time=document.createElement("time");time.className="latest-time";time.dateTime=new Date(item.time).toISOString();time.textContent=new Date(item.time).toLocaleString(undefined,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});article.append(time);}
  return article;
 }
-function renderVisible(){
- if(imageObserver)imageObserver.disconnect();
- feed.replaceChildren(loader);
- loader.hidden=true;
- if(!posts.length){feed.append(empty);loader.hidden=true;return;}
- const fragment=document.createDocumentFragment();
- for(let i=start;i<posts.length;i++)fragment.append(createPost(posts[i]));
- feed.append(fragment);
+function latestAnchor(){
+ const top=latest.getBoundingClientRect().top;
+ return [...latest.querySelectorAll(".latest-post")].find(node=>node.getBoundingClientRect().bottom>top+1)||null;
 }
-function loadPrevious(){
+function updateLatest(){
+ if(!veeReady||!proReady)return;
+ const next=allLatest();
+ const wasAtBottom=latest.scrollHeight-latest.scrollTop-latest.clientHeight<70;
+ const anchor=latestAnchor(),anchorTop=anchor?.getBoundingClientRect().top??0;
+ if(!latestReady){
+  items=next;latestReady=true;visibleStart=Math.max(0,items.length-latestBatch);
+  latest.replaceChildren();
+  if(!items.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No latest posts yet.";latest.append(empty);}
+  else for(const item of items.slice(visibleStart))latest.append(card(item));
+  requestAnimationFrame(()=>{latest.scrollTop=latest.scrollHeight;});
+  return;
+ }
+ const previousFirst=items[visibleStart]?.key;
+ items=next;
+ const target=items.findIndex(item=>item.key===previousFirst);
+ if(target>=0)visibleStart=target;
+ else visibleStart=Math.max(0,items.length-latestBatch);
+ const visible=items.slice(visibleStart),wanted=new Set(visible.map(item=>item.key));
+ const existing=new Map([...latest.querySelectorAll(".latest-post")].map(node=>[node.dataset.key,node]));
+ for(const [key,node] of existing)if(!wanted.has(key))node.remove();
+ const empty=latest.querySelector(".empty");if(empty)empty.remove();
+ if(!visible.length){const e=document.createElement("div");e.className="empty";e.textContent="No latest posts yet.";latest.append(e);}
+ else{
+  let previous=null;
+  for(const item of visible){
+   const node=existing.get(item.key)||card(item);
+   if(previous){if(previous.nextElementSibling!==node)previous.after(node);}
+   else if(latest.firstElementChild!==node)latest.prepend(node);
+   previous=node;
+  }
+ }
+ if(wasAtBottom)latest.scrollTop=latest.scrollHeight;
+ else if(anchor?.isConnected)latest.scrollTop+=anchor.getBoundingClientRect().top-anchorTop;
+}
+function prependLatest(){
  const now=Date.now();
- if(loading||start===0||!started||now-lastLoadAt<450)return;
- loading=true;lastLoadAt=now;
- const anchor=firstVisiblePost(),oldTop=anchor?.getBoundingClientRect().top??0;
- const next=Math.max(0,start-batchSize);
+ if(latestLoading||visibleStart===0||now-lastLoad<350)return;
+ latestLoading=true;lastLoad=now;
+ const anchor=latestAnchor(),top=anchor?.getBoundingClientRect().top??0;
+ const newStart=Math.max(0,visibleStart-latestBatch);
  const fragment=document.createDocumentFragment();
- for(let i=next;i<start;i++)fragment.append(createPost(posts[i]));
- loader.after(fragment);
- start=next;
- loader.hidden=true;
- if(anchor?.isConnected)feed.scrollTop+=anchor.getBoundingClientRect().top-oldTop;
- previousScroll=feed.scrollTop;
- loading=false;
+ for(let i=newStart;i<visibleStart;i++)fragment.append(card(items[i]));
+ latest.prepend(fragment);visibleStart=newStart;
+ if(anchor?.isConnected)latest.scrollTop+=anchor.getBoundingClientRect().top-top;
+ latestLoading=false;
 }
-feed.addEventListener("scroll",()=>{
- const top=feed.scrollTop,upward=top<previousScroll-2;
- previousScroll=top;
- if(upward&&top<110)loadPrevious();
+let lastTop=0,touchY=null;
+latest.addEventListener("scroll",()=>{
+ const top=latest.scrollTop,up=top<lastTop-2;lastTop=top;
+ if(up&&top<90)prependLatest();
 },{passive:true});
-feed.addEventListener("wheel",e=>{
- if(e.deltaY<0&&feed.scrollTop<35)loadPrevious();
-},{passive:true});
-let touchY=null;
-feed.addEventListener("touchstart",e=>{touchY=e.touches[0]?.clientY??null;},{passive:true});
-feed.addEventListener("touchmove",e=>{
- const y=e.touches[0]?.clientY;
- if(touchY!==null&&y!==undefined&&y>touchY+40&&feed.scrollTop<35){loadPrevious();touchY=y;}
-},{passive:true});
-document.getElementById("close").addEventListener("click",()=>viewer.close());
-viewer.addEventListener("click",e=>{if(e.target===viewer)viewer.close();});
-viewer.addEventListener("close",()=>large.removeAttribute("src"));
-// Live text messages and photos from Vee are shown beneath the older Pro archive.
-onValue(query(ref(db,"veeChatMessages"),limitToLast(200)),snapshot=>{
+latest.addEventListener("wheel",event=>{if(event.deltaY<0&&latest.scrollTop<35)prependLatest();},{passive:true});
+latest.addEventListener("touchstart",event=>{touchY=event.touches[0]?.clientY??null;},{passive:true});
+latest.addEventListener("touchmove",event=>{const y=event.touches[0]?.clientY;if(touchY!==null&&y!==undefined&&y>touchY+40&&latest.scrollTop<35){prependLatest();touchY=y;}},{passive:true});
+function receive(refName,snapshot){
  const next=new Map();
  snapshot.forEach(child=>{
   const val=child.val();if(!val||typeof val!=="object")return;
   const text=typeof val.text==="string"?val.text.trim():"";
-  const photoUrl=isPhotoUrl(val.photoUrl)?val.photoUrl:null;
-  if(!text&&!photoUrl)return;
-  const time=typeof val.createdAt==="number"?val.createdAt:0;
-  next.set(child.key,{kind:text&&!photoUrl?"text":"media",text,photoUrl,month:time?new Date(time).toLocaleDateString("en-GB",{month:"long",year:"numeric"}):"Channel updates",time,key:"vee-"+child.key});
- });
- channelPosts=next;veeReady=true;rebuild();
-},()=>{veeReady=true;rebuild();});
-// Pro-specific photo, video and text updates can be published to proChannelMedia.
-onValue(query(ref(db,"proChannelMedia"),limitToLast(200)),snapshot=>{
- const next=new Map();
- snapshot.forEach(child=>{
-  const val=child.val();if(!val||typeof val!=="object")return;
-  const text=typeof val.text==="string"?val.text.trim():"";
-  const videoUrl=isVideoUrl(val.videoUrl)?val.videoUrl:null;
   const photoUrl=isPhotoUrl(val.photoUrl||val.imageUrl)?(val.photoUrl||val.imageUrl):null;
-  if(!text&&!videoUrl&&!photoUrl)return;
-  const time=typeof val.createdAt==="number"?val.createdAt:0;
-  next.set(child.key,{kind:text&&!photoUrl&&!videoUrl?"text":"media",text,videoUrl,photoUrl,month:time?new Date(time).toLocaleDateString("en-GB",{month:"long",year:"numeric"}):"Pro updates",time,key:"pro-"+child.key});
+  const videoUrl=isVideoUrl(val.videoUrl)?val.videoUrl:null;
+  if(!text&&!photoUrl&&!videoUrl)return;
+  next.set(child.key,{key:refName+"-"+child.key,text,photoUrl,videoUrl,time:typeof val.createdAt==="number"?val.createdAt:0});
  });
- proPosts=next;proReady=true;rebuild();
-},()=>{proReady=true;rebuild();});
-// Render once both Firebase feeds have responded; fallback to the archive if offline.
-setTimeout(()=>{if(!veeReady)veeReady=true;if(!proReady)proReady=true;rebuild();},3500);
+ if(refName==="vee"){veePosts=next;veeReady=true;}else{proPosts=next;proReady=true;}
+ updateLatest();
+}
+onValue(query(ref(db,"veeChatMessages"),limitToLast(200)),snapshot=>receive("vee",snapshot),()=>{veeReady=true;updateLatest();});
+onValue(query(ref(db,"proChannelMedia"),limitToLast(200)),snapshot=>receive("pro",snapshot),()=>{proReady=true;updateLatest();});
+setTimeout(()=>{if(!veeReady)veeReady=true;if(!proReady)proReady=true;updateLatest();},3500);
 </script></body></html>
