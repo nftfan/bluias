@@ -53,7 +53,8 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .channel-presence.is-online{color:#8ce4ad}.channel-presence.is-online .presence-dot{background:#45d781;box-shadow:0 0 0 2px #45d78122}
 .subscribe{min-height:33px;padding:7px 9px;border-radius:9px;font-size:10px;gap:5px;box-shadow:none}
 .subscribe svg{width:14px;height:14px}
-.archive-banner{flex:none;display:flex;align-items:center;width:100%;text-align:left;gap:11px;padding:10px 14px;background:linear-gradient(110deg,#38243d,#2a1e31);border:0;border-bottom:1px solid #73506c;color:#ffe4f2;cursor:pointer}
+.archive-banner{flex:none;display:flex;align-items:center;width:100%;text-align:left;gap:11px;padding:10px 14px;background:linear-gradient(110deg,#38243d,#2a1e31);border:1px solid #73506c;border-radius:12px;color:#ffe4f2;cursor:pointer}
+.archive-banner[hidden]{display:none}
 .archive-banner .archive-lock{font-size:18px;color:#ffd2e8}
 .archive-banner span:nth-child(2){flex:1;min-width:0}
 .archive-banner strong,.archive-banner small{display:block}
@@ -108,8 +109,8 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 <button class="header-icon close-friends-icon" type="button" id="close-friends-trigger" aria-label="Join Instagram Close Friends" title="Instagram Close Friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 13.2 2.6 2.5L16.5 9"/></svg></button>
 <button class="chat-trigger" type="button" id="chat-trigger" aria-label="Send a message" title="Send a message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.5 9.5 0 0 1-4-.9L3 21l1.9-5.5a9.5 9.5 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/><path d="M8.5 11.5h8"/></svg></button><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe</button></div>
 </header>
-<button class="archive-banner" type="button" id="archive-button"><span class="archive-lock" aria-hidden="true">♛</span><span><strong>Previous posts are for subscribers</strong><small>Subscribe to unlock all previous posts</small></span><span aria-hidden="true">›</span></button>
-<section class="feed" id="feed" role="feed" aria-label="Bluia Sisters Channel updates"><div class="today-loading" id="today-loading" role="status" aria-live="polite"><div class="loading-spinner" aria-hidden="true"></div><strong>Loading today\'s posts</strong><span>Getting the latest from Bluia Sisters…</span></div><div class="empty" id="empty"><strong>Welcome to Bluia Sisters Channel ♡</strong>No posts yet today. Check back for the latest updates.</div></section>
+
+<section class="feed" id="feed" role="feed" aria-label="Bluia Sisters Channel updates"><button class="archive-banner" hidden type="button" id="archive-button"><span class="archive-lock" aria-hidden="true">♛</span><span><strong>Previous posts are for subscribers</strong><small>Subscribe to unlock all previous posts</small></span><span aria-hidden="true">›</span></button><div class="today-loading" id="today-loading" role="status" aria-live="polite"><div class="loading-spinner" aria-hidden="true"></div><strong>Loading today\'s posts</strong><span>Getting the latest from Bluia Sisters…</span></div><div class="empty" id="empty"><strong>Welcome to Bluia Sisters Channel ♡</strong>No posts yet today. Check back for the latest updates.</div></section>
 <footer>© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
 <dialog id="subscribe-dialog" class="dialog" aria-labelledby="modal-heading"><div class="dialog-line"></div><div class="dialog-content">
@@ -196,7 +197,26 @@ visitorForm.addEventListener("submit",async event=>{
  }finally{visitorSend.disabled=false;}
 });
 
-document.getElementById("archive-button").addEventListener("click",()=>modal.showModal());
+const archiveButton=document.getElementById("archive-button");
+archiveButton.addEventListener("click",()=>modal.showModal());
+let lastFeedTop=0,touchStartY=null;
+function revealArchive(){
+ if(!archiveButton.hidden)return;
+ archiveButton.hidden=false;
+ // Keep the content stable when the prompt is inserted above loaded posts.
+ feed.scrollTop=0;
+}
+feed.addEventListener("scroll",()=>{
+ const top=feed.scrollTop;
+ if(top<90&&top<lastFeedTop)revealArchive();
+ lastFeedTop=top;
+},{passive:true});
+feed.addEventListener("wheel",event=>{if(event.deltaY<0&&feed.scrollTop<90)revealArchive();},{passive:true});
+feed.addEventListener("touchstart",event=>{touchStartY=event.touches[0]?.clientY??null;},{passive:true});
+feed.addEventListener("touchmove",event=>{
+ const y=event.touches[0]?.clientY;
+ if(touchStartY!==null&&y!==undefined&&y>touchStartY+20&&feed.scrollTop<90)revealArchive();
+},{passive:true});
 document.getElementById("dialog-close").addEventListener("click",()=>modal.close());
 modal.addEventListener("click",event=>{if(event.target===modal)modal.close();});
 const photoDialog=document.getElementById("photo-dialog"),fullPhoto=document.getElementById("photo-full");
@@ -219,7 +239,7 @@ function brusselsMidnight(){
 function showError(message){let el=document.getElementById("feed-error");if(!el){el=document.createElement("div");el.id="feed-error";el.className="feed-error";feed.prepend(el);}el.textContent=message;}
 function render(messages){
  const atBottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<110;
- feed.replaceChildren();
+ feed.replaceChildren(archiveButton);
  if(!messages.length){feed.append(empty);return;}
  for(const item of messages){
   if(!item||typeof item!=="object")continue;
@@ -236,7 +256,7 @@ function render(messages){
  render.seen=true;
 }
 let unsubscribeToday=null;
-function showLoading(){feed.replaceChildren(loading);}
+function showLoading(){archiveButton.hidden=true;feed.replaceChildren(archiveButton,loading);lastFeedTop=0;}
 function watchToday(){
  showLoading();
  if(unsubscribeToday)unsubscribeToday();
