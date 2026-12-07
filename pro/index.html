@@ -166,7 +166,7 @@ function refreshTagSections(){
   let section=tagSections.get(key);
   if(!section){
    const tab=document.createElement("button");
-   tab.type="button";tab.className="pro-tab tag-tab";tab.setAttribute("role","tab");tab.setAttribute("aria-selected","false");tab.textContent="#"+group.name;
+   tab.type="button";tab.className="pro-tab tag-tab";tab.setAttribute("role","tab");tab.setAttribute("aria-selected","false");tab.textContent=group.name;
    const pane=document.createElement("section");pane.className="channel-pane tag-pane";pane.setAttribute("role","tabpanel");pane.hidden=true;
    const heading=document.createElement("div");heading.className="tag-heading";
    const photoGrid=document.createElement("div");photoGrid.className="tag-grid";
