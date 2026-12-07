@@ -115,6 +115,19 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .gallery-subscribe strong{font-size:15px;color:#ffe7f3}
 .gallery-subscribe p{font-size:11px;color:#d3bbcd;line-height:1.55;max-width:290px;margin:0 0 7px}
 .gallery-subscribe button{width:100%;max-width:300px;min-height:43px;background:var(--gradient);color:white;font-size:12px;font-weight:780;border:0;border-radius:10px;cursor:pointer}
+
+/* Latest tab is the full, scrollable current-day channel. */
+.today-channel{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;padding-bottom:12px}
+.today-channel .today-post{display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:min(86%,455px)}
+.today-channel .today-bubble{border:2px solid #795276;border-radius:12px;max-width:100%;overflow:hidden;background:transparent}
+.today-channel .today-bubble.text-only{border:0;background:linear-gradient(130deg,#923c89,#bd4682);padding:10px 12px;border-radius:14px 14px 14px 4px}
+.today-channel .today-bubble p{margin:0;padding:7px 10px;color:#fff;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.today-channel .today-bubble.text-only p{padding:0}
+.today-channel .today-bubble img{display:block;width:auto;height:auto;max-width:min(65vw,260px);max-height:340px;object-fit:contain}
+.today-channel .today-bubble video{display:block;max-width:min(65vw,260px);max-height:340px;background:transparent}
+.today-channel .today-photo{display:block;padding:0;border:0;background:transparent;cursor:zoom-in}
+.today-channel .today-time{padding-left:4px;color:#ad9bac;font-size:9px}
+.today-channel .today-label{align-self:center;color:#ddc6d9;border:1px solid #69466c;border-radius:18px;padding:4px 11px;font-size:10px;margin-bottom:3px}
 </style></head>
 <body><main class="app">
 <header class="top">
@@ -127,8 +140,8 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 </header>
 
 <nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-latest">Latest</button></nav>
-<section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters photo previews">
-<div class="preview-loading" id="preview-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Loading latest photos…</span></div>
+<section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters channel posts and photo previews">
+<div class="preview-loading" id="preview-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Loading today’s posts…</span></div>
 </section>
 <footer>© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
@@ -158,7 +171,7 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 <dialog id="photo-dialog" class="photo-dialog" aria-label="View full-size photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Channel photo enlarged"></div></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,onValue,query,limitToLast,push,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
 const presence=document.getElementById("channel-presence"),presenceText=document.getElementById("presence-text");
@@ -226,9 +239,14 @@ const R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
 const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&(
  url.startsWith(R2_PUBLIC)||/\.(?:png|jpe?g|webp|gif)(?:[?#]|$)/i.test(url)
 );
-const previewTabs=document.getElementById("preview-tabs"),latestTab=document.getElementById("preview-latest");
+const videoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url);
+const previewTabs=document.getElementById("preview-tabs");
 let veeGallery=new Map(),proGallery=new Map(),veeLoaded=false,proLoaded=false,activeGallery="latest";
+let veeToday=new Map(),proToday=new Map(),veeTodayLoaded=false,proTodayLoaded=false,latestInitialized=false,latestDay="";
 function normalizeTag(value){return typeof value==="string"?value.trim().replace(/\s+/g," ").slice(0,40):"";}
+function channelDay(value){
+ return new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value));
+}
 function currentPictures(){
  return [...veeGallery.values(),...proGallery.values()].sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
 }
@@ -247,6 +265,41 @@ function makeSubscribeCard(){
  button.addEventListener("click",()=>modal.showModal());
  card.append(icon,title,copy,button);return card;
 }
+function todaysPosts(){
+ const today=channelDay(Date.now());
+ return [...veeToday.values(),...proToday.values()].filter(item=>item.time&&channelDay(item.time)===today)
+ .sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key));
+}
+function todayPost(item){
+ const article=document.createElement("article");article.className="today-post";
+ const bubble=document.createElement("div");bubble.className="today-bubble"+(!item.url&&!item.videoUrl?" text-only":"");
+ if(item.url){
+  const button=document.createElement("button");button.className="today-photo";button.type="button";button.setAttribute("aria-label","View photo");
+  const img=document.createElement("img");img.src=item.url;img.alt=item.tag?item.tag+" photo":"Channel photo";img.loading="lazy";img.decoding="async";
+  button.append(img);button.addEventListener("click",()=>{fullPhoto.src=item.url;photoDialog.showModal();});bubble.append(button);
+ }
+ if(item.videoUrl){
+  const video=document.createElement("video");video.controls=true;video.preload="none";video.playsInline=true;video.src=item.videoUrl;bubble.append(video);
+ }
+ if(item.text){const p=document.createElement("p");p.textContent=item.text;bubble.append(p);}
+ const stamp=document.createElement("time");stamp.className="today-time";stamp.dateTime=new Date(item.time).toISOString();
+ stamp.textContent=new Date(item.time).toLocaleString(undefined,{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Brussels"});
+ article.append(bubble,stamp);return article;
+}
+function renderLatest(){
+ if(activeGallery!=="latest"||!veeTodayLoaded||!proTodayLoaded)return;
+ const atBottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<110;
+ const posts=todaysPosts();
+ const container=document.createElement("div");container.className="today-channel";
+ const label=document.createElement("span");label.className="today-label";label.textContent="Today";container.append(label);
+ if(posts.length){for(const post of posts)container.append(todayPost(post));}
+ else{const empty=document.createElement("p");empty.className="preview-empty";empty.textContent="No posts yet today.";container.append(empty);}
+ // Keep the subscription action for the previous posts and complete gallery.
+ container.append(makeSubscribeCard());
+ feed.replaceChildren(container);
+ if(!latestInitialized||atBottom)feed.scrollTop=feed.scrollHeight;
+ latestInitialized=true;latestDay=channelDay(Date.now());
+}
 function renderGallery(){
  if(!veeLoaded||!proLoaded)return;
  const pictures=currentPictures();
@@ -258,17 +311,18 @@ function renderGallery(){
   groups.get(key).posts.push(post);
  }
  const entries=[...groups].sort((a,b)=>b[1].latest-a[1].latest||a[1].name.localeCompare(b[1].name));
- const activeExists=activeGallery==="latest"||groups.has(activeGallery);
- if(!activeExists)activeGallery="latest";
+ if(activeGallery!=="latest"&&!groups.has(activeGallery))activeGallery="latest";
  const buttons=document.createDocumentFragment();
- const latest=document.createElement("button");latest.type="button";latest.className="preview-tab";latest.setAttribute("role","tab");latest.setAttribute("aria-selected",String(activeGallery==="latest"));latest.textContent="Latest";latest.addEventListener("click",()=>{activeGallery="latest";renderGallery();});buttons.append(latest);
+ const latest=document.createElement("button");latest.type="button";latest.className="preview-tab";latest.setAttribute("role","tab");latest.setAttribute("aria-selected",String(activeGallery==="latest"));latest.textContent="Latest";
+ latest.addEventListener("click",()=>{activeGallery="latest";latestInitialized=false;renderGallery();});buttons.append(latest);
  for(const [key,group] of entries){
   const tab=document.createElement("button");tab.type="button";tab.className="preview-tab";tab.setAttribute("role","tab");tab.setAttribute("aria-selected",String(activeGallery===key));tab.textContent=group.name;
   tab.addEventListener("click",()=>{activeGallery=key;renderGallery();});
   buttons.append(tab);
  }
  previewTabs.replaceChildren(buttons);
- const chosen=activeGallery==="latest"?pictures:groups.get(activeGallery)?.posts||[];
+ if(activeGallery==="latest"){renderLatest();return;}
+ const chosen=groups.get(activeGallery)?.posts||[];
  const fragment=document.createDocumentFragment();
  if(chosen.length){
   const row=document.createElement("div");row.className="preview-grid";
@@ -292,10 +346,33 @@ function receiveGallery(kind,snapshot){
  if(kind==="vee"){veeGallery=next;veeLoaded=true;}else{proGallery=next;proLoaded=true;}
  renderGallery();
 }
-onValue(query(ref(db,"veeChatMessages"),limitToLast(300)),snap=>receiveGallery("vee",snap),()=>{
- veeLoaded=true;renderGallery();
-});
-onValue(query(ref(db,"proChannelMedia"),limitToLast(300)),snap=>receiveGallery("pro",snap),()=>{
- proLoaded=true;renderGallery();
-});
+function receiveToday(kind,snapshot){
+ const next=new Map();
+ snapshot.forEach(child=>{
+  const val=child.val();if(!val||typeof val!=="object")return;
+  const time=typeof val.createdAt==="number"?val.createdAt:0;
+  if(!time||channelDay(time)!==channelDay(Date.now()))return;
+  const url=photoIsValid(val.photoUrl||val.imageUrl)?(val.photoUrl||val.imageUrl):null;
+  const videoUrl=videoIsValid(val.videoUrl)?val.videoUrl:null;
+  const text=typeof val.text==="string"?val.text.trim():"";
+  if(!url&&!videoUrl&&!text)return;
+  next.set(child.key,{key:kind+"-"+child.key,time,url,videoUrl,text,tag:normalizeTag(val.photoTag)});
+ });
+ if(kind==="vee"){veeToday=next;veeTodayLoaded=true;}else{proToday=next;proTodayLoaded=true;}
+ renderLatest();
+}
+onValue(query(ref(db,"veeChatMessages"),limitToLast(300)),snap=>receiveGallery("vee",snap),()=>{veeLoaded=true;renderGallery();});
+onValue(query(ref(db,"proChannelMedia"),limitToLast(300)),snap=>receiveGallery("pro",snap),()=>{proLoaded=true;renderGallery();});
+// Separate time-based subscriptions ensure every post from today is displayed.
+const todayQueryTime=Date.now()-48*60*60*1000;
+onValue(query(ref(db,"veeChatMessages"),orderByChild("createdAt"),startAt(todayQueryTime)),snap=>receiveToday("vee",snap),()=>{veeTodayLoaded=true;renderLatest();});
+onValue(query(ref(db,"proChannelMedia"),orderByChild("createdAt"),startAt(todayQueryTime)),snap=>receiveToday("pro",snap),()=>{proTodayLoaded=true;renderLatest();});
+setInterval(()=>{
+ if(channelDay(Date.now())!==latestDay){
+  veeToday=new Map([...veeToday].filter(([,item])=>channelDay(item.time)===channelDay(Date.now())));
+  proToday=new Map([...proToday].filter(([,item])=>channelDay(item.time)===channelDay(Date.now())));
+  latestInitialized=false;
+  renderLatest();
+ }
+},60000);
 </script></body></html>
