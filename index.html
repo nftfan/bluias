@@ -67,12 +67,26 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 @keyframes channel-spin{to{transform:rotate(360deg)}}
 @keyframes loading-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.loading-spinner{animation:none;border-color:#c64f9d}.today-loading{animation:none}}
+.chat-trigger{display:grid;place-items:center;flex:none;width:33px;height:33px;padding:0;border:1px solid #73506c;border-radius:9px;color:#ffe1ef;background:#302333;cursor:pointer}
+.chat-trigger svg{width:18px;height:18px}
+.visitor-chat-dialog{max-width:400px}
+.visitor-chat-dialog h2{margin-bottom:8px}
+.visitor-label{display:block;color:#f5ddeb;font-weight:700;font-size:12px;margin:12px 0 6px}
+#visitor-chat-message{display:block;width:100%;resize:vertical;min-height:110px;max-height:230px;padding:11px 12px;border:1px solid #785674;border-radius:10px;background:#120f17;color:#fff;outline:0;font:14px/1.5 inherit}
+#visitor-chat-message:focus{border-color:#e388bc}
+.visitor-count{display:flex;justify-content:space-between;margin:6px 0 11px;color:#bca9bf;font-size:10px}
+.visitor-submit,.visitor-upgrade{display:block;width:100%;min-height:43px;padding:10px;border:0;border-radius:10px;background:var(--gradient);font:800 12px/1.4 inherit;color:#fff;cursor:pointer}
+.visitor-submit:disabled{opacity:.55}
+.visitor-upgrade{margin-top:9px;background:#654365;border:1px solid #a477a4}
+.visitor-upgrade[hidden]{display:none}
+.visitor-status{min-height:0;margin:9px 0 0!important;font-size:11px!important;color:#ffd2e6!important}
+@media(max-width:390px){.top{gap:5px;padding-inline:7px}.header-title h1{font-size:11px}.subscribe{padding-inline:7px;font-size:9px}.chat-trigger{width:31px;height:31px}}
 </style></head>
 <body><main class="app">
 <header class="top">
 <div class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters"></div>
 <div class="header-title"><h1>Bluia Sisters Channel</h1><p class="channel-presence" id="channel-presence"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Connecting…</span></p></div>
-<button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe</button>
+<button class="chat-trigger" type="button" id="chat-trigger" aria-label="Send a message" title="Send a message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.5 9.5 0 0 1-4-.9L3 21l1.9-5.5a9.5 9.5 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/><path d="M8.5 11.5h8"/></svg></button><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe</button>
 </header>
 <button class="archive-banner" type="button" id="archive-button"><span class="archive-lock" aria-hidden="true">♛</span><span><strong>Previous posts are for subscribers</strong><small>Subscribe to unlock all previous posts</small></span><span aria-hidden="true">›</span></button>
 <section class="feed" id="feed" role="feed" aria-label="Bluia Sisters Channel updates"><div class="today-loading" id="today-loading" role="status" aria-live="polite"><div class="loading-spinner" aria-hidden="true"></div><strong>Loading today\'s posts</strong><span>Getting the latest from Bluia Sisters…</span></div><div class="empty" id="empty"><strong>Welcome to Bluia Sisters Channel ♡</strong>No posts yet today. Check back for the latest updates.</div></section>
@@ -88,10 +102,11 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 <a class="pay" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Subscribe with Stripe ↗</a>
 <p class="small">Recurring monthly subscription. Access is arranged after payment verification. Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p>
 </div></dialog>
+<dialog id="visitor-chat-dialog" class="dialog visitor-chat-dialog" aria-labelledby="visitor-chat-heading"><div class="dialog-line"></div><div class="dialog-content"><button type="button" class="dialog-close" id="visitor-chat-close" aria-label="Close">×</button><h2 id="visitor-chat-heading">Message Bluia Sisters ♡</h2><p>Send one free text message per day. Have more to say? Subscribe for more exclusive updates.</p><form id="visitor-chat-form"><label class="visitor-label" for="visitor-chat-message">Your message</label><textarea id="visitor-chat-message" rows="4" maxlength="500" required placeholder="Write your message…" aria-label="Your message"></textarea><div class="visitor-count"><span>1 free message per day</span><span id="visitor-chars">0 / 500</span></div><button class="visitor-submit" type="submit" id="visitor-send">Send message</button></form><p id="visitor-chat-status" class="visitor-status" role="status" aria-live="polite"></p><button id="visitor-upgrade" class="visitor-upgrade" type="button" hidden>Subscribe for more ♛</button></div></dialog>
 <dialog id="photo-dialog" class="photo-dialog" aria-label="View full-size photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Channel photo enlarged"></div></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,onValue,query,orderByChild,startAt} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {getDatabase,ref,onValue,query,orderByChild,startAt,push,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
 const presence=document.getElementById("channel-presence"),presenceText=document.getElementById("presence-text");
@@ -104,6 +119,33 @@ onValue(ref(db,".info/connected"),snapshot=>{
 });
 const feed=document.getElementById("feed"),empty=document.getElementById("empty"),modal=document.getElementById("subscribe-dialog"),loading=document.getElementById("today-loading");
 document.getElementById("subscribe").addEventListener("click",()=>modal.showModal());
+const visitorDialog=document.getElementById("visitor-chat-dialog"),visitorForm=document.getElementById("visitor-chat-form"),visitorText=document.getElementById("visitor-chat-message"),visitorStatus=document.getElementById("visitor-chat-status"),visitorUpgrade=document.getElementById("visitor-upgrade"),visitorSend=document.getElementById("visitor-send");
+const VISITOR_KEY="bluiaSistersVisitorMessageDay";
+const visitorDay=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+function visitorUsedToday(){try{return localStorage.getItem(VISITOR_KEY)===visitorDay();}catch(e){return false;}}
+function showVisitorLimit(){visitorStatus.textContent="You've already sent your free message today. Subscribe for more.";visitorForm.hidden=true;visitorUpgrade.hidden=false;}
+function openVisitorChat(){visitorStatus.textContent="";visitorForm.hidden=false;visitorUpgrade.hidden=true;visitorText.value="";document.getElementById("visitor-chars").textContent="0 / 500";if(visitorUsedToday())showVisitorLimit();visitorDialog.showModal();}
+document.getElementById("chat-trigger").addEventListener("click",openVisitorChat);
+document.getElementById("visitor-chat-close").addEventListener("click",()=>visitorDialog.close());
+visitorDialog.addEventListener("click",event=>{if(event.target===visitorDialog)visitorDialog.close();});
+visitorText.addEventListener("input",()=>{document.getElementById("visitor-chars").textContent=visitorText.value.length+" / 500";});
+visitorUpgrade.addEventListener("click",()=>{visitorDialog.close();modal.showModal();});
+visitorForm.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(visitorUsedToday()){showVisitorLimit();return;}
+ const message=visitorText.value.trim();
+ if(!message||message.length>500)return;
+ visitorSend.disabled=true;visitorStatus.textContent="Sending…";
+ try{
+  await push(ref(db,"bluiaVisitorMessages"),{text:message,createdAt:serverTimestamp(),source:"bluias.com"});
+  try{localStorage.setItem(VISITOR_KEY,visitorDay());}catch(e){}
+  visitorStatus.textContent="Message sent! Thank you ♡";
+  visitorForm.hidden=true;visitorUpgrade.hidden=false;visitorUpgrade.textContent="Subscribe for more ♛";
+ }catch(err){
+  visitorStatus.textContent="Message not sent ("+(err.code||"database error")+"). Please try again.";
+ }finally{visitorSend.disabled=false;}
+});
+
 document.getElementById("archive-button").addEventListener("click",()=>modal.showModal());
 document.getElementById("dialog-close").addEventListener("click",()=>modal.close());
 modal.addEventListener("click",event=>{if(event.target===modal)modal.close();});
