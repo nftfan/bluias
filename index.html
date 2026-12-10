@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100e16"><meta name="description" content="Bluia Sisters Channel — photos, stories and the latest updates.">
-<link rel="canonical" href="https://www.bluias.com/"><title>Bluia Sisters Channel</title>
+<meta name="theme-color" content="#100e16"><meta name="description" content="Bluia Sisters: All updates in one page">
+<link rel="canonical" href="https://www.bluias.com/"><title>Bluia Sisters | Daily Updates, Photos & Close Friends</title>
 <style>
 :root{color-scheme:dark;--bg:#100d15;--line:#3a2a3d;--muted:#c0b3c2;--gradient:linear-gradient(112deg,#833ab4,#c13584 50%,#e1306c,#f77737)}
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:13px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:#fff8fc;-webkit-font-smoothing:antialiased}
@@ -141,14 +141,73 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .previous-posts-prompt strong{display:block;font-size:12px}
 .previous-posts-prompt small{display:block;font-size:10px;color:#d9bdd2;margin-top:2px}
 
+
+/* Creator-profile hero inspired by premium mobile profile pages. */
+.creator-navbar{min-height:48px;height:48px;padding:8px 13px;background:#141116;z-index:3}
+.creator-wordmark{display:flex;align-items:center;gap:8px;min-width:0;color:#fff4fb;letter-spacing:-.4px;font-size:16px;white-space:nowrap}
+.wordmark-symbol{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:linear-gradient(145deg,#ee466f,#a849ab);color:white;font-size:16px;flex:none}
+.creator-navbar .subscribe{min-height:32px;padding:7px 10px;border-radius:16px;border:1px solid #9a526e;background:#2c1e28;color:#ffc2dc;font-size:11px;font-weight:780;box-shadow:none}
+.creator-navbar .subscribe svg{width:14px;height:14px}
+.creator-profile{flex:none;background:#171419;border-bottom:1px solid #393039}
+.creator-cover{position:relative;width:100%;height:clamp(145px,36vw,232px);overflow:hidden;background:linear-gradient(130deg,#402c40,#9f4472 55%,#271e30);border-radius:0 0 17px 17px}
+.creator-cover>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.cover-overlay{position:absolute;inset:30% 0 0;pointer-events:none;background:linear-gradient(0deg,#160f18b5,transparent 75%)}
+.cover-chip{position:absolute;right:13px;bottom:15px;display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:#fdf1fa;box-shadow:0 3px 14px #0005;color:#281326;padding:6px 10px;font-weight:850;font-size:10px;letter-spacing:.1px}
+.cover-chip span{color:#cb397d}
+.creator-details{padding:0 15px 13px}
+.creator-overlap{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-height:46px}
+.creator-avatar{position:relative;z-index:1;flex:none;width:92px;height:92px;margin-top:-49px;padding:4px;border-radius:50%;background:#151015;border:2px solid #3a2f3e;box-shadow:0 4px 17px #0007}
+.creator-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%}
+.profile-metrics{display:flex;justify-content:flex-end;gap:10px;flex:1;min-width:0;padding:0 0 5px}
+.profile-metric{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:50px;color:#c7b9c9}
+.profile-metric svg{width:15px;height:15px;color:#c3b0c1}
+.profile-metric strong{font-size:13px;line-height:1.15;color:#fff4fb;font-variant-numeric:tabular-nums;font-weight:800}
+.profile-metric span{font-size:9px;color:#b8aab9}
+.creator-name-row{display:flex;align-items:center;gap:9px;margin:6px 0 2px}
+.creator-name-row h1{font-size:21px;line-height:1.18;font-weight:850;letter-spacing:-.7px;margin:0;color:#fff}
+.creator-name-row .profile-online{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#bfb0c1;border:1px solid #473b48;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.creator-name-row .profile-online.is-online{color:#87e8a9}
+.creator-subtitle{font-size:11px;color:#bdb0be}
+.creator-bio{margin:11px 0 10px;font-size:12px;line-height:1.5;color:#e5dbe5}
+.creator-socials{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.creator-socials a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #493948;border-radius:10px;background:#221b26;text-decoration:none;color:#eddfeb;font-size:11px;font-weight:650;transition:background .15s}
+.creator-socials a:focus-visible,.creator-socials a:hover{background:#3a2839;outline-offset:2px}
+.creator-socials svg,.social-icon{width:16px;height:16px;flex:none}
+.social-x{font-size:18px;line-height:1;color:#e9e9ee}
+@media(min-width:600px){.creator-details{padding-inline:22px;padding-bottom:17px}.creator-avatar{width:103px;height:103px;margin-top:-53px}.creator-name-row h1{font-size:25px}.creator-bio{font-size:13px;max-width:640px}.profile-metrics{gap:20px}}
+@media(max-width:370px){.creator-details{padding-inline:10px}.creator-avatar{width:78px;height:78px;margin-top:-40px}.profile-metrics{gap:4px}.profile-metric{min-width:43px}.profile-metric span{font-size:8px}.creator-bio{font-size:11px}.cover-chip{font-size:9px;padding:5px 8px;bottom:10px;right:9px}}
+@media(max-height:640px){.creator-cover{height:118px}.creator-avatar{width:70px;height:70px;margin-top:-34px}.creator-bio{font-size:10px;margin:5px 0}.creator-name-row h1{font-size:17px}.creator-details{padding-bottom:7px}}
 </style></head>
 <body><main class="app">
-<header class="top">
-<div class="avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters"></div>
-<div class="header-title"><h1>Bluia Sisters Channel</h1><p class="channel-presence" id="channel-presence"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Connecting…</span></p></div>
+<header class="top creator-navbar">
+<div class="creator-wordmark"><span class="wordmark-symbol" aria-hidden="true">✦</span><strong>Bluia Sisters</strong></div>
 <div class="header-actions">
 <button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe</button></div>
 </header>
+<section class="creator-profile" aria-label="Bluia Sisters profile">
+<div class="creator-cover">
+<img src="https://huggingface.co/buckets/Bluia/see/resolve/E2B664C0-674B-4547-9967-EBA720452D09.png?download=true" alt="Bluia Sisters featured cover photo" loading="eager" fetchpriority="high">
+<div class="cover-overlay"></div>
+<span class="cover-chip"><span aria-hidden="true">✦</span> EXCLUSIVE PHOTO UPDATES</span>
+</div>
+<div class="creator-details">
+<div class="creator-overlap">
+<div class="creator-avatar"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters profile photo"></div>
+<div class="profile-metrics" aria-label="Content overview">
+<div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m4 18 5.5-5.5 3.5 3.5 3-3L21 18"/></svg><strong id="profile-photo-total">–</strong><span>Photos</span></div>
+<div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><strong id="profile-collection-total">–</strong><span>Collections</span></div>
+<div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><strong id="profile-today-total">–</strong><span>Today</span></div>
+</div>
+</div>
+<div class="creator-name-row"><h1>Bluia Sisters</h1><span class="channel-presence profile-online" id="channel-presence"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Connecting…</span></span></div>
+<div class="creator-subtitle">Photos, stories &amp; a closer look behind the scenes</div>
+<p class="creator-bio">Welcome to Bluia Sisters! Discover daily updates, new photo collections, and behind-the-scenes moments all in one place. Subscribe to explore the full gallery and join our Instagram Close Friends.</p>
+<div class="creator-socials">
+<a href="https://x.com/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Bluia Sisters on X, @vbluia"><span class="social-icon social-x" aria-hidden="true">𝕏</span><span>@vbluia</span></a>
+<a href="https://www.instagram.com/bluia_sisters/" target="_blank" rel="noopener noreferrer" aria-label="Bluia Sisters on Instagram, @bluia_sisters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>@bluia_sisters</span></a>
+</div>
+</div>
+</section>
 
 <nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-latest">Latest</button></nav>
 <section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters channel posts and photo previews">
@@ -280,6 +339,13 @@ function normalizeTag(value){return typeof value==="string"?value.trim().replace
 function channelDay(value){
  return new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value));
 }
+function updateProfileStats(){
+ const pics=currentPictures(),tags=new Set(pics.map(p=>normalizeTag(p.tag).toLocaleLowerCase()).filter(Boolean));
+ const today=todaysPosts();
+ document.getElementById("profile-photo-total").textContent=String(pics.length);
+ document.getElementById("profile-collection-total").textContent=String(tags.size);
+ document.getElementById("profile-today-total").textContent=String(today.length);
+}
 function currentPictures(){
  return [...veeGallery.values(),...proGallery.values()].sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
 }
@@ -355,6 +421,7 @@ function renderLatest(){
 function renderGallery(){
  if(!veeLoaded||!proLoaded)return;
  const pictures=currentPictures();
+ updateProfileStats();
  const groups=new Map();
  for(const post of pictures){
   const tag=normalizeTag(post.tag),key=tag.toLocaleLowerCase();
@@ -411,7 +478,7 @@ function receiveToday(kind,snapshot){
   next.set(child.key,{key:kind+"-"+child.key,time,url,videoUrl,text,tag:normalizeTag(val.photoTag)});
  });
  if(kind==="vee"){veeToday=next;veeTodayLoaded=true;}else{proToday=next;proTodayLoaded=true;}
- renderLatest();refreshLatestCount();
+ renderLatest();refreshLatestCount();updateProfileStats();
 }
 onValue(query(ref(db,"veeChatMessages"),limitToLast(300)),snap=>receiveGallery("vee",snap),()=>{veeLoaded=true;renderGallery();});
 onValue(query(ref(db,"proChannelMedia"),limitToLast(300)),snap=>receiveGallery("pro",snap),()=>{proLoaded=true;renderGallery();});
