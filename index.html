@@ -177,12 +177,22 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 @media(min-width:600px){.creator-details{padding-inline:22px;padding-bottom:17px}.creator-avatar{width:103px;height:103px;margin-top:-53px}.creator-name-row h1{font-size:25px}.creator-bio{font-size:13px;max-width:640px}.profile-metrics{gap:20px}}
 @media(max-width:370px){.creator-details{padding-inline:10px}.creator-avatar{width:78px;height:78px;margin-top:-40px}.profile-metrics{gap:4px}.profile-metric{min-width:43px}.profile-metric span{font-size:8px}.creator-bio{font-size:11px}.cover-chip{font-size:9px;padding:5px 8px;bottom:10px;right:9px}}
 @media(max-height:640px){.creator-cover{height:118px}.creator-avatar{width:70px;height:70px;margin-top:-34px}.creator-bio{font-size:10px;margin:5px 0}.creator-name-row h1{font-size:17px}.creator-details{padding-bottom:7px}}
+/* Natural document scrolling for the profile, tabs and channel on iOS. */
+html,body{height:auto;min-height:100%;overflow-x:hidden}
+body{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.app{height:auto;min-height:100dvh;min-height:100svh;overflow:visible}
+.feed{flex:1 0 auto;min-height:260px;overflow:visible;overscroll-behavior:auto}
+.preview-feed{min-height:260px}
+.creator-navbar .subscribe{font-size:11px;padding:7px 11px;white-space:nowrap}
+.pay-step{width:100%;border:0;cursor:pointer}
+.payment-back{display:block;width:100%;border:0;background:transparent;color:#e4c4d7;padding:12px 8px 0;font-size:12px;cursor:pointer}
+.payment-back:focus-visible{outline:2px solid #e48cba;outline-offset:3px}
 </style></head>
 <body><main class="app">
 <header class="top creator-navbar">
 <div class="creator-wordmark"><span class="wordmark-symbol" aria-hidden="true">✦</span><strong>Bluia Sisters</strong></div>
 <div class="header-actions">
-<button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe</button></div>
+<button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button></div>
 </header>
 <section class="creator-profile" aria-label="Bluia Sisters profile">
 <div class="creator-cover">
@@ -222,8 +232,21 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 <p>Subscribe for access to the full Bluia Sisters gallery, previous posts, exclusive photos, videos and future updates.</p>
 <div class="notice"><strong>Use your preferred email at Stripe checkout.</strong><p>You'll receive full channel access information at the same email address you use for payment, after your subscription is verified.</p></div>
 <div class="price">$5 <small>/ month</small></div>
-<a class="pay" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Subscribe with Stripe ↗</a>
+<button class="pay pay-step" id="show-payment-info" type="button">Continue to Stripe · $5/month</button>
 <p class="small">Recurring monthly subscription. Access is arranged after payment verification. Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p>
+</div></dialog>
+<dialog id="payment-info-dialog" class="dialog" aria-labelledby="payment-info-heading">
+<div class="dialog-line"></div>
+<div class="dialog-content">
+<button type="button" class="dialog-close" id="payment-info-close" aria-label="Close">×</button>
+<div class="dialog-crown" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg></div>
+<h2 id="payment-info-heading">How you'll receive Pro access</h2>
+<p>When you subscribe through Stripe, enter an email address you can access. After your payment is verified, the Bluia Sisters Pro access link will be sent to <strong>the email address used at checkout</strong>.</p>
+<div class="notice"><strong>Important: use the correct email</strong><p>Look out for your Pro link in your inbox (and spam folder). Access details are sent after payment verification, not instantly on this page.</p></div>
+<div class="price">$5 <small>/ month · recurring</small></div>
+<a class="pay" id="stripe-checkout" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Proceed to secure Stripe checkout ↗</a>
+<button type="button" class="payment-back" id="payment-info-back">Back to subscription details</button>
+<p class="small">Need help? <a href="mailto:vbluia@outlook.com">Email Bluia Sisters support</a>.</p>
 </div></dialog>
 <dialog id="close-friends-dialog" class="dialog friends-dialog" aria-labelledby="friends-heading"><div class="dialog-line"></div><div class="dialog-content">
 <button type="button" class="dialog-close" id="friends-close" aria-label="Close">×</button>
@@ -254,6 +277,16 @@ onValue(ref(db,".info/connected"),snapshot=>{
 });
 const feed=document.getElementById("feed"),empty=document.getElementById("empty"),modal=document.getElementById("subscribe-dialog"),loading=document.getElementById("today-loading");
 document.getElementById("subscribe").addEventListener("click",()=>modal.showModal());
+const paymentInfoDialog=document.getElementById("payment-info-dialog");
+document.getElementById("show-payment-info").addEventListener("click",()=>{
+ modal.close();paymentInfoDialog.showModal();
+});
+document.getElementById("payment-info-close").addEventListener("click",()=>paymentInfoDialog.close());
+document.getElementById("payment-info-back").addEventListener("click",()=>{
+ paymentInfoDialog.close();modal.showModal();
+});
+paymentInfoDialog.addEventListener("click",event=>{if(event.target===paymentInfoDialog)paymentInfoDialog.close();});
+
 const friendsDialog=document.getElementById("close-friends-dialog"),friendsForm=document.getElementById("friends-form"),friendsInput=document.getElementById("instagram-username"),friendsStatus=document.getElementById("friends-status"),friendsSend=document.getElementById("friends-submit");
 document.getElementById("close-friends-trigger")?.addEventListener("click",()=>{friendsStatus.textContent="";friendsDialog.showModal();});
 document.getElementById("friends-close").addEventListener("click",()=>friendsDialog.close());
@@ -314,6 +347,22 @@ const previewTabs=document.getElementById("preview-tabs");
 let veeGallery=new Map(),proGallery=new Map(),veeLoaded=false,proLoaded=false,activeGallery="latest";
 let veeToday=new Map(),proToday=new Map(),veeTodayLoaded=false,proTodayLoaded=false,latestInitialized=false,latestDay="";
 let previousPromptShown=false,lastLatestScrollTop=0,latestTouchStart=null;
+let lastPageScrollY=window.scrollY;
+window.addEventListener("scroll",()=>{
+ const y=window.scrollY,feedPosition=feed.getBoundingClientRect();
+ if(activeGallery==="latest"&&y<lastPageScrollY-2&&feedPosition.top>=-50&&feedPosition.top<window.innerHeight)showPreviousPrompt();
+ lastPageScrollY=y;
+},{passive:true});
+window.addEventListener("wheel",event=>{
+ if(activeGallery==="latest"&&event.deltaY<0&&feed.getBoundingClientRect().top>=-50)showPreviousPrompt();
+},{passive:true});
+let pageTouchY=null;
+window.addEventListener("touchstart",event=>{pageTouchY=event.touches[0]?.clientY??null;},{passive:true});
+window.addEventListener("touchmove",event=>{
+ const y=event.touches[0]?.clientY;
+ if(activeGallery==="latest"&&pageTouchY!==null&&y!==undefined&&y>pageTouchY+25&&feed.getBoundingClientRect().top>=-50)showPreviousPrompt();
+},{passive:true});
+
 function showPreviousPrompt(){
  if(activeGallery!=="latest"||previousPromptShown)return;
  const prompt=document.getElementById("previous-posts-prompt");
@@ -414,8 +463,7 @@ function renderLatest(){
  else{const empty=document.createElement("p");empty.className="preview-empty";empty.textContent="No posts yet today.";container.append(empty);}
  // Keep the subscription action for the previous posts and complete gallery.
  feed.replaceChildren(container);
- if(!latestInitialized||atBottom)feed.scrollTop=feed.scrollHeight;
- lastLatestScrollTop=feed.scrollTop;
+ lastLatestScrollTop=window.scrollY;
  latestInitialized=true;latestDay=channelDay(Date.now());
 }
 function renderGallery(){
