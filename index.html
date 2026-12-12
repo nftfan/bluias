@@ -171,12 +171,14 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .creator-name-row h1{font-size:21px;line-height:1.18;font-weight:850;letter-spacing:-.7px;margin:0;color:#fff}
 .creator-name-row .profile-online{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#bfb0c1;border:1px solid #473b48;border-radius:999px;padding:3px 7px;white-space:nowrap}
 .creator-name-row .profile-online.is-online{color:#87e8a9}
+.creator-name-row .profile-online.is-away{color:#f4d36a}.channel-presence.is-away .presence-dot{background:#f4c744;box-shadow:0 0 0 2px #f4c74422}
 .creator-subtitle{font-size:11px;color:#bdb0be}
 .creator-bio{margin:11px 0 10px;font-size:12px;line-height:1.5;color:#e5dbe5}
 .creator-socials{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
 .creator-socials a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #493948;border-radius:10px;background:#221b26;text-decoration:none;color:#eddfeb;font-size:11px;font-weight:650;transition:background .15s}
 .creator-socials a:focus-visible,.creator-socials a:hover{background:#3a2839;outline-offset:2px}
 .creator-socials svg,.social-icon{width:16px;height:16px;flex:none}
+.about-me-panel{padding:14px 10px 20px;width:100%;max-width:680px;margin-inline:auto;box-sizing:border-box}.about-me-panel h2{margin:0 0 8px;font-size:16px;color:#fff4fb}.about-me-panel .creator-bio{font-size:12px;line-height:1.6;margin:10px 0 15px}
 .social-x{font-size:18px;line-height:1;color:#e9e9ee}
 @media(min-width:600px){.creator-details{padding-inline:22px;padding-bottom:17px}.creator-avatar{width:103px;height:103px;margin-top:-53px}.creator-name-row h1{font-size:25px}.creator-bio{font-size:13px;max-width:640px}.profile-metrics{gap:20px}}
 @media(max-width:370px){.creator-details{padding-inline:10px}.creator-avatar{width:78px;height:78px;margin-top:-40px}.profile-metrics{gap:4px}.profile-metric{min-width:43px}.profile-metric span{font-size:8px}.creator-bio{font-size:11px}.cover-chip{font-size:9px;padding:5px 8px;bottom:10px;right:9px}}
@@ -260,7 +262,12 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><strong id="profile-today-total">–</strong><span>Today</span></div>
 </div>
 </div>
-<div class="creator-name-row"><div class="creator-heading"><div class="creator-name-and-status"><h1>Bluia Sisters</h1><span class="channel-presence profile-online" id="channel-presence"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Connecting…</span></span><button class="watch-videos-capsule" type="button" id="watch-videos" aria-label="Watch videos" aria-haspopup="dialog" aria-controls="videos-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>Videos</button></div></div><div class="creator-profile-actions"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button></div></div>
+<div class="creator-name-row"><div class="creator-heading"><div class="creator-name-and-status"><h1>Bluia Sisters</h1><span class="channel-presence profile-online is-away" id="channel-presence" role="status"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Away</span></span><button class="watch-videos-capsule" type="button" id="watch-videos" aria-label="Watch videos" aria-haspopup="dialog" aria-controls="videos-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>Videos</button></div></div><div class="creator-profile-actions"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button></div></div>
+
+</div>
+</section>
+
+<template id="about-me-template"><section class="about-me-panel" aria-label="About me"><h2>About me</h2>
 <div class="creator-subtitle">Photos, stories &amp; a closer look behind the scenes</div>
 <p class="creator-bio">Welcome to Bluia Sisters! Discover daily updates, new photo collections, and behind-the-scenes moments all in one place. Subscribe to explore the full gallery and join our Instagram Close Friends.</p>
 <div class="creator-socials">
@@ -269,9 +276,7 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <a href="https://www.instagram.com/vebluia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @vebluia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>@vebluia</span></a>
 <a href="https://www.instagram.com/bluia_dolls/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @bluia_dolls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>@bluia_dolls</span></a>
 </div>
-</div>
-</section>
-
+</section></template>
 <nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-latest">Latest</button></nav>
 <section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters channel posts and photo previews">
 <div class="preview-loading" id="preview-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Loading today’s posts…</span></div>
@@ -343,13 +348,17 @@ import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serv
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
 const presence=document.getElementById("channel-presence"),presenceText=document.getElementById("presence-text");
-onValue(ref(db,".info/connected"),snapshot=>{
- const online=snapshot.val()===true;
+let presenceReady=false,channelConnected=false;
+function renderPresence(){
+ const online=presenceReady&&channelConnected;
  presence.classList.toggle("is-online",online);
- presenceText.textContent=online?"Online":"Offline";
-},()=>{
- presence.classList.remove("is-online");presenceText.textContent="Offline";
-});
+ presence.classList.toggle("is-away",!online);
+ presenceText.textContent=online?"Online":"Away";
+}
+onValue(ref(db,".info/connected"),snapshot=>{
+ channelConnected=snapshot.val()===true;renderPresence();
+},()=>{channelConnected=false;renderPresence();});
+setTimeout(()=>{presenceReady=true;renderPresence();},2500);
 const feed=document.getElementById("feed"),empty=document.getElementById("empty"),modal=document.getElementById("subscribe-dialog"),loading=document.getElementById("today-loading");
 document.getElementById("subscribe").addEventListener("click",()=>modal.showModal());
 const previousDialog=document.getElementById("previous-posts-dialog");
@@ -436,6 +445,7 @@ const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.te
 );
 const videoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url);
 const previewTabs=document.getElementById("preview-tabs");
+const ABOUT_ME=Symbol("about-me");
 let veeGallery=new Map(),proGallery=new Map(),veeLoaded=false,proLoaded=false,activeGallery="latest";
 let veeToday=new Map(),proToday=new Map(),veeTodayLoaded=false,proTodayLoaded=false,latestInitialized=false,latestDay="";
 let previousPromptShown=false,lastLatestScrollTop=0,latestTouchStart=null;
@@ -601,7 +611,7 @@ function renderGallery(){
   groups.get(key).posts.push(post);
  }
  const entries=[...groups].sort((a,b)=>b[1].latest-a[1].latest||a[1].name.localeCompare(b[1].name));
- if(activeGallery!=="latest"&&!groups.has(activeGallery))activeGallery="latest";
+ if(activeGallery!=="latest"&&activeGallery!==ABOUT_ME&&!groups.has(activeGallery))activeGallery="latest";
  const buttons=document.createDocumentFragment();
  const latest=document.createElement("button");latest.type="button";latest.className="preview-tab";latest.setAttribute("role","tab");latest.setAttribute("aria-selected",String(activeGallery==="latest"));latest.textContent="Latest";addTabCount(latest,todaysPosts().filter(p=>p.url||p.videoUrl).length);
  latest.addEventListener("click",()=>{activeGallery="latest";latestInitialized=false;previousPromptShown=false;renderGallery();});buttons.append(latest);
@@ -611,7 +621,14 @@ function renderGallery(){
   tab.addEventListener("click",()=>{activeGallery=key;renderGallery();});
   buttons.append(tab);
  }
- previewTabs.replaceChildren(buttons);
+ const aboutTab=document.createElement("button");aboutTab.type="button";aboutTab.className="preview-tab";aboutTab.setAttribute("role","tab");aboutTab.setAttribute("aria-selected",String(activeGallery===ABOUT_ME));aboutTab.textContent="About me";
+ aboutTab.addEventListener("click",()=>{activeGallery=ABOUT_ME;renderGallery();});buttons.append(aboutTab);
+ const tabScroll=previewTabs.scrollLeft;
+ previewTabs.replaceChildren(buttons);previewTabs.scrollLeft=tabScroll;
+ if(activeGallery===ABOUT_ME){
+  feed.replaceChildren(document.getElementById("about-me-template").content.cloneNode(true));
+  feed.scrollTop=0;return;
+ }
  if(activeGallery==="latest"){renderLatest();return;}
  const chosen=groups.get(activeGallery)?.posts||[];
  const fragment=document.createDocumentFragment();
