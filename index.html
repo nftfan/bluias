@@ -129,9 +129,12 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .today-channel .today-bubble.text-only{border:0;background:linear-gradient(130deg,#923c89,#bd4682);padding:10px 12px;border-radius:14px 14px 14px 4px}
 .today-channel .today-bubble p{margin:0;padding:7px 10px;color:#fff;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
 .today-channel .today-bubble.text-only p{padding:0}
-.today-channel .today-bubble img{display:block;width:auto;height:auto;max-width:min(32.5vw,130px);max-height:170px;object-fit:contain}
-.today-channel .today-bubble video{display:block;max-width:min(65vw,260px);max-height:340px;background:transparent}
-.today-channel .today-photo{display:block;padding:0;border:0;background:transparent;cursor:zoom-in}
+.today-channel .today-bubble img{display:block;width:auto;height:auto;max-width:min(23vw,85px);max-height:110px;object-fit:contain}
+.today-channel .today-bubble video{display:block;width:min(28vw,105px);height:auto;max-height:110px;object-fit:contain;background:#171419;pointer-events:none}
+.today-channel .today-photo{position:relative;display:block;padding:0;border:0;background:transparent;cursor:pointer}
+.today-channel .today-photo:focus-visible{outline:2px solid #ff8fa9;outline-offset:-2px}
+.today-channel .today-media-lock{position:absolute;right:4px;bottom:4px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#171419cc;color:#fff;pointer-events:none}
+.today-channel .today-media-lock svg{width:11px;height:11px;display:block}
 .today-channel .today-time{padding-left:4px;color:#ad9bac;font-size:9px}
 .today-channel .today-label{align-self:center;color:#ddc6d9;border:1px solid #69466c;border-radius:18px;padding:4px 11px;font-size:10px;margin-bottom:3px}
 .previous-posts-prompt{width:100%;display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid #855b80;border-radius:12px;background:linear-gradient(110deg,#3b2641,#281b31);color:#ffe5f2;text-align:left;cursor:pointer}
@@ -539,16 +542,20 @@ function todaysPosts(){
  return [...veeToday.values(),...proToday.values()].filter(item=>item.time&&channelDay(item.time)===today)
  .sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
 }
+function latestMediaButton(media,label){
+ const button=document.createElement("button");button.className="today-photo";button.type="button";button.setAttribute("aria-label",label+" — subscribe to unlock");
+ const lock=document.createElement("span");lock.className="today-media-lock";lock.setAttribute("aria-hidden","true");lock.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+ button.append(media,lock);button.addEventListener("click",()=>modal.showModal());return button;
+}
 function todayPost(item){
  const article=document.createElement("article");article.className="today-post";
  const bubble=document.createElement("div");bubble.className="today-bubble"+(!item.url&&!item.videoUrl?" text-only":"");
  if(item.url){
-  const button=document.createElement("button");button.className="today-photo";button.type="button";button.setAttribute("aria-label","View photo");
   const img=document.createElement("img");img.src=item.url;img.alt=item.tag?item.tag+" photo":"Channel photo";img.loading="lazy";img.decoding="async";
-  button.append(img);button.addEventListener("click",()=>{fullPhoto.src=item.url;photoDialog.showModal();});bubble.append(button);
+  bubble.append(latestMediaButton(img,"View photo"));
  }
  if(item.videoUrl){
-  const video=document.createElement("video");video.controls=true;video.preload="none";video.playsInline=true;video.src=item.videoUrl;bubble.append(video);
+  const video=document.createElement("video");video.preload="metadata";video.muted=true;video.playsInline=true;video.disablePictureInPicture=true;video.setAttribute("aria-hidden","true");video.src=item.videoUrl+(item.videoUrl.includes("#")?"":"#t=0.1");bubble.append(latestMediaButton(video,"Watch video"));
  }
  if(item.text){const p=document.createElement("p");p.textContent=item.text;bubble.append(p);}
  const stamp=document.createElement("time");stamp.className="today-time";stamp.dateTime=new Date(item.time).toISOString();
