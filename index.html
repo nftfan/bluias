@@ -149,14 +149,12 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .creator-navbar .subscribe{min-height:32px;padding:7px 10px;border-radius:16px;border:1px solid #9a526e;background:#2c1e28;color:#ffc2dc;font-size:11px;font-weight:780;box-shadow:none}
 .creator-navbar .subscribe svg{width:14px;height:14px}
 .creator-profile{flex:none;background:#171419;border-bottom:1px solid #393039}
-.creator-cover{position:relative;width:100%;aspect-ratio:16/9;height:auto;overflow:hidden;background:linear-gradient(130deg,#402c40,#9f4472 55%,#271e30);border-radius:0 0 17px 17px}
-.creator-cover>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
-.cover-overlay{position:absolute;inset:30% 0 0;pointer-events:none;background:linear-gradient(0deg,#160f18b5,transparent 75%)}
+.creator-cover{position:relative;width:100%;aspect-ratio:16/9;height:auto;overflow:hidden;background:#171419;border-radius:0}
+.creator-cover>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
+.cover-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 55%,rgba(23,20,25,.16) 68%,rgba(23,20,25,.62) 84%,#171419 100%)}
 .cover-chip{position:absolute;right:13px;bottom:15px;display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:#fdf1fa;box-shadow:0 3px 14px #0005;color:#281326;padding:6px 10px;font-weight:850;font-size:10px;letter-spacing:.1px}
 .cover-chip span{color:#cb397d}
 .creator-details{padding:0 15px 13px}
-.creator-feature-photo{margin:14px 0 0;border-radius:18px;overflow:hidden}
-.creator-feature-photo img{display:block;width:100%;height:auto;border-radius:18px}
 .creator-overlap{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-height:46px}
 .creator-avatar{position:relative;z-index:1;flex:none;width:92px;height:92px;margin-top:-49px;padding:4px;border-radius:50%;background:#151015;border:2px solid #3a2f3e;box-shadow:0 4px 17px #0007}
 .creator-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%}
@@ -192,7 +190,6 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .payment-back:focus-visible{outline:2px solid #e48cba;outline-offset:3px}
 
 /* Profile actions: no separate title bar, slim presence + Subscribe side by side. */
-.creator-cover{border-radius:0 0 17px 17px}
 .creator-name-row{gap:7px;justify-content:space-between;align-items:center}
 .creator-name-row h1{flex:1;min-width:0;font-size:clamp(16px,5vw,21px);white-space:nowrap;letter-spacing:-.6px}
 .creator-profile-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:none}
@@ -269,7 +266,6 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <a href="https://www.instagram.com/vebluia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @vebluia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>@vebluia</span></a>
 <a href="https://www.instagram.com/bluia_dolls/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @bluia_dolls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>@bluia_dolls</span></a>
 </div>
-<div class="creator-feature-photo"><img src="https://huggingface.co/buckets/Bluia/see/resolve/IMG_4625.jpeg?download=true" alt="Bluia Sisters full featured photo" loading="lazy" decoding="async"></div>
 </div>
 </section>
 
