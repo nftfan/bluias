@@ -113,6 +113,9 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .preview-tile{position:relative;display:grid;place-items:center;min-width:0;width:100%;aspect-ratio:3/4;border:2px solid #785577;border-radius:12px;background:#241a2b;overflow:hidden;padding:0;cursor:zoom-in}
 .preview-tile img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(11px);transform:scale(1.13);pointer-events:none}
 .preview-grid .preview-tile{border-width:1px;border-radius:8px;cursor:pointer;background:#241a2b}
+.models-grid{gap:2px}
+.models-grid .preview-tile{aspect-ratio:1/1;border:0;border-radius:0}
+.models-grid .preview-tile img{filter:none;transform:none;width:100%;height:100%;object-fit:cover}
 .preview-grid .preview-tile:focus-visible{outline:2px solid #e48cba;outline-offset:2px}
 .preview-loading{margin:auto;align-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;color:#d4bad1}
 .preview-empty{text-align:center;color:#cbb9c9;padding:24px 12px;font-size:12px}
@@ -278,7 +281,7 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <a href="https://t.me/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Telegram @vbluia"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color:#36a9e3"><path d="M21.8 3.2 2.9 10.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 11.2-7.1c.5-.3 1-.1.6.3l-9.1 8.3-.4 4.8c.6 0 .8-.3 1.1-.6l2.3-2.2 4.8 3.5c.9.5 1.5.3 1.7-.8l3.1-15.1c.3-1.3-.5-1.8-1-1.4z"/></svg><span>Telegram @vbluia</span></a>
 </div>
 </section></template>
-<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-latest">Latest</button></nav>
+<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-latest">Latest</button></nav>
 <section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters channel posts and photo previews">
 <div class="preview-loading" id="preview-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Loading today’s posts…</span></div>
 </section>
@@ -447,6 +450,7 @@ const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.te
 const videoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url);
 const previewTabs=document.getElementById("preview-tabs");
 const ABOUT_ME=Symbol("about-me");
+const MODELS="models";
 let veeGallery=new Map(),proGallery=new Map(),veeLoaded=false,proLoaded=false,activeGallery="latest";
 let veeToday=new Map(),proToday=new Map(),veeTodayLoaded=false,proTodayLoaded=false,latestInitialized=false,latestDay="";
 let previousPromptShown=false,lastLatestScrollTop=0,latestTouchStart=null;
@@ -491,6 +495,7 @@ function normalizeTag(value){return typeof value==="string"?value.trim().replace
 function channelDay(value){
  return new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value));
 }
+function isModelTag(tag){return /^models?(?: photos?)?$/i.test(normalizeTag(tag));}
 function updateProfileStats(){
  const pics=currentPictures(),tags=new Set(pics.map(p=>normalizeTag(p.tag).toLocaleLowerCase()).filter(Boolean));
  const today=todaysPosts();
@@ -509,7 +514,7 @@ function addTabCount(tab,count){
  tab.append(badge);
 }
 function refreshLatestCount(){
- const badge=previewTabs.querySelector(".preview-tab:first-child .tab-media-count");
+ const badge=previewTabs.querySelector("#preview-latest .tab-media-count");
  if(!badge)return;
  const count=todaysPosts().filter(p=>p.url||p.videoUrl).length;
  badge.textContent=String(count);
@@ -551,6 +556,8 @@ function makeSubscribeCard(){
 function todaysPosts(){
  const today=channelDay(Date.now());
  return [...veeToday.values(),...proToday.values()].filter(item=>item.time&&channelDay(item.time)===today)
+ .map(item=>item.url&&isModelTag(item.tag)?{...item,url:null}:item)
+ .filter(item=>item.url||item.videoUrl||item.text)
  .sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
 }
 function latestMediaButton(media,label){
@@ -606,17 +613,20 @@ function renderGallery(){
  updateProfileStats();
  const groups=new Map();
  for(const post of pictures){
-  const tag=normalizeTag(post.tag),key=tag.toLocaleLowerCase();
+  const tag=normalizeTag(post.tag),key=isModelTag(tag)?MODELS:tag.toLocaleLowerCase();
   if(!tag)continue;
-  if(!groups.has(key))groups.set(key,{name:tag,posts:[],latest:post.time});
+  if(!groups.has(key))groups.set(key,{name:key===MODELS?"Models":tag,posts:[],latest:post.time});
   groups.get(key).posts.push(post);
  }
  const entries=[...groups].sort((a,b)=>b[1].latest-a[1].latest||a[1].name.localeCompare(b[1].name));
- if(activeGallery!=="latest"&&activeGallery!==ABOUT_ME&&!groups.has(activeGallery))activeGallery="latest";
+ if(activeGallery!=="latest"&&activeGallery!==ABOUT_ME&&activeGallery!==MODELS&&!groups.has(activeGallery))activeGallery="latest";
  const buttons=document.createDocumentFragment();
- const latest=document.createElement("button");latest.type="button";latest.className="preview-tab";latest.setAttribute("role","tab");latest.setAttribute("aria-selected",String(activeGallery==="latest"));latest.textContent="Latest";addTabCount(latest,todaysPosts().filter(p=>p.url||p.videoUrl).length);
+ const models=document.createElement("button");models.id="preview-models";models.type="button";models.className="preview-tab";models.setAttribute("role","tab");models.setAttribute("aria-selected",String(activeGallery===MODELS));models.textContent="Models";addTabCount(models,groups.get(MODELS)?.posts.length||0);
+ models.addEventListener("click",()=>{activeGallery=MODELS;renderGallery();});buttons.append(models);
+ const latest=document.createElement("button");latest.id="preview-latest";latest.type="button";latest.className="preview-tab";latest.setAttribute("role","tab");latest.setAttribute("aria-selected",String(activeGallery==="latest"));latest.textContent="Latest";addTabCount(latest,todaysPosts().filter(p=>p.url||p.videoUrl).length);
  latest.addEventListener("click",()=>{activeGallery="latest";latestInitialized=false;previousPromptShown=false;renderGallery();});buttons.append(latest);
  for(const [key,group] of entries){
+  if(key===MODELS)continue;
   const tab=document.createElement("button");tab.type="button";tab.className="preview-tab";tab.setAttribute("role","tab");tab.setAttribute("aria-selected",String(activeGallery===key));const crown=document.createElement("span");crown.className="tab-crown";crown.setAttribute("aria-hidden","true");crown.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg>';
   const name=document.createElement("span");name.textContent=group.name;tab.append(crown,name);addTabCount(tab,group.posts.length);
   tab.addEventListener("click",()=>{activeGallery=key;renderGallery();});
@@ -634,9 +644,13 @@ function renderGallery(){
  const chosen=groups.get(activeGallery)?.posts||[];
  const fragment=document.createDocumentFragment();
  if(chosen.length){
-  const row=document.createElement("div");row.className="preview-grid";
-  const visible=chosen.slice(0,6),clearIndex=chooseClearPhoto(activeGallery,chosen);
-  visible.forEach((item,index)=>row.append(makePreviewTile(item,index===clearIndex)));
+  const row=document.createElement("div");row.className="preview-grid"+(activeGallery===MODELS?" models-grid":"");
+  if(activeGallery===MODELS){
+   chosen.forEach(item=>row.append(makePreviewTile(item,true)));
+  }else{
+   const visible=chosen.slice(0,6),clearIndex=chooseClearPhoto(activeGallery,chosen);
+   visible.forEach((item,index)=>row.append(makePreviewTile(item,index===clearIndex)));
+  }
   fragment.append(row);
  }else{
   const empty=document.createElement("p");empty.className="preview-empty";empty.textContent="No photos in this section yet.";fragment.append(empty);
