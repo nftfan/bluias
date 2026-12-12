@@ -218,10 +218,10 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 
 /* Refined current-day feed and distinct video/previous-post popups. */
 .creator-heading{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;flex:1}
-.creator-name-and-status{display:flex;align-items:center;flex-wrap:wrap;column-gap:6px;row-gap:5px;max-width:100%;min-width:0}
+.creator-name-and-status{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;width:100%;min-width:0}
 .creator-name-and-status h1{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .creator-name-and-status .profile-online{flex:none}
-.watch-videos-capsule{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:24px;padding:3px 9px;border:1px solid #8a445f;border-radius:999px;background:#351d2c;color:#ffdce9;font-size:10px;font-weight:750;line-height:1;white-space:nowrap}
+.watch-videos-capsule{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:4px;min-height:24px;padding:3px 7px;border:1px solid #8a445f;border-radius:999px;background:#351d2c;color:#ffdce9;font-size:10px;font-weight:750;line-height:1;white-space:nowrap}
 .watch-videos-capsule svg{width:13px;height:13px;color:#ff6e87}
 .watch-videos-capsule:focus-visible{outline:2px solid #ff8fa9;outline-offset:3px}
 .archive-dialog-icon{width:43px;height:43px;display:grid;place-items:center;margin-bottom:12px;border:1px solid #885e9c;border-radius:13px;background:#392844;font-size:25px}
@@ -231,13 +231,13 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .video-preview-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #9a5167;border-radius:14px;background:#1a1420;margin:13px 0 14px}
 .video-preview-frame video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;background:#1a1420}
 .video-preview-frame video[hidden]{display:none}
-.video-preview-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:15px;text-align:center;background:linear-gradient(0deg,#09070bc7,transparent 95%);color:#fff;font-size:13px;pointer-events:none}
+.video-preview-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px;padding:12px;text-align:center;background:linear-gradient(0deg,#09070bc7,transparent 45%);color:#fff;font-size:13px;pointer-events:none}
 .video-preview-play{display:grid;place-items:center;width:45px;height:45px;border:2px solid #ff829c;border-radius:50%;background:#a93055c9;box-shadow:0 0 14px #f044594d;font-size:17px}
 .video-empty{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(120deg,#3b203a,#241721);color:#e2c9dc;padding:30px;text-align:center;font-size:12px}
 .video-empty[hidden]{display:none}
 .video-membership-message{margin-bottom:13px!important;font-weight:600;color:#ffe1ed!important}
 .videos-dialog .pay{background:linear-gradient(110deg,#d62d53,#ef4e76)}
-@media(max-width:390px){.creator-name-and-status{gap:4px}.creator-name-and-status h1{font-size:15px}.watch-videos-capsule{font-size:9px;padding:3px 7px}.creator-profile-actions .subscribe{font-size:9px}}
+@media(max-width:390px){.creator-name-and-status{gap:3px}.creator-name-and-status h1{font-size:13px}.watch-videos-capsule{font-size:8px;padding:3px 5px;gap:3px}.watch-videos-capsule svg{width:11px;height:11px}.creator-profile-actions .subscribe{font-size:9px}}
 </style></head>
 <body><main class="app">
 
@@ -256,7 +256,7 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><strong id="profile-today-total">–</strong><span>Today</span></div>
 </div>
 </div>
-<div class="creator-name-row"><div class="creator-heading"><div class="creator-name-and-status"><h1>Bluia Sisters</h1><span class="channel-presence profile-online" id="channel-presence"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Connecting…</span></span><button class="watch-videos-capsule" type="button" id="watch-videos" aria-haspopup="dialog" aria-controls="videos-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>Watch Videos</button></div></div><div class="creator-profile-actions"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button></div></div>
+<div class="creator-name-row"><div class="creator-heading"><div class="creator-name-and-status"><h1>Bluia Sisters</h1><span class="channel-presence profile-online" id="channel-presence"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Connecting…</span></span><button class="watch-videos-capsule" type="button" id="watch-videos" aria-label="Watch videos" aria-haspopup="dialog" aria-controls="videos-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>Videos</button></div></div><div class="creator-profile-actions"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button></div></div>
 <div class="creator-subtitle">Photos, stories &amp; a closer look behind the scenes</div>
 <p class="creator-bio">Welcome to Bluia Sisters! Discover daily updates, new photo collections, and behind-the-scenes moments all in one place. Subscribe to explore the full gallery and join our Instagram Close Friends.</p>
 <div class="creator-socials">
@@ -324,8 +324,8 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <button type="button" class="dialog-close" id="videos-dialog-close" aria-label="Close">×</button>
 <h2 id="videos-dialog-heading">Watch Bluia Sisters Videos</h2>
 <div class="video-preview-frame" id="video-preview-frame">
-<video id="video-preview" preload="metadata" muted playsinline disablepictureinpicture aria-hidden="true"></video>
-<div class="video-preview-overlay"><span class="video-preview-play" aria-hidden="true">▶</span><strong>Members-only videos</strong></div>
+<video id="video-preview" src="https://huggingface.co/buckets/Bluia/b1/resolve/_users_35d22728-f5cf-4697-8bb1-414b12fdb8ea_generated_c77f7c0d-8a69-4731-ab10-cf5ac5a494fa_generated_video.mp4?download=true" preload="none" muted playsinline loop disablepictureinpicture aria-hidden="true"></video>
+<div class="video-preview-overlay"><strong>Members-only videos</strong></div>
 <div class="video-empty" id="video-empty" hidden>Video preview isn't available yet.</div>
 </div>
 <p class="video-membership-message">Become a member to watch videos and enjoy the full Bluia Sisters gallery.</p>
@@ -351,17 +351,13 @@ document.getElementById("subscribe").addEventListener("click",()=>modal.showModa
 const previousDialog=document.getElementById("previous-posts-dialog");
 const videosDialog=document.getElementById("videos-dialog");
 const previewVideo=document.getElementById("video-preview"),previewEmpty=document.getElementById("video-empty");
-const videoSources={vee:new Map(),pro:new Map()};
-function videoIsUsable(url){return typeof url==="string"&&/^https:\/\//.test(url)&&/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url)&&url.length<2048;}
-function updateVideoPreview(){
- const videos=[...videoSources.vee.values(),...videoSources.pro.values()].sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
- const next=videos[0]?.url||"";
- previewEmpty.hidden=!!next;
- previewVideo.hidden=!next;
- if(next&&previewVideo.getAttribute("src")!==next){previewVideo.pause();previewVideo.src=next;previewVideo.load();}
- else if(!next){previewVideo.pause();previewVideo.removeAttribute("src");previewVideo.load();}
-}
-document.getElementById("watch-videos").addEventListener("click",()=>{updateVideoPreview();videosDialog.showModal();});
+previewVideo.addEventListener("error",()=>{previewVideo.hidden=true;previewEmpty.hidden=false;});
+previewVideo.addEventListener("loadeddata",()=>{previewVideo.hidden=false;previewEmpty.hidden=true;});
+document.getElementById("watch-videos").addEventListener("click",()=>{
+ videosDialog.showModal();
+ previewVideo.muted=true;
+ previewVideo.play().catch(()=>{});
+});
 document.getElementById("videos-dialog-close").addEventListener("click",()=>videosDialog.close());
 videosDialog.addEventListener("close",()=>previewVideo.pause());
 videosDialog.addEventListener("click",event=>{if(event.target===videosDialog)videosDialog.close();});
@@ -624,18 +620,15 @@ function renderGallery(){
  feed.scrollTop=0;
 }
 function receiveGallery(kind,snapshot){
- const next=new Map(),videos=new Map();
+ const next=new Map();
  snapshot.forEach(child=>{
   const val=child.val();if(!val||typeof val!=="object")return;
   const time=typeof val.createdAt==="number"?val.createdAt:0;
-  if(videoIsUsable(val.videoUrl))videos.set(child.key,{key:kind+"-"+child.key,url:val.videoUrl,time});
   const url=val.photoUrl||val.imageUrl;
   if(!photoIsValid(url))return;
   next.set(child.key,{key:kind+"-"+child.key,url,tag:normalizeTag(val.photoTag),time:typeof val.createdAt==="number"?val.createdAt:0});
  });
  if(kind==="vee"){veeGallery=next;veeLoaded=true;}else{proGallery=next;proLoaded=true;}
- videoSources[kind]=videos;
- updateVideoPreview();
  renderGallery();
 }
 function receiveToday(kind,snapshot){
