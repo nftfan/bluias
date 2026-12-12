@@ -661,12 +661,18 @@ function renderGallery(){
 }
 function receiveGallery(kind,snapshot){
  const next=new Map();
+ // Keep every Models photo, but retain the existing 300-record window for other galleries.
+ const recentStart=Math.max(0,snapshot.size-300);
+ let index=0;
  snapshot.forEach(child=>{
+  const isRecent=index++>=recentStart;
   const val=child.val();if(!val||typeof val!=="object")return;
+  const tag=normalizeTag(val.photoTag);
+  if(!isRecent&&!isModelTag(tag))return;
   const time=typeof val.createdAt==="number"?val.createdAt:0;
   const url=val.photoUrl||val.imageUrl;
   if(!photoIsValid(url))return;
-  next.set(child.key,{key:kind+"-"+child.key,url,tag:normalizeTag(val.photoTag),time:typeof val.createdAt==="number"?val.createdAt:0});
+  next.set(child.key,{key:kind+"-"+child.key,url,tag,time});
  });
  if(kind==="vee"){veeGallery=next;veeLoaded=true;}else{proGallery=next;proLoaded=true;}
  renderGallery();
@@ -686,8 +692,18 @@ function receiveToday(kind,snapshot){
  if(kind==="vee"){veeToday=next;veeTodayLoaded=true;}else{proToday=next;proTodayLoaded=true;}
  renderLatest();refreshLatestCount();updateProfileStats();
 }
-onValue(query(ref(db,"veeChatMessages"),limitToLast(300)),snap=>receiveGallery("vee",snap),()=>{veeLoaded=true;renderGallery();});
-onValue(query(ref(db,"proChannelMedia"),limitToLast(300)),snap=>receiveGallery("pro",snap),()=>{proLoaded=true;renderGallery();});
+function subscribeGallery(kind,path){
+ const source=ref(db,path);
+ onValue(source,snap=>receiveGallery(kind,snap),()=>{
+  // If database rules disallow a full read, retain the previous limited gallery.
+  onValue(query(source,limitToLast(300)),snap=>receiveGallery(kind,snap),()=>{
+   if(kind==="vee")veeLoaded=true;else proLoaded=true;
+   renderGallery();
+  });
+ });
+}
+subscribeGallery("vee","veeChatMessages");
+subscribeGallery("pro","proChannelMedia");
 // Separate time-based subscriptions ensure every post from today is displayed.
 const todayQueryTime=Date.now()-48*60*60*1000;
 onValue(query(ref(db,"veeChatMessages"),orderByChild("createdAt"),startAt(todayQueryTime)),snap=>receiveToday("vee",snap),()=>{veeTodayLoaded=true;renderLatest();});
