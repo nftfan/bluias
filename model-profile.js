@@ -31,7 +31,7 @@ avatar.addEventListener("click",openStory);
 document.getElementById("close").addEventListener("click",()=>viewer.close());
 viewer.addEventListener("click",e=>{if(e.target===viewer)viewer.close();});
 viewer.addEventListener("close",()=>fullPhoto.removeAttribute("src"));
-function lockIcon(){const lock=document.createElement("span");lock.className="lock-symbol";lock.setAttribute("aria-hidden","true");lock.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';return lock;}
+function lockIcon(){const crown=document.createElement("span");crown.className="lock-symbol";crown.setAttribute("aria-hidden","true");crown.textContent="♛";return crown;}
 function lockedTile(post){
  const b=document.createElement("button");b.type="button";b.className="preview-tile locked-tile";b.setAttribute("aria-label","View "+name+" photo — subscribe");
  const img=document.createElement("img");img.src=post.url;img.alt=name+" photo";img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>{img.hidden=true;b.setAttribute("aria-label","Photo unavailable — subscribe");});
