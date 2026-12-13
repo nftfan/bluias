@@ -8,70 +8,59 @@
 <link rel="canonical" href="https://www.bluias.com/mira-bluia/">
 <title>Mira Bluia | Bluia Sisters</title>
 <style>
-:root{color-scheme:light;--blue:#1261d6;--deep:#12366d;--ink:#172b49;--muted:#60748e;--line:#dce7f5;--pale:#eff6ff;--white:#fff}
-*{box-sizing:border-box}html{min-height:100%}body{margin:0;background:#f0f6ff;color:var(--ink);font:13px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:var(--blue)}[hidden]{display:none!important}
-.app{min-height:100dvh;max-width:780px;margin:auto;background:#fff;border-inline:1px solid var(--line);display:flex;flex-direction:column}
-.creator-profile{background:#fff;border-bottom:1px solid var(--line)}
-.creator-cover{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#dbeaff}
-.creator-cover>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.cover-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 58%,#ffffff38 76%,#fff 100%)}
-.back{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;background:#ffffffed;border:1px solid #dce7f5;border-radius:20px;text-decoration:none;font-size:11px;font-weight:750;color:var(--deep);box-shadow:0 2px 10px #12366d20}
-.creator-details{padding:0 15px 14px}
-.creator-overlap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;min-height:48px}
-.creator-avatar{position:relative;z-index:1;flex:none;width:92px;height:92px;margin-top:-49px;padding:4px;border-radius:50%;border:0;background:linear-gradient(135deg,#83c8ff,#1261d6);box-shadow:0 4px 16px #1261d628;overflow:hidden}
-.creator-avatar:disabled{cursor:default}.creator-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;border:3px solid white}
-.avatar-placeholder{display:grid;place-items:center;width:100%;height:100%;border:3px solid white;border-radius:50%;background:#e5f1ff;color:#1261d6;font-size:26px;font-weight:800}
-.creator-name-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0 4px}
-h1{font-size:clamp(21px,5vw,26px);font-weight:850;line-height:1.2;letter-spacing:-.7px;margin:0;color:var(--deep)}
-.creator-subtitle{color:var(--muted);font-size:12px;margin:2px 0 0}
-.profile-action{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 12px;border:1px solid #b9d5fa;border-radius:999px;background:var(--pale);color:var(--blue);font-size:11px;font-weight:750;text-decoration:none;white-space:nowrap}
-.feed{flex:1;padding:4px 4px 18px;min-height:180px}
-.preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.preview-tile{padding:0;border:1px solid var(--line);border-radius:8px;background:var(--pale);aspect-ratio:1/1;overflow:hidden}
-.preview-tile img{display:block;width:100%;height:100%;object-fit:cover}
-.state{padding:20px 10px;text-align:center;color:var(--muted)}
-footer{padding:7px 10px;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:10px}
+:root{color-scheme:light;--blue:#1261d6;--ink:#172b49;--muted:#758196;--line:#edf0f4;--white:#fff}
+*{box-sizing:border-box}
+html{min-height:100%;background:#fff}
+body{margin:0;color:var(--ink);background:#fff;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:var(--blue)}[hidden]{display:none!important}
+.app{width:100%;max-width:560px;min-height:100dvh;margin:0 auto;background:#fff}
+.creator-profile{background:#fff}
+.creator-cover{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#f7f8fa}
+.creator-cover>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.back{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#183353;text-decoration:none;box-shadow:0 1px 5px #00000014}
+.back svg{width:19px;height:19px}
+.creator-details{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px 12px;min-height:70px}
+.creator-avatar{position:relative;flex:0 0 64px;width:64px;height:64px;margin-top:-30px;padding:3px;border:0;border-radius:50%;background:#dce7f5;box-shadow:0 0 0 3px #fff;overflow:hidden}
+.creator-avatar:disabled{cursor:default}
+.creator-avatar img{display:block;width:100%;height:100%;border:2px solid #fff;border-radius:50%;object-fit:cover}
+.avatar-placeholder{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#eef4fc;color:var(--blue);font-size:20px;font-weight:700}
+.creator-avatar.has-story{background:#ed3754;box-shadow:0 0 0 3px #fff,0 0 9px #ed37544d}
+.creator-name-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0}
+h1{font-size:clamp(17px,4.7vw,23px);line-height:1.15;letter-spacing:-.55px;font-weight:760;color:#1255b0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-action.subscribe{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:33px;padding:6px 12px;border:1px solid #ee3654;border-radius:999px;background:#fff;color:#c91d3c;white-space:nowrap;font-size:12px;font-weight:750;box-shadow:0 0 8px #f044594d;animation:subscribe-glow 2.8s ease-in-out infinite}
+@keyframes subscribe-glow{0%,100%{box-shadow:0 0 4px #f0445933}50%{box-shadow:0 0 10px #f0445977}}
+.feed{padding:0 0 env(safe-area-inset-bottom,0px)}
+.preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.preview-tile{position:relative;display:block;width:100%;min-width:0;aspect-ratio:3/4;padding:0;overflow:hidden;border:0;border-radius:0;background:#f2f4f7}
+.preview-tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;filter:none}
+.lock-symbol{position:absolute;right:5px;bottom:5px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#0007;color:#fff}
+.lock-symbol svg{width:12px;height:12px}
+.state{margin:0;padding:24px 12px;text-align:center;color:var(--muted);font-size:12px}
 dialog{inset:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;padding:48px 10px 12px;margin:0;border:0;background:#081b35}
 dialog::backdrop{background:#081b35}dialog img{width:100%;height:100%;object-fit:contain}
-.close{position:absolute;right:13px;top:10px;width:34px;height:34px;border:0;border-radius:50%;font-size:22px;background:#fff;color:var(--deep)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-@media(min-width:600px){.creator-details{padding:0 22px 18px}.creator-avatar{width:103px;height:103px;margin-top:-53px}.feed{padding:5px 5px 20px}}
-
-.creator-cover>img{object-position:center 35%}
-.profile-action.subscribe{color:#d81939;background:#fff6f7;border:1px solid #ec3452;box-shadow:0 0 5px #f044594d,0 0 12px #f0445940;animation:subscribe-glow 2.5s ease-in-out infinite}
-@keyframes subscribe-glow{0%,100%{box-shadow:0 0 4px #f044593b,0 0 10px #f044593b}50%{box-shadow:0 0 9px #f04459b3,0 0 19px #f0445977}}
-.preview-grid{gap:4px}.preview-tile{position:relative;aspect-ratio:3/4;border-radius:4px;border:0}
-.locked-tile{display:grid;place-items:center;background:linear-gradient(145deg,#c5dafa,#edf4ff)}
-.locked-tile img{position:absolute;inset:0;filter:none;transform:none;opacity:1}
-.lock-symbol{position:absolute;right:6px;bottom:6px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#102e58b3;color:white;box-shadow:0 2px 8px #112c5430}
-.lock-symbol svg{width:14px;height:14px}
-#subscribe-dialog{inset:auto;width:min(400px,calc(100% - 28px));height:auto;max-height:90dvh;margin:auto;padding:23px;border:1px solid #cbdcf5;border-radius:18px;background:white;color:var(--ink);box-shadow:0 14px 60px #102e5840}
+.close{position:absolute;right:13px;top:10px;width:34px;height:34px;border:0;border-radius:50%;font-size:22px;background:#fff;color:var(--ink)}
+#subscribe-dialog{inset:auto;width:min(390px,calc(100% - 32px));height:auto;max-height:90dvh;margin:auto;padding:26px 22px 18px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 12px 45px #0002}
 #subscribe-dialog::backdrop{background:#10233c99;backdrop-filter:blur(4px)}
-#subscribe-dialog h2{margin:6px 0 10px;color:var(--deep);font-size:22px}
-#subscribe-dialog p{color:var(--muted)}
-#subscribe-dialog .close{background:var(--pale)}
-.checkout{display:block;text-align:center;padding:12px;background:var(--blue);color:white;font-weight:800;border-radius:9px;text-decoration:none}
+#subscribe-dialog h2{margin:4px 34px 12px 0;color:var(--ink);font-size:22px;letter-spacing:-.5px}
+#subscribe-dialog p{color:#64748b;font-size:13px}
+#subscribe-dialog .close{background:#f3f5f8}
+.checkout{display:block;text-align:center;padding:12px;background:var(--blue);color:white;font-weight:750;border-radius:10px;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+@media(min-width:480px){.creator-details{padding:12px 16px 14px;gap:13px}.creator-avatar{width:76px;height:76px;flex-basis:76px;margin-top:-34px}.profile-action.subscribe{padding:8px 15px}}
+@media(max-width:340px){.creator-details{gap:7px;padding-inline:8px}.creator-avatar{width:54px;height:54px;flex-basis:54px}.profile-action.subscribe{font-size:11px;padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){.profile-action.subscribe{animation:none}}
-
-.creator-avatar.has-story{background:conic-gradient(#ef334f,#ff8098,#e42c4a,#ef334f);box-shadow:0 0 8px #f0445960,0 0 16px #f0445938;animation:subscribe-glow 2.5s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.creator-avatar.has-story{animation:none}}
 </style>
 </head>
 <body>
 <main class="app" data-model-name="Mira Bluia" data-model-tag="Mira" data-model-index="0" data-model-cutoff="2026-12-13T06:07:59.999Z">
 <section class="creator-profile" aria-label="Mira Bluia profile">
-<div class="creator-cover"><img id="cover-img" alt="Mira Bluia cover photo" hidden><div class="cover-overlay"></div><a class="back" href="/" aria-label="Back to homepage">‹ Back</a></div>
+<div class="creator-cover"><img id="cover-img" alt="Mira Bluia cover photo" hidden><a class="back" href="/" aria-label="Back to homepage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a></div>
 <div class="creator-details">
-<div class="creator-overlap">
 <button class="creator-avatar" id="avatar" type="button" aria-label="View Mira Bluia latest story" disabled><span class="avatar-placeholder" id="placeholder" aria-hidden="true">MB</span><img id="avatar-img" alt="Mira Bluia" hidden></button>
-
-</div>
-<div class="creator-name-row"><h1>Mira Bluia</h1><button class="profile-action subscribe" type="button" id="subscribe">♛ Subscribe · $5/mo</button></div>
-<p class="creator-subtitle">@mira-bluia</p>
+<div class="creator-name-row"><h1>Mira Bluia</h1><button class="profile-action subscribe" type="button" id="subscribe">Subscribe · $5/mo</button></div>
 </div>
 </section>
 <section id="feed" class="feed" aria-label="Latest photos"><p class="state" role="status">Loading latest photos…</p></section>
-<footer>© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
 <dialog id="viewer" aria-label="Mira Bluia photo"><button class="close" type="button" id="close" aria-label="Close photo">×</button><img id="full-photo" alt="Mira Bluia"></dialog>
 <dialog id="subscribe-dialog" aria-labelledby="subscribe-title"><button class="close" type="button" id="subscribe-close" aria-label="Close subscription">×</button><h2 id="subscribe-title">Unlock the gallery</h2><p>Subscribe to Bluia Sisters for access to the full shared gallery and future updates.</p><p><strong>$5 / month</strong> · Recurring subscription. Access details are sent to your checkout email after payment verification.</p><a class="checkout" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Continue to Stripe · $5/month</a><p>Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p></dialog>
