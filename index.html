@@ -116,6 +116,10 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .models-grid{gap:2px}
 .models-grid .preview-tile{aspect-ratio:1/1;border:0;border-radius:0}
 .models-grid .preview-tile img{filter:none;transform:none;width:100%;height:100%;object-fit:cover}
+.models-grid .model-profile-link{display:block;position:relative;text-decoration:none;cursor:pointer}
+.models-grid .model-profile-name{position:absolute;left:0;right:0;bottom:0;padding:5px 3px;background:linear-gradient(transparent,#08254ee8);color:#fff;font-size:10px;font-weight:800;text-align:center;text-shadow:0 1px 3px #000;pointer-events:none}
+.models-grid .model-profile-link:focus-visible{outline:2px solid #65a6ff;outline-offset:-2px}
+
 .preview-grid .preview-tile:focus-visible{outline:2px solid #e48cba;outline-offset:2px}
 .preview-loading{margin:auto;align-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;color:#d4bad1}
 .preview-empty{text-align:center;color:#cbb9c9;padding:24px 12px;font-size:12px}
@@ -646,7 +650,15 @@ function renderGallery(){
  if(chosen.length){
   const row=document.createElement("div");row.className="preview-grid"+(activeGallery===MODELS?" models-grid":"");
   if(activeGallery===MODELS){
-   chosen.forEach(item=>row.append(makePreviewTile(item,true)));
+   // Mira's profile is tied to the first Models photo as of the publication date.
+   const mira=chosen.find(item=>item.time<=Date.parse("2026-12-13T06:07:59.999Z"));
+   chosen.forEach(item=>{
+    if(item!==mira){row.append(makePreviewTile(item,true));return;}
+    const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";link.href="/mira-bluia/";link.setAttribute("aria-label","Visit Mira Bluia's profile");
+    const img=document.createElement("img");img.src=item.url;img.alt="Mira Bluia";img.loading="lazy";img.decoding="async";
+    const name=document.createElement("span");name.className="model-profile-name";name.textContent="Mira Bluia";
+    link.append(img,name);row.append(link);
+   });
   }else{
    const visible=chosen.slice(0,6),clearIndex=chooseClearPhoto(activeGallery,chosen);
    visible.forEach((item,index)=>row.append(makePreviewTile(item,index===clearIndex)));
