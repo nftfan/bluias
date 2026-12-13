@@ -104,9 +104,8 @@ async function models(kind,path){
 }
 const results=await Promise.allSettled([models("vee","veeChatMessages"),models("pro","proChannelMedia")]);
 loaded=true;
-if(results.every(r=>r.status==="fulfilled")){
- photo=results.flatMap(r=>r.value).sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key))[0]||null;
-}
+// Match the homepage's fallback behavior when one of the feeds is unavailable.
+photo=results.filter(r=>r.status==="fulfilled").flatMap(r=>r.value).sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key))[0]||null;
 if(photo){avatarImg.src=photo.url;avatarImg.hidden=false;document.getElementById("placeholder").hidden=true;avatar.disabled=false;document.getElementById("photo-total").textContent="1";}
 render();
 </script>
