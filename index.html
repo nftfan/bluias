@@ -650,8 +650,8 @@ function renderGallery(){
  if(chosen.length){
   const row=document.createElement("div");row.className="preview-grid"+(activeGallery===MODELS?" models-grid":"");
   if(activeGallery===MODELS){
-   // Mira's profile is tied to the first Models photo as of the publication date.
-   const mira=chosen.find(item=>item.time<=Date.parse("2026-12-13T06:07:59.999Z"));
+   // Mira's profile is tied to the oldest Models photo as of the publication date.
+   const mira=chosen.filter(item=>item.time<=Date.parse("2026-12-13T06:07:59.999Z")).sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key))[0];
    chosen.forEach(item=>{
     if(item!==mira){row.append(makePreviewTile(item,true));return;}
     const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";link.href="/mira-bluia/";link.setAttribute("aria-label","Visit Mira Bluia's profile");
