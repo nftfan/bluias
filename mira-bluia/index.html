@@ -65,6 +65,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 
 .preview-tile.older-blurred img{filter:blur(13px);transform:scale(1.12)}
 .preview-tile.latest-clear img{filter:none;transform:none}
+
+/* Subtle blue gallery divider and compact copyright footer. */
+.feed{border-top:2px solid var(--blue);padding-top:2px}
+.app{display:flex;flex-direction:column}
+.site-footer{margin-top:auto;padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;color:#758196;font-size:10px;border-top:1px solid #edf0f4;background:#fff}
 </style>
 </head>
 <body>
@@ -77,6 +82,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 </div>
 </section>
 <section id="feed" class="feed" aria-label="Latest photos"><p class="state" role="status">Loading latest photos…</p></section>
+<footer class="site-footer">© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
 <dialog id="viewer" aria-label="Mira Bluia photo"><button class="close" type="button" id="close" aria-label="Close photo">×</button><img id="full-photo" alt="Mira Bluia"></dialog>
 <dialog id="subscribe-dialog" aria-labelledby="subscribe-title"><button class="close" type="button" id="subscribe-close" aria-label="Close subscription">×</button><h2 id="subscribe-title">Unlock the gallery</h2><p>Subscribe to Bluia Sisters for access to the full shared gallery and future updates.</p><p><strong>$5 / month</strong> · Recurring subscription. Access details are sent to your checkout email after payment verification.</p><a class="checkout" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Continue to Stripe · $5/month</a><p>Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p></dialog>
