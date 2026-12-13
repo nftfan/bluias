@@ -44,7 +44,7 @@ function render(){
  lastRender=signature;feed.replaceChildren();
  if(!posts.length){const p=document.createElement("p");p.className="state";p.setAttribute("role","status");p.textContent=state;feed.append(p);return;}
  const grid=document.createElement("div");grid.className="preview-grid";
- for(const post of posts)grid.append(lockedTile(post));
+ posts.forEach((post,index)=>{const tile=lockedTile(post);if(index===0)tile.classList.add("latest-clear");else tile.classList.add("older-blurred");grid.append(tile);});
  feed.append(grid);
 }
 function refresh(){
