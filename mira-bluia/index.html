@@ -49,19 +49,37 @@ dialog::backdrop{background:#081b35}dialog img{width:100%;height:100%;object-fit
 .close{position:absolute;right:13px;top:10px;width:34px;height:34px;border:0;border-radius:50%;font-size:22px;background:#fff;color:var(--deep)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(min-width:600px){.creator-details{padding:0 22px 18px}.creator-avatar{width:103px;height:103px;margin-top:-53px}.feed{padding:18px 22px 28px}}
+
+.creator-cover>img{object-position:center 35%}
+.profile-action.subscribe{color:#d81939;background:#fff6f7;border:1px solid #ec3452;box-shadow:0 0 5px #f044594d,0 0 12px #f0445940;animation:subscribe-glow 2.5s ease-in-out infinite}
+@keyframes subscribe-glow{0%,100%{box-shadow:0 0 4px #f044593b,0 0 10px #f044593b}50%{box-shadow:0 0 9px #f04459b3,0 0 19px #f0445977}}
+.preview-grid{gap:6px}.preview-tile{position:relative;aspect-ratio:3/4}
+.locked-tile{display:grid;place-items:center;background:linear-gradient(145deg,#c5dafa,#edf4ff)}
+.locked-tile img{position:absolute;inset:0;filter:blur(19px);transform:scale(1.2);opacity:.85}
+.tile-shade{position:absolute;inset:0;background:#12366d25}
+.lock-symbol{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#102e58b3;color:white;box-shadow:0 2px 8px #112c5430}
+.lock-symbol svg{width:18px;height:18px}
+.locked-caption{margin:0 0 9px;font-size:12px;font-weight:750;color:var(--deep)}
+#subscribe-dialog{inset:auto;width:min(400px,calc(100% - 28px));height:auto;max-height:90dvh;margin:auto;padding:23px;border:1px solid #cbdcf5;border-radius:18px;background:white;color:var(--ink);box-shadow:0 14px 60px #102e5840}
+#subscribe-dialog::backdrop{background:#10233c99;backdrop-filter:blur(4px)}
+#subscribe-dialog h2{margin:6px 0 10px;color:var(--deep);font-size:22px}
+#subscribe-dialog p{color:var(--muted)}
+#subscribe-dialog .close{background:var(--pale)}
+.checkout{display:block;text-align:center;padding:12px;background:var(--blue);color:white;font-weight:800;border-radius:9px;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.profile-action.subscribe{animation:none}}
 </style>
 </head>
 <body>
 <main class="app">
 <section class="creator-profile" aria-label="Mira Bluia profile">
-<div class="creator-cover"><img src="https://huggingface.co/buckets/Bluia/see/resolve/IMG_4625.jpeg?download=true" alt="Bluia Sisters cover photo" loading="eager" fetchpriority="high"><div class="cover-overlay"></div><a class="back" href="/">‹ Bluia Sisters</a></div>
+<div class="creator-cover"><img id="cover-img" alt="Mira Bluia cover photo" hidden><div class="cover-overlay"></div><a class="back" href="/" aria-label="Back to homepage">‹ Back</a></div>
 <div class="creator-details">
 <div class="creator-overlap">
 <button class="creator-avatar" id="avatar" type="button" aria-label="View Mira Bluia profile photo" disabled><span class="avatar-placeholder" id="placeholder" aria-hidden="true">MB</span><img id="avatar-img" alt="Mira Bluia" hidden></button>
-<div class="profile-metrics" aria-label="Profile content"><div class="profile-metric"><strong id="photo-total">–</strong><span>Photos</span></div><div class="profile-metric"><strong>AI</strong><span>Model</span></div></div>
+<div class="profile-metrics" aria-label="Profile content"><div class="profile-metric"><strong id="photo-total">–</strong><span>Photos</span></div><div class="profile-metric"><strong>♡</strong><span>Profile</span></div></div>
 </div>
-<div class="creator-name-row"><h1>Mira Bluia</h1><a class="profile-action" href="/">Bluia Sisters</a></div>
-<p class="creator-subtitle">@mira-bluia · AI fashion model</p>
+<div class="creator-name-row"><h1>Mira Bluia</h1><button class="profile-action subscribe" type="button" id="subscribe">♛ Subscribe · $5/mo</button></div>
+<p class="creator-subtitle">@mira-bluia</p>
 </div>
 </section>
 <nav class="preview-tabs" role="tablist" aria-label="Profile sections"><button id="tab-latest" class="preview-tab" type="button" role="tab" aria-selected="true" aria-controls="feed" data-tab="latest">Latest</button><button id="tab-photos" class="preview-tab" type="button" role="tab" aria-selected="false" aria-controls="feed" data-tab="photos">Photos</button><button id="tab-about" class="preview-tab" type="button" role="tab" aria-selected="false" aria-controls="feed" data-tab="about">About me</button></nav>
@@ -69,6 +87,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <footer>© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
 <dialog id="viewer" aria-label="Mira Bluia photo"><button class="close" type="button" id="close" aria-label="Close photo">×</button><img id="full-photo" alt="Mira Bluia"></dialog>
+<dialog id="subscribe-dialog" aria-labelledby="subscribe-title"><button class="close" type="button" id="subscribe-close" aria-label="Close subscription">×</button><h2 id="subscribe-title">Unlock the gallery</h2><p>Subscribe to Bluia Sisters for access to the full shared gallery and future updates.</p><p><strong>$5 / month</strong> · Recurring subscription. Access details are sent to your checkout email after payment verification.</p><a class="checkout" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Continue to Stripe · $5/month</a><p>Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,get,query,limitToLast} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
@@ -80,19 +99,38 @@ const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.te
 const isModelTag=tag=>typeof tag==="string"&&/^models?(?: photos?)?$/i.test(tag.trim().replace(/\s+/g," ").slice(0,40));
 const feed=document.getElementById("feed"),avatar=document.getElementById("avatar"),avatarImg=document.getElementById("avatar-img"),viewer=document.getElementById("viewer"),fullPhoto=document.getElementById("full-photo");
 let active="latest",photo=null,loaded=false;
+const subscription=document.getElementById("subscribe-dialog");
+function openSubscribe(){subscription.showModal();}
+document.getElementById("subscribe").addEventListener("click",openSubscribe);
+document.getElementById("subscribe-close").addEventListener("click",()=>subscription.close());
+subscription.addEventListener("click",e=>{if(e.target===subscription)subscription.close();});
+function lockedGrid(){
+ const wrapper=document.createElement("section");wrapper.setAttribute("aria-label","Locked gallery previews");
+ const title=document.createElement("p");title.className="locked-caption";title.textContent="Locked gallery";wrapper.append(title);
+ const grid=document.createElement("div");grid.className="preview-grid";
+ for(let i=0;i<9;i++){
+  const b=document.createElement("button");b.type="button";b.className="preview-tile locked-tile";b.setAttribute("aria-label","Locked gallery preview "+(i+1)+" — subscribe");
+  if(photo){const img=document.createElement("img");img.src=photo.url;img.alt="";img.loading="lazy";img.setAttribute("aria-hidden","true");img.style.objectPosition=["center","top","bottom","left","right"][i%5];b.append(img);}
+  const shade=document.createElement("span");shade.className="tile-shade";
+  const lock=document.createElement("span");lock.className="lock-symbol";lock.setAttribute("aria-hidden","true");lock.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  b.append(shade,lock);b.addEventListener("click",openSubscribe);grid.append(b);
+ }
+ wrapper.append(grid);return wrapper;
+}
 function openPhoto(){if(!photo)return;fullPhoto.src=photo.url;viewer.showModal();}
 avatar.addEventListener("click",openPhoto);document.getElementById("close").addEventListener("click",()=>viewer.close());
 viewer.addEventListener("click",e=>{if(e.target===viewer)viewer.close();});
 viewer.addEventListener("close",()=>fullPhoto.removeAttribute("src"));
 function pictureButton(className){const b=document.createElement("button");b.className=className;b.type="button";b.setAttribute("aria-label","View Mira Bluia photo");const img=document.createElement("img");img.src=photo.url;img.alt="Mira Bluia";b.append(img);b.addEventListener("click",openPhoto);return b;}
-function galleryCard(){const card=document.createElement("div");card.className="gallery-card";const title=document.createElement("strong");title.textContent="Discover Bluia Sisters";const p=document.createElement("p");p.textContent="Explore the shared collection, latest updates and membership options.";const a=document.createElement("a");a.href="/";a.textContent="Explore full gallery";card.append(title,p,a);return card;}
+function galleryCard(){const card=document.createElement("div");card.className="gallery-card";const title=document.createElement("strong");title.textContent="Unlock the full gallery";const p=document.createElement("p");p.textContent="Explore the shared collection, latest updates and membership options.";const a=document.createElement("a");a.href="#subscribe";a.textContent="Subscribe to Bluia Sisters";a.addEventListener("click",e=>{e.preventDefault();openSubscribe();});card.append(title,p,a);return card;}
 function render(){
  for(const b of document.querySelectorAll("[data-tab]")){const selected=b.dataset.tab===active;b.setAttribute("aria-selected",String(selected));if(selected)feed.setAttribute("aria-labelledby",b.id);}
  feed.replaceChildren();
- if(active==="about"){const section=document.createElement("section");section.className="about-me-panel";const h=document.createElement("h2");h.textContent="About Mira";const p=document.createElement("p");p.textContent="Mira Bluia is an AI fashion model in the Bluia Sisters collection. This is her personal profile and photo gallery.";section.append(h,p);feed.append(section);}
+ if(active==="about"){const section=document.createElement("section");section.className="about-me-panel";const h=document.createElement("h2");h.textContent="About Mira";const p=document.createElement("p");p.textContent="Welcome to Mira Bluia’s personal profile and photo gallery.";section.append(h,p);feed.append(section);}
  else if(!photo){const p=document.createElement("p");p.className="state";p.setAttribute("role","status");p.textContent=loaded?"Profile photo unavailable. Please try again later.":"Loading Mira's profile…";feed.append(p);}
  else if(active==="photos"){const grid=document.createElement("div");grid.className="preview-grid";grid.append(pictureButton("preview-tile"));feed.append(grid);}
  else{const post=document.createElement("article");post.className="today-post";const p=document.createElement("p");p.textContent="Mira's profile photo";post.append(pictureButton("today-photo"),p);feed.append(post);}
+ if(active!=="about")feed.append(lockedGrid());
  feed.append(galleryCard());
 }
 for(const button of document.querySelectorAll("[data-tab]"))button.addEventListener("click",()=>{active=button.dataset.tab;render();});
@@ -105,8 +143,8 @@ async function models(kind,path){
 const results=await Promise.allSettled([models("vee","veeChatMessages"),models("pro","proChannelMedia")]);
 loaded=true;
 // Match the homepage's fallback behavior when one of the feeds is unavailable.
-photo=results.filter(r=>r.status==="fulfilled").flatMap(r=>r.value).sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key))[0]||null;
-if(photo){avatarImg.src=photo.url;avatarImg.hidden=false;document.getElementById("placeholder").hidden=true;avatar.disabled=false;document.getElementById("photo-total").textContent="1";}
+photo=results.filter(r=>r.status==="fulfilled").flatMap(r=>r.value).sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key))[0]||null;
+if(photo){const cover=document.getElementById("cover-img");cover.src=photo.url;cover.hidden=false;avatarImg.src=photo.url;avatarImg.hidden=false;document.getElementById("placeholder").hidden=true;avatar.disabled=false;document.getElementById("photo-total").textContent="1";}
 render();
 </script>
 </body></html>
