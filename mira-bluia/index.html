@@ -76,6 +76,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .access-notice ol{margin:9px 0;padding-left:19px}
 .access-notice li+li{margin-top:5px}
 #subscribe-dialog .access-notice p{margin:8px 0 0;font-size:12px;color:#526781}
+
+.profile-action.subscribe{gap:4px}
+.subscribe-icon{display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1}
+.lock-symbol{font-size:13px;line-height:1}
+@media(max-width:360px){.profile-action.subscribe{gap:3px}.subscribe-icon{font-size:11px}}
 </style>
 </head>
 <body>
@@ -84,7 +89,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <div class="creator-cover"><img id="cover-img" alt="Mira Bluia cover photo" hidden><p id="cover-status" class="cover-status" role="status">Loading cover…</p><a class="back" href="/" aria-label="Back to homepage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a></div>
 <div class="creator-details">
 <button class="creator-avatar" id="avatar" type="button" aria-label="View Mira Bluia latest story" disabled><span class="avatar-placeholder" id="placeholder" aria-hidden="true">MB</span><img id="avatar-img" alt="Mira Bluia" hidden></button>
-<div class="creator-name-row"><h1>Mira Bluia</h1><button class="profile-action subscribe" type="button" id="subscribe">Subscribe · $5/mo</button></div>
+<div class="creator-name-row"><h1>Mira Bluia</h1><button class="profile-action subscribe" type="button" id="subscribe"><span class="subscribe-icon" aria-hidden="true">♛</span><span>Subscribe · $5/mo</span></button></div>
 </div>
 </section>
 <section id="feed" class="feed" aria-label="Latest photos"><p class="state" role="status">Loading latest photos…</p></section>
@@ -93,7 +98,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <dialog id="viewer" aria-label="Mira Bluia photo"><button class="close" type="button" id="close" aria-label="Close photo">×</button><img id="full-photo" alt="Mira Bluia"></dialog>
 <dialog id="subscribe-dialog" aria-labelledby="subscribe-title"><button class="close" type="button" id="subscribe-close" aria-label="Close subscription">×</button><h2 id="subscribe-title">Unlock the gallery</h2><p>Subscribe to Bluia Sisters for access to the full shared gallery and future updates.</p><p><strong>$5 / month</strong> · Recurring monthly subscription.</p><div class="access-notice"><strong>How you receive your Pro access link</strong><ol><li>Tap Continue to Stripe and enter a valid email address you can access.</li><li>Complete your subscription payment.</li><li>After your payment is verified, we will email your personal Pro access link to the same email address you used at Stripe checkout.</li></ol><p>Check your inbox and spam or junk folder. You do not need to submit your email again.</p></div><a class="checkout" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Continue to Stripe · $5/month</a><p>Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p></dialog>
 <script type="module">
-import("/model-profile.js?v=20261213-3").catch(()=>{
+import("/model-profile.js?v=20261213-4").catch(()=>{
  const feed=document.getElementById("feed"),status=document.getElementById("cover-status"),dialog=document.getElementById("subscribe-dialog");
  feed.textContent="Photos could not load. Please reload the page.";feed.classList.add("state");
  status.textContent="Cover unavailable";status.hidden=false;status.parentElement.classList.add("is-unavailable");
