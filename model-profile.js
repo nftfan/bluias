@@ -7,6 +7,7 @@ const name=profile.dataset.modelName;
 const normalizeTag=value=>typeof value==="string"?value.trim().replace(/\s+/g," ").slice(0,40).toLocaleLowerCase():"";
 const tag=normalizeTag(profile.dataset.modelTag||name.split(" ")[0]);
 const index=Math.max(0,Number(profile.dataset.modelIndex)||0);
+const modelKey=profile.dataset.modelKey||"";
 const cutoff=Date.parse(profile.dataset.modelCutoff||"")||Infinity;
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config));
@@ -51,7 +52,7 @@ function refresh(){
  loaded=sources.vee!==null&&sources.pro!==null;const all=[...(sources.vee||[]),...(sources.pro||[])];
  // Wait for both sources before assigning the oldest portrait to avoid showing the wrong model.
  if(loaded){
-  dp=all.filter(p=>isModelTag(p.tag)&&p.time<=cutoff).sort(oldest)[index]||null;
+  dp=modelKey?(all.find(p=>p.key===modelKey&&isModelTag(p.tag))||null):(all.filter(p=>isModelTag(p.tag)&&p.time<=cutoff).sort(oldest)[index]||null);
   if(dp&&dp.url!==coverUrl){coverUrl=dp.url;coverFrame.classList.remove("is-unavailable");coverStatus.textContent="Loading cover…";coverStatus.hidden=false;cover.src=dp.url;cover.hidden=false;avatarImg.src=dp.url;avatarImg.hidden=false;placeholder.hidden=true;}
   else if(!dp){coverUrl="";cover.hidden=true;cover.removeAttribute("src");avatarImg.hidden=true;avatarImg.removeAttribute("src");placeholder.hidden=false;coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");}
  }
