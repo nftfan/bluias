@@ -16,7 +16,7 @@ const isModelTag=value=>/^models?(?: photos?)?$/i.test(normalizeTag(value));
 const newest=(a,b)=>b.time-a.time||b.key.localeCompare(a.key);
 const oldest=(a,b)=>a.time-b.time||a.key.localeCompare(b.key);
 const feed=document.getElementById("feed"),avatar=document.getElementById("avatar"),avatarImg=document.getElementById("avatar-img"),cover=document.getElementById("cover-img"),placeholder=document.getElementById("placeholder"),viewer=document.getElementById("viewer"),fullPhoto=document.getElementById("full-photo"),subscription=document.getElementById("subscribe-dialog");
-let active="latest",dp=null,posts=[],loaded=false;
+let dp=null,posts=[],loaded=false;
 const sources={vee:null,pro:null};
 function openSubscribe(){if(!subscription.open)subscription.showModal();}
 document.getElementById("subscribe").addEventListener("click",openSubscribe);
@@ -28,39 +28,18 @@ document.getElementById("close").addEventListener("click",()=>viewer.close());
 viewer.addEventListener("click",e=>{if(e.target===viewer)viewer.close();});
 viewer.addEventListener("close",()=>fullPhoto.removeAttribute("src"));
 function lockIcon(){const lock=document.createElement("span");lock.className="lock-symbol";lock.setAttribute("aria-hidden","true");lock.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';return lock;}
-function lockedTile(post){const b=document.createElement("button");b.type="button";b.className="preview-tile locked-tile";b.setAttribute("aria-label",post?"Locked photo — subscribe":"Locked gallery placeholder — subscribe");
- if(post){const img=document.createElement("img");img.src=post.url;img.alt="";img.loading="lazy";img.decoding="async";b.append(img);}
- const shade=document.createElement("span");shade.className="tile-shade";b.append(shade,lockIcon());b.addEventListener("click",openSubscribe);return b;
-}
-function lockedGrid(items,minimum=9){
- const section=document.createElement("section");section.setAttribute("aria-label","Locked gallery previews");
- const title=document.createElement("p");title.className="locked-caption";title.textContent="Locked gallery";section.append(title);
- const grid=document.createElement("div");grid.className="preview-grid";
- for(const item of items)grid.append(lockedTile(item));
- for(let i=items.length;i<minimum;i++)grid.append(lockedTile(null));
- section.append(grid);return section;
-}
-function galleryCard(){const card=document.createElement("div");card.className="gallery-card";const title=document.createElement("strong");title.textContent="Unlock the full gallery";const p=document.createElement("p");p.textContent="Explore the shared collection, latest updates and membership options.";const a=document.createElement("a");a.href="#subscribe";a.textContent="Subscribe to Bluia Sisters";a.addEventListener("click",e=>{e.preventDefault();openSubscribe();});card.append(title,p,a);return card;}
-function latestPost(post){const article=document.createElement("article");article.className="today-post";
- const b=document.createElement("button");b.type="button";b.className="today-photo";b.setAttribute("aria-label","View photo — subscribe");const img=document.createElement("img");img.src=post.url;img.alt=name+" photo";img.loading="lazy";img.decoding="async";b.append(img,lockIcon());b.addEventListener("click",openSubscribe);article.append(b);
- if(post.text){const p=document.createElement("p");p.textContent=post.text;article.append(p);}
- if(post.time>0&&Number.isFinite(new Date(post.time).getTime())){const t=document.createElement("time");t.className="post-time";t.dateTime=new Date(post.time).toISOString();t.textContent=new Date(post.time).toLocaleString(undefined,{timeZone:"Europe/Brussels",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});article.append(t);}
- return article;
+function lockedTile(post){
+ const b=document.createElement("button");b.type="button";b.className="preview-tile locked-tile";b.setAttribute("aria-label","View "+name+" photo — subscribe");
+ const img=document.createElement("img");img.src=post.url;img.alt=name+" photo";img.loading="lazy";img.decoding="async";
+ b.append(img,lockIcon());b.addEventListener("click",openSubscribe);return b;
 }
 function render(){
- for(const b of profile.querySelectorAll("[data-tab]")){const selected=b.dataset.tab===active;b.setAttribute("aria-selected",String(selected));if(selected)feed.setAttribute("aria-labelledby",b.id);}
  feed.replaceChildren();
- if(active==="about"){const section=document.createElement("section");section.className="about-me-panel";const h=document.createElement("h2");h.textContent="About "+name.split(" ")[0];const p=document.createElement("p");p.textContent="Welcome to "+name+"’s personal photo gallery.";section.append(h,p);feed.append(section);}
- else if(active==="photos"){feed.append(lockedGrid(posts));}
- else{
-  if(posts.length){const list=document.createElement("div");list.className="latest-list";for(const post of posts)list.append(latestPost(post));feed.append(list);}
-  else{const p=document.createElement("p");p.className="state";p.setAttribute("role","status");p.textContent=loaded?"No posts yet.":"Loading latest posts…";feed.append(p);}
-  // Keep the locked gallery section, but do not repeat the DP as filler.
-  feed.append(lockedGrid([],9));
- }
- feed.append(galleryCard());
+ if(!posts.length){const p=document.createElement("p");p.className="state";p.setAttribute("role","status");p.textContent=loaded?"No photos yet.":"Loading latest photos…";feed.append(p);return;}
+ const grid=document.createElement("div");grid.className="preview-grid";
+ for(const post of posts)grid.append(lockedTile(post));
+ feed.append(grid);
 }
-for(const button of profile.querySelectorAll("[data-tab]"))button.addEventListener("click",()=>{active=button.dataset.tab;render();});
 function refresh(){
  if(sources.vee===null||sources.pro===null)return;
  loaded=true;const all=[...sources.vee,...sources.pro];
