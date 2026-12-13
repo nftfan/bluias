@@ -70,6 +70,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .feed{border-top:2px solid var(--blue);padding-top:2px}
 .app{display:flex;flex-direction:column}
 .site-footer{margin-top:auto;padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;color:#758196;font-size:10px;border-top:1px solid #edf0f4;background:#fff}
+
+.access-notice{margin:14px 0;padding:13px;border:1px solid #cfe0fb;border-radius:12px;background:#f2f7ff;color:var(--ink);font-size:13px;line-height:1.55}
+.access-notice strong{display:block;color:#1255b0;font-size:14px}
+.access-notice ol{margin:9px 0;padding-left:19px}
+.access-notice li+li{margin-top:5px}
+#subscribe-dialog .access-notice p{margin:8px 0 0;font-size:12px;color:#526781}
 </style>
 </head>
 <body>
@@ -85,7 +91,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <footer class="site-footer">© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
 <dialog id="viewer" aria-label="Mira Bluia photo"><button class="close" type="button" id="close" aria-label="Close photo">×</button><img id="full-photo" alt="Mira Bluia"></dialog>
-<dialog id="subscribe-dialog" aria-labelledby="subscribe-title"><button class="close" type="button" id="subscribe-close" aria-label="Close subscription">×</button><h2 id="subscribe-title">Unlock the gallery</h2><p>Subscribe to Bluia Sisters for access to the full shared gallery and future updates.</p><p><strong>$5 / month</strong> · Recurring subscription. Access details are sent to your checkout email after payment verification.</p><a class="checkout" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Continue to Stripe · $5/month</a><p>Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p></dialog>
+<dialog id="subscribe-dialog" aria-labelledby="subscribe-title"><button class="close" type="button" id="subscribe-close" aria-label="Close subscription">×</button><h2 id="subscribe-title">Unlock the gallery</h2><p>Subscribe to Bluia Sisters for access to the full shared gallery and future updates.</p><p><strong>$5 / month</strong> · Recurring monthly subscription.</p><div class="access-notice"><strong>How you receive your Pro access link</strong><ol><li>Tap Continue to Stripe and enter a valid email address you can access.</li><li>Complete your subscription payment.</li><li>After your payment is verified, we will email your personal Pro access link to the same email address you used at Stripe checkout.</li></ol><p>Check your inbox and spam or junk folder. You do not need to submit your email again.</p></div><a class="checkout" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Continue to Stripe · $5/month</a><p>Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p></dialog>
 <script type="module">
 import("/model-profile.js?v=20261213-3").catch(()=>{
  const feed=document.getElementById("feed"),status=document.getElementById("cover-status"),dialog=document.getElementById("subscribe-dialog");
