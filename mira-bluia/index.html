@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Mira Bluia — a model from the Bluia Sisters collection.">
+<link rel="canonical" href="https://www.bluias.com/mira-bluia/">
+<title>Mira Bluia | Bluia Sisters</title>
+<style>
+:root{color-scheme:light;--blue:#1261d6;--deep:#12366d;--ink:#172b49;--muted:#60748e;--line:#dce7f5;--pale:#eff6ff;--white:#fff}
+*{box-sizing:border-box}html{min-height:100%}body{margin:0;background:#f0f6ff;color:var(--ink);font:13px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:var(--blue)}[hidden]{display:none!important}
+.app{min-height:100dvh;max-width:780px;margin:auto;background:#fff;border-inline:1px solid var(--line);display:flex;flex-direction:column}
+.creator-profile{background:#fff;border-bottom:1px solid var(--line)}
+.creator-cover{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#dbeaff}
+.creator-cover>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.cover-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 58%,#ffffff38 76%,#fff 100%)}
+.back{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;background:#ffffffed;border:1px solid #dce7f5;border-radius:20px;text-decoration:none;font-size:11px;font-weight:750;color:var(--deep);box-shadow:0 2px 10px #12366d20}
+.creator-details{padding:0 15px 14px}
+.creator-overlap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;min-height:48px}
+.creator-avatar{position:relative;z-index:1;flex:none;width:92px;height:92px;margin-top:-49px;padding:4px;border-radius:50%;border:0;background:linear-gradient(135deg,#83c8ff,#1261d6);box-shadow:0 4px 16px #1261d628;overflow:hidden}
+.creator-avatar:disabled{cursor:default}.creator-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;border:3px solid white}
+.avatar-placeholder{display:grid;place-items:center;width:100%;height:100%;border:3px solid white;border-radius:50%;background:#e5f1ff;color:#1261d6;font-size:26px;font-weight:800}
+.profile-metrics{display:flex;gap:18px;padding:0 0 5px}
+.profile-metric{display:flex;align-items:center;flex-direction:column;gap:1px;min-width:45px;color:var(--muted);font-size:10px}
+.profile-metric strong{font-size:15px;line-height:1.2;color:var(--deep)}
+.creator-name-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0 4px}
+h1{font-size:clamp(21px,5vw,26px);font-weight:850;line-height:1.2;letter-spacing:-.7px;margin:0;color:var(--deep)}
+.creator-subtitle{color:var(--muted);font-size:12px;margin:2px 0 0}
+.profile-action{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 12px;border:1px solid #b9d5fa;border-radius:999px;background:var(--pale);color:var(--blue);font-size:11px;font-weight:750;text-decoration:none;white-space:nowrap}
+.preview-tabs{display:flex;gap:5px;padding:6px 10px;border-bottom:1px solid var(--line);background:#fff;overflow-x:auto}
+.preview-tab{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:7px 12px;font-size:11px;font-weight:750;white-space:nowrap}
+.preview-tab[aria-selected="true"]{color:white;background:var(--blue)}
+.feed{flex:1;padding:14px 12px 25px;min-height:260px}
+.preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.preview-tile{padding:0;border:1px solid var(--line);border-radius:8px;background:var(--pale);aspect-ratio:1/1;overflow:hidden}
+.preview-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.today-post{max-width:260px;margin:0 0 14px}
+.today-photo{display:block;width:min(55vw,180px);padding:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--pale)}
+.today-photo img{display:block;width:100%;height:auto}.today-post p{margin:7px 2px;color:var(--muted);font-size:11px}
+.state{padding:20px 10px;text-align:center;color:var(--muted)}
+.about-me-panel{padding:4px 3px 15px}.about-me-panel h2{color:var(--deep);margin:0 0 8px;font-size:17px}
+.gallery-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px;margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--pale);text-align:center}
+.gallery-card strong{color:var(--deep);font-size:15px}.gallery-card p{color:var(--muted);margin:0}
+.gallery-card a{display:block;width:100%;max-width:300px;padding:11px;background:var(--blue);color:white;border-radius:9px;text-decoration:none;font-weight:750}
+footer{padding:7px 10px;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:10px}
+dialog{inset:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;padding:48px 10px 12px;margin:0;border:0;background:#081b35}
+dialog::backdrop{background:#081b35}dialog img{width:100%;height:100%;object-fit:contain}
+.close{position:absolute;right:13px;top:10px;width:34px;height:34px;border:0;border-radius:50%;font-size:22px;background:#fff;color:var(--deep)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(min-width:600px){.creator-details{padding:0 22px 18px}.creator-avatar{width:103px;height:103px;margin-top:-53px}.feed{padding:18px 22px 28px}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="creator-profile" aria-label="Mira Bluia profile">
+<div class="creator-cover"><img src="https://huggingface.co/buckets/Bluia/see/resolve/IMG_4625.jpeg?download=true" alt="Bluia Sisters cover photo" loading="eager" fetchpriority="high"><div class="cover-overlay"></div><a class="back" href="/">‹ Bluia Sisters</a></div>
+<div class="creator-details">
+<div class="creator-overlap">
+<button class="creator-avatar" id="avatar" type="button" aria-label="View Mira Bluia profile photo" disabled><span class="avatar-placeholder" id="placeholder" aria-hidden="true">MB</span><img id="avatar-img" alt="Mira Bluia" hidden></button>
+<div class="profile-metrics" aria-label="Profile content"><div class="profile-metric"><strong id="photo-total">–</strong><span>Photos</span></div><div class="profile-metric"><strong>AI</strong><span>Model</span></div></div>
+</div>
+<div class="creator-name-row"><h1>Mira Bluia</h1><a class="profile-action" href="/">Bluia Sisters</a></div>
+<p class="creator-subtitle">@mira-bluia · AI fashion model</p>
+</div>
+</section>
+<nav class="preview-tabs" role="tablist" aria-label="Profile sections"><button id="tab-latest" class="preview-tab" type="button" role="tab" aria-selected="true" aria-controls="feed" data-tab="latest">Latest</button><button id="tab-photos" class="preview-tab" type="button" role="tab" aria-selected="false" aria-controls="feed" data-tab="photos">Photos</button><button id="tab-about" class="preview-tab" type="button" role="tab" aria-selected="false" aria-controls="feed" data-tab="about">About me</button></nav>
+<section id="feed" class="feed" role="tabpanel" aria-labelledby="tab-latest"><p class="state" role="status">Loading Mira's profile…</p></section>
+<footer>© 2026 Bluia Sisters. All rights reserved.</footer>
+</main>
+<dialog id="viewer" aria-label="Mira Bluia photo"><button class="close" type="button" id="close" aria-label="Close photo">×</button><img id="full-photo" alt="Mira Bluia"></dialog>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getDatabase,ref,get,query,limitToLast} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
+const db=getDatabase(initializeApp(config));
+const CUTOFF=Date.parse("2026-12-13T06:07:59.999Z");
+const R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
+const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&(url.startsWith(R2_PUBLIC)||/\.(?:png|jpe?g|webp|gif)(?:[?#]|$)/i.test(url));
+const isModelTag=tag=>typeof tag==="string"&&/^models?(?: photos?)?$/i.test(tag.trim().replace(/\s+/g," ").slice(0,40));
+const feed=document.getElementById("feed"),avatar=document.getElementById("avatar"),avatarImg=document.getElementById("avatar-img"),viewer=document.getElementById("viewer"),fullPhoto=document.getElementById("full-photo");
+let active="latest",photo=null,loaded=false;
+function openPhoto(){if(!photo)return;fullPhoto.src=photo.url;viewer.showModal();}
+avatar.addEventListener("click",openPhoto);document.getElementById("close").addEventListener("click",()=>viewer.close());
+viewer.addEventListener("click",e=>{if(e.target===viewer)viewer.close();});
+viewer.addEventListener("close",()=>fullPhoto.removeAttribute("src"));
+function pictureButton(className){const b=document.createElement("button");b.className=className;b.type="button";b.setAttribute("aria-label","View Mira Bluia photo");const img=document.createElement("img");img.src=photo.url;img.alt="Mira Bluia";b.append(img);b.addEventListener("click",openPhoto);return b;}
+function galleryCard(){const card=document.createElement("div");card.className="gallery-card";const title=document.createElement("strong");title.textContent="Discover Bluia Sisters";const p=document.createElement("p");p.textContent="Explore the shared collection, latest updates and membership options.";const a=document.createElement("a");a.href="/";a.textContent="Explore full gallery";card.append(title,p,a);return card;}
+function render(){
+ for(const b of document.querySelectorAll("[data-tab]")){const selected=b.dataset.tab===active;b.setAttribute("aria-selected",String(selected));if(selected)feed.setAttribute("aria-labelledby",b.id);}
+ feed.replaceChildren();
+ if(active==="about"){const section=document.createElement("section");section.className="about-me-panel";const h=document.createElement("h2");h.textContent="About Mira";const p=document.createElement("p");p.textContent="Mira Bluia is an AI fashion model in the Bluia Sisters collection. This is her personal profile and photo gallery.";section.append(h,p);feed.append(section);}
+ else if(!photo){const p=document.createElement("p");p.className="state";p.setAttribute("role","status");p.textContent=loaded?"Profile photo unavailable. Please try again later.":"Loading Mira's profile…";feed.append(p);}
+ else if(active==="photos"){const grid=document.createElement("div");grid.className="preview-grid";grid.append(pictureButton("preview-tile"));feed.append(grid);}
+ else{const post=document.createElement("article");post.className="today-post";const p=document.createElement("p");p.textContent="Mira's profile photo";post.append(pictureButton("today-photo"),p);feed.append(post);}
+ feed.append(galleryCard());
+}
+for(const button of document.querySelectorAll("[data-tab]"))button.addEventListener("click",()=>{active=button.dataset.tab;render();});
+async function models(kind,path){
+ const source=ref(db,path);let snap;
+ try{snap=await get(source);}catch{snap=await get(query(source,limitToLast(300)));}
+ const result=[];snap.forEach(child=>{const val=child.val();if(!val||typeof val!=="object"||!isModelTag(val.photoTag))return;const time=typeof val.createdAt==="number"?val.createdAt:0;const url=val.photoUrl||val.imageUrl;if(time<=CUTOFF&&photoIsValid(url))result.push({key:kind+"-"+child.key,url,time});});
+ return result;
+}
+const results=await Promise.allSettled([models("vee","veeChatMessages"),models("pro","proChannelMedia")]);
+loaded=true;
+if(results.every(r=>r.status==="fulfilled")){
+ photo=results.flatMap(r=>r.value).sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key))[0]||null;
+}
+if(photo){avatarImg.src=photo.url;avatarImg.hidden=false;document.getElementById("placeholder").hidden=true;avatar.disabled=false;document.getElementById("photo-total").textContent="1";}
+render();
+</script>
+</body></html>
