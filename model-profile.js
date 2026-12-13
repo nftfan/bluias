@@ -18,6 +18,10 @@ const oldest=(a,b)=>a.time-b.time||a.key.localeCompare(b.key);
 const feed=document.getElementById("feed"),avatar=document.getElementById("avatar"),avatarImg=document.getElementById("avatar-img"),cover=document.getElementById("cover-img"),placeholder=document.getElementById("placeholder"),viewer=document.getElementById("viewer"),fullPhoto=document.getElementById("full-photo"),subscription=document.getElementById("subscribe-dialog");
 let dp=null,posts=[],loaded=false;
 const sources={vee:null,pro:null};
+const failed={vee:false,pro:false};
+const coverStatus=document.getElementById("cover-status");
+const coverFrame=cover.parentElement;
+let coverUrl="",lastRender="";
 function openSubscribe(){if(!subscription.open)subscription.showModal();}
 document.getElementById("subscribe").addEventListener("click",openSubscribe);
 document.getElementById("subscribe-close").addEventListener("click",()=>subscription.close());
@@ -30,22 +34,27 @@ viewer.addEventListener("close",()=>fullPhoto.removeAttribute("src"));
 function lockIcon(){const lock=document.createElement("span");lock.className="lock-symbol";lock.setAttribute("aria-hidden","true");lock.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';return lock;}
 function lockedTile(post){
  const b=document.createElement("button");b.type="button";b.className="preview-tile locked-tile";b.setAttribute("aria-label","View "+name+" photo — subscribe");
- const img=document.createElement("img");img.src=post.url;img.alt=name+" photo";img.loading="lazy";img.decoding="async";
+ const img=document.createElement("img");img.src=post.url;img.alt=name+" photo";img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>{img.hidden=true;b.setAttribute("aria-label","Photo unavailable — subscribe");});
  b.append(img,lockIcon());b.addEventListener("click",openSubscribe);return b;
 }
 function render(){
- feed.replaceChildren();
- if(!posts.length){const p=document.createElement("p");p.className="state";p.setAttribute("role","status");p.textContent=loaded?"No photos yet.":"Loading latest photos…";feed.append(p);return;}
+ const state=loaded?(failed.vee||failed.pro?"Some photos could not load. Please reload the page.":"No photos yet."):"Loading latest photos…";
+ const signature=JSON.stringify(posts.length?posts.map(p=>[p.key,p.url]):[state]);
+ if(signature===lastRender)return;
+ lastRender=signature;feed.replaceChildren();
+ if(!posts.length){const p=document.createElement("p");p.className="state";p.setAttribute("role","status");p.textContent=state;feed.append(p);return;}
  const grid=document.createElement("div");grid.className="preview-grid";
  for(const post of posts)grid.append(lockedTile(post));
  feed.append(grid);
 }
 function refresh(){
- if(sources.vee===null||sources.pro===null)return;
- loaded=true;const all=[...sources.vee,...sources.pro];
- dp=all.filter(p=>isModelTag(p.tag)&&p.time<=cutoff).sort(oldest)[index]||null;
- if(dp){cover.src=dp.url;cover.hidden=false;avatarImg.src=dp.url;avatarImg.hidden=false;placeholder.hidden=true;}
- else{cover.hidden=true;cover.removeAttribute("src");avatarImg.hidden=true;avatarImg.removeAttribute("src");placeholder.hidden=false;}
+ loaded=sources.vee!==null&&sources.pro!==null;const all=[...(sources.vee||[]),...(sources.pro||[])];
+ // Wait for both sources before assigning the oldest portrait to avoid showing the wrong model.
+ if(loaded){
+  dp=all.filter(p=>isModelTag(p.tag)&&p.time<=cutoff).sort(oldest)[index]||null;
+  if(dp&&dp.url!==coverUrl){coverUrl=dp.url;coverFrame.classList.remove("is-unavailable");coverStatus.textContent="Loading cover…";coverStatus.hidden=false;cover.src=dp.url;cover.hidden=false;avatarImg.src=dp.url;avatarImg.hidden=false;placeholder.hidden=true;}
+  else if(!dp){coverUrl="";cover.hidden=true;cover.removeAttribute("src");avatarImg.hidden=true;avatarImg.removeAttribute("src");placeholder.hidden=false;coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");}
+ }
  const seen=new Set(dp?[dp.url]:[]);
  posts=all.filter(p=>normalizeTag(p.tag)===tag).sort(newest).filter(p=>{if(seen.has(p.url))return false;seen.add(p.url);return true;});
  avatar.disabled=!posts.length;avatar.classList.toggle("has-story",posts.length>0);
@@ -53,12 +62,16 @@ function refresh(){
  avatar.title=posts.length?"View latest story":"No story yet";
  render();
 }
-function receive(kind,snapshot){const items=[];snapshot.forEach(child=>{const val=child.val();if(!val||typeof val!=="object")return;
+cover.addEventListener("load",()=>{coverStatus.hidden=true;coverFrame.classList.remove("is-unavailable");});
+cover.addEventListener("error",()=>{cover.hidden=true;coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");});
+avatarImg.addEventListener("error",()=>{avatarImg.hidden=true;placeholder.hidden=false;});
+function receive(kind,snapshot){failed[kind]=false;const items=[];snapshot.forEach(child=>{const val=child.val();if(!val||typeof val!=="object")return;
  const postTag=normalizeTag(val.photoTag);if(!isModelTag(postTag)&&postTag!==tag)return;
  const url=val.photoUrl||val.imageUrl;if(!photoIsValid(url))return;
  items.push({key:kind+"-"+child.key,url,tag:postTag,time:typeof val.createdAt==="number"?val.createdAt:0,text:typeof val.text==="string"?val.text.trim():""});
  });sources[kind]=items;refresh();
 }
-function subscribe(kind,path){const source=ref(db,path);onValue(source,snap=>receive(kind,snap),()=>{onValue(query(source,limitToLast(300)),snap=>receive(kind,snap),()=>{sources[kind]=[];refresh();});});}
+function subscribe(kind,path){const source=ref(db,path);onValue(source,snap=>receive(kind,snap),()=>{onValue(query(source,limitToLast(300)),snap=>receive(kind,snap),()=>{failed[kind]=true;sources[kind]=[];refresh();});});}
 render();
 subscribe("vee","veeChatMessages");subscribe("pro","proChannelMedia");
+setTimeout(()=>{for(const kind of Object.keys(sources)){if(sources[kind]===null){failed[kind]=true;sources[kind]=[];}}refresh();},15000);
