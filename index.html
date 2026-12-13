@@ -650,13 +650,19 @@ function renderGallery(){
  if(chosen.length){
   const row=document.createElement("div");row.className="preview-grid"+(activeGallery===MODELS?" models-grid":"");
   if(activeGallery===MODELS){
-   // Mira's profile is tied to the oldest Models photo as of the publication date.
-   const mira=chosen.filter(item=>item.time<=Date.parse("2026-12-13T06:07:59.999Z")).sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key))[0];
+   // Published models are assigned in oldest-first order, using the same cutoff as their profile pages.
+   const modelPortraits=chosen.filter(item=>item.time<=Date.parse("2026-12-13T06:07:59.999Z")).sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key));
+   const publishedModels=[
+    {name:"Mira Bluia",slug:"mira-bluia",index:0},
+    {name:"Luna Bluia",slug:"luna-bluia",index:1}
+   ];
+   const publishedByKey=new Map(publishedModels.flatMap(model=>modelPortraits[model.index]?[[modelPortraits[model.index].key,model]]:[]));
    chosen.forEach(item=>{
-    if(item!==mira){row.append(makePreviewTile(item,true));return;}
-    const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";link.href="/mira-bluia/";link.setAttribute("aria-label","Visit Mira Bluia's profile");
-    const img=document.createElement("img");img.src=item.url;img.alt="Mira Bluia";img.loading="lazy";img.decoding="async";
-    const name=document.createElement("span");name.className="model-profile-name";name.textContent="Mira Bluia";
+    const model=publishedByKey.get(item.key);
+    if(!model){row.append(makePreviewTile(item,true));return;}
+    const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";link.href="/"+model.slug+"/";link.setAttribute("aria-label","Visit "+model.name+"'s profile");
+    const img=document.createElement("img");img.src=item.url;img.alt=model.name;img.loading="lazy";img.decoding="async";
+    const name=document.createElement("span");name.className="model-profile-name";name.textContent=model.name;
     link.append(img,name);row.append(link);
    });
   }else{
