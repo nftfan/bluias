@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Luna Bluia — a model from the Bluia Sisters collection.">
+<link rel="canonical" href="https://www.bluias.com/luna-bluia/">
+<title>Luna Bluia | Bluia Sisters</title>
+<style>
+:root{color-scheme:light;--blue:#1261d6;--ink:#172b49;--muted:#758196;--line:#edf0f4;--white:#fff}
+*{box-sizing:border-box}
+html{min-height:100%;background:#fff}
+body{margin:0;color:var(--ink);background:#fff;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:var(--blue)}[hidden]{display:none!important}
+.app{width:100%;max-width:560px;min-height:100dvh;margin:0 auto;background:#fff}
+.creator-profile{background:#fff}
+.creator-cover{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#f7f8fa}
+.creator-cover>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}.creator-cover.is-unavailable{aspect-ratio:auto;min-height:96px}.cover-status{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:40px 12px 12px;color:var(--muted);font-size:12px;pointer-events:none}.creator-cover:not(.is-unavailable) .cover-status{color:var(--muted)}
+.back{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#183353;text-decoration:none;box-shadow:0 1px 5px #00000014}
+.back svg{width:19px;height:19px}
+.creator-details{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:10px;padding:12px 12px 14px;min-height:76px}
+.creator-avatar{position:relative;z-index:1;align-self:start;width:64px;height:64px;margin-top:-36px;padding:3px;border:0;border-radius:50%;background:#dce7f5;box-shadow:0 0 0 3px #fff;overflow:hidden}
+.creator-avatar:disabled{cursor:default}
+.creator-avatar img{display:block;width:100%;height:100%;border:2px solid #fff;border-radius:50%;object-fit:cover}
+.avatar-placeholder{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#eef4fc;color:var(--blue);font-size:20px;font-weight:700}
+.creator-avatar.has-story{background:#ed3754;box-shadow:0 0 0 3px #fff,0 0 9px #ed37544d}
+.creator-name-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0}
+h1{font-size:clamp(17px,4.7vw,23px);line-height:1.15;letter-spacing:-.55px;font-weight:760;color:#1255b0;margin:0;overflow-wrap:normal}
+.profile-action.subscribe{-webkit-appearance:none;appearance:none;flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:33px;padding:6px 12px;border:1px solid #ee3654;border-radius:999px;background:#fff;color:#c91d3c;white-space:nowrap;font-size:12px;font-weight:750;box-shadow:0 0 8px #f044594d;animation:subscribe-glow 2.8s ease-in-out infinite}
+@keyframes subscribe-glow{0%,100%{box-shadow:0 0 4px #f0445933}50%{box-shadow:0 0 10px #f0445977}}
+.feed{padding:0 0 env(safe-area-inset-bottom,0px)}
+.preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.preview-tile{-webkit-appearance:none;appearance:none;position:relative;display:block;width:100%;min-width:0;aspect-ratio:3/4;padding:0;overflow:hidden;border:0;border-radius:0;background:#f2f4f7}
+.preview-tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;filter:none}
+.lock-symbol{position:absolute;right:5px;bottom:5px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#0007;color:#fff}
+.lock-symbol svg{width:12px;height:12px}
+.state{margin:0;padding:24px 12px;text-align:center;color:var(--muted);font-size:12px}
+dialog{inset:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;padding:48px 10px 12px;margin:0;border:0;background:#081b35}
+dialog::backdrop{background:#081b35}dialog img{width:100%;height:100%;object-fit:contain}
+.close{position:absolute;right:13px;top:10px;width:34px;height:34px;border:0;border-radius:50%;font-size:22px;background:#fff;color:var(--ink)}
+#subscribe-dialog{position:fixed;inset:0;width:min(390px,calc(100% - 32px));height:auto;max-height:90dvh;margin:auto;padding:26px 22px 18px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 12px 45px #0002}
+#subscribe-dialog::backdrop{background:#10233c99;backdrop-filter:blur(4px)}
+#subscribe-dialog h2{margin:4px 34px 12px 0;color:var(--ink);font-size:22px;letter-spacing:-.5px}
+#subscribe-dialog p{color:#64748b;font-size:13px}
+#subscribe-dialog .close{background:#f3f5f8}
+.checkout{display:block;text-align:center;padding:12px;background:var(--blue);color:white;font-weight:750;border-radius:10px;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+@media(min-width:480px){.creator-details{grid-template-columns:76px minmax(0,1fr);padding:12px 16px 14px;gap:13px}.creator-avatar{width:76px;height:76px;flex-basis:76px;margin-top:-34px}.profile-action.subscribe{padding:8px 15px}}
+@media(max-width:360px){.creator-details{grid-template-columns:54px minmax(0,1fr);gap:7px;padding-inline:8px}.creator-avatar{width:54px;height:54px;flex-basis:54px}.profile-action.subscribe{font-size:11px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){.profile-action.subscribe{animation:none}}
+
+/* Align the name and action with the overlapping portrait, including narrow phones. */
+.creator-details{grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px;padding:0 12px 8px;min-height:64px}
+.creator-avatar{align-self:center;margin-top:-16px}
+.creator-name-row{align-self:center;transform:translateY(-8px);gap:8px}
+.creator-name-row h1{font-size:clamp(17px,4.8vw,22px);line-height:1.15;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-action.subscribe{min-height:32px;padding:6px 10px}
+@media(min-width:480px){.creator-details{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:0 16px 10px;min-height:76px}.creator-avatar{margin-top:-16px}}
+@media(max-width:360px){.creator-details{grid-template-columns:54px minmax(0,1fr);gap:8px;padding:0 8px 8px;min-height:58px}.creator-name-row{gap:5px}.creator-name-row h1{font-size:16px}.profile-action.subscribe{font-size:10px;padding:6px 7px}}
+
+/* Fade the lower edge of the square cover seamlessly into the white profile. */
+.creator-cover:not(.is-unavailable)::after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.12) 25%,rgba(255,255,255,.58) 65%,#fff 100%);pointer-events:none;z-index:1}
+.creator-cover .back{z-index:2}
+
+.preview-tile.older-blurred img{filter:blur(13px);transform:scale(1.12)}
+.preview-tile.latest-clear img{filter:none;transform:none}
+
+/* Compact copyright footer. */
+.feed{border-top:0;padding-top:0}
+.app{display:flex;flex-direction:column}
+.site-footer{margin-top:auto;padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;color:#758196;font-size:10px;border-top:1px solid #edf0f4;background:#fff}
+
+.access-notice{margin:14px 0;padding:13px;border:1px solid #cfe0fb;border-radius:12px;background:#f2f7ff;color:var(--ink);font-size:13px;line-height:1.55}
+.access-notice strong{display:block;color:#1255b0;font-size:14px}
+.access-notice ol{margin:9px 0;padding-left:19px}
+.access-notice li+li{margin-top:5px}
+#subscribe-dialog .access-notice p{margin:8px 0 0;font-size:12px;color:#526781}
+
+.profile-action.subscribe{gap:4px}
+.subscribe-icon{display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1}
+.lock-symbol{font-size:13px;line-height:1}
+@media(max-width:360px){.profile-action.subscribe{gap:3px}.subscribe-icon{font-size:11px}}
+
+.photo-request{padding:24px 16px 21px;text-align:center;background:#fff}
+.photo-request h2{margin:0 0 3px;color:#1255b0;font-size:19px;line-height:1.3;letter-spacing:-.3px}
+.photo-request p{margin:0;color:var(--muted);font-size:13px}
+.request-email{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;margin:12px 0;padding:9px 24px;border-radius:10px;background:var(--blue);color:#fff;font-size:13px;font-weight:750;text-decoration:none}
+.request-email svg{width:17px;height:17px}
+.photo-request .request-note{font-size:11px;font-weight:700;color:#1255b0}
+.photo-request .request-verification{margin:5px auto 0;max-width:310px;font-size:11px}
+
+.profile-actions{display:flex;align-items:center;gap:6px;min-width:0}
+.request-trigger{-webkit-appearance:none;appearance:none;display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border:1px solid #d5e4fa;border-radius:50%;background:#fff;color:var(--blue)}
+.request-trigger svg{width:17px;height:17px}
+.creator-name-row{gap:6px}
+.creator-name-row h1{font-size:clamp(15px,4.4vw,22px);white-space:normal;overflow:visible;text-overflow:clip}
+#request-dialog{position:fixed;inset:0;width:min(390px,calc(100% - 32px));height:auto;max-height:90dvh;margin:auto;padding:16px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 12px 45px #0002}
+#request-dialog::backdrop{background:#10233c99;backdrop-filter:blur(4px)}
+#request-dialog .close{background:#f3f5f8}
+#request-dialog .photo-request{padding:24px 4px 12px}
+@media(max-width:390px){.profile-actions{gap:4px}.request-trigger{width:28px;height:28px}.request-trigger svg{width:15px;height:15px}.profile-action.subscribe{font-size:10px;padding:6px 7px}.creator-name-row h1{font-size:16px}}
+
+/* Compact single-row profile header: portrait, name, email and subscription. */
+.creator-details{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-height:58px;padding:0 10px 8px}
+.creator-avatar{flex:0 0 52px;width:52px;height:52px;align-self:center;margin-top:-12px}
+.creator-name-row{display:flex;flex:1 1 0;min-width:0;align-items:center;justify-content:space-between;gap:5px;transform:translateY(-6px)}
+.creator-name-row h1{flex:0 1 auto;min-width:0;margin:0;font-size:clamp(14px,4.2vw,20px);line-height:1.15;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-actions{flex:0 0 auto;display:flex;flex-wrap:nowrap;align-items:center;gap:5px}
+.request-trigger{width:29px;height:29px;flex:0 0 29px}
+.request-trigger svg{width:15px;height:15px}
+.profile-action.subscribe{flex:0 0 auto;min-height:29px;padding:5px 8px;font-size:11px;gap:3px;white-space:nowrap}
+.subscribe-icon{font-size:12px}
+@media(min-width:480px){.creator-details{gap:12px;padding:0 14px 10px;min-height:68px}.creator-avatar{width:64px;height:64px;flex-basis:64px}.profile-actions{gap:7px}.request-trigger{width:33px;height:33px;flex-basis:33px}.profile-action.subscribe{min-height:33px;padding:6px 12px;font-size:12px}}
+@media(max-width:360px){.creator-details{gap:6px;padding:0 7px 7px;min-height:50px}.creator-avatar{width:44px;height:44px;flex-basis:44px}.creator-name-row{gap:4px}.creator-name-row h1{font-size:14px}.profile-actions{gap:4px}.request-trigger{width:26px;height:26px;flex-basis:26px}.request-trigger svg{width:14px;height:14px}.profile-action.subscribe{min-height:26px;font-size:10px;padding:4px 6px}.subscribe-icon{font-size:11px}}
+</style>
+</head>
+<body>
+<main class="app" data-model-name="Luna Bluia" data-model-tag="Luna" data-model-index="1" data-model-cutoff="2026-12-13T06:07:59.999Z">
+<section class="creator-profile" aria-label="Luna Bluia profile">
+<div class="creator-cover"><img id="cover-img" alt="Luna Bluia cover photo" hidden><p id="cover-status" class="cover-status" role="status">Loading cover…</p><a class="back" href="/" aria-label="Back to homepage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a></div>
+<div class="creator-details">
+<button class="creator-avatar" id="avatar" type="button" aria-label="View Luna Bluia latest story" disabled><span class="avatar-placeholder" id="placeholder" aria-hidden="true">LB</span><img id="avatar-img" alt="Luna Bluia" hidden></button>
+<div class="creator-name-row"><h1>Luna Bluia</h1><div class="profile-actions"><button class="request-trigger" id="request-trigger" type="button" aria-label="Request more photos by email" aria-haspopup="dialog" aria-controls="request-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button><button class="profile-action subscribe" type="button" id="subscribe"><span class="subscribe-icon" aria-hidden="true">♛</span><span>Subscribe · $5/mo</span></button></div></div>
+</div>
+</section>
+<section id="feed" class="feed" aria-label="Latest photos"><p class="state" role="status">Loading latest photos…</p></section>
+<section class="photo-request" aria-labelledby="request-title">
+<h2 id="request-title">Love this girl?</h2>
+<p>Request more photos of her.</p>
+<a class="request-email" id="request-email" href="mailto:vbluia@outlook.com?subject=More%20photos%20of%20Luna%20Bluia&amp;body=Hi%2C%20please%20upload%20more%20photos%20of%20Luna%20Bluia."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send email</a>
+<p class="request-note"><span aria-hidden="true">♛</span> You must be a subscriber to use this feature.</p>
+<p class="request-verification">Send from your Stripe checkout email. Requests are accepted only after your subscription is verified.</p>
+</section>
+<footer class="site-footer">© 2026 Bluia Sisters. All rights reserved.</footer>
+</main>
+<dialog id="viewer" aria-label="Luna Bluia photo"><button class="close" type="button" id="close" aria-label="Close photo">×</button><img id="full-photo" alt="Luna Bluia"></dialog>
+<dialog id="subscribe-dialog" aria-labelledby="subscribe-title"><button class="close" type="button" id="subscribe-close" aria-label="Close subscription">×</button><h2 id="subscribe-title">Unlock the gallery</h2><p>Subscribe to Bluia Sisters for access to the full shared gallery and future updates.</p><p><strong>$5 / month</strong> · Recurring monthly subscription.</p><div class="access-notice"><strong>How you receive your Pro access link</strong><ol><li>Tap Continue to Stripe and enter a valid email address you can access.</li><li>Complete your subscription payment.</li><li>After your payment is verified, we will email your personal Pro access link to the same email address you used at Stripe checkout.</li></ol><p>Check your inbox and spam or junk folder. You do not need to submit your email again.</p></div><a class="checkout" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Continue to Stripe · $5/month</a><p>Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p></dialog>
+<dialog id="request-dialog" aria-labelledby="request-dialog-title"><button type="button" class="close" id="request-close" aria-label="Close photo request">×</button><section class="photo-request"><h2 id="request-dialog-title">Love this girl?</h2><p>Request more photos of her.</p><a class="request-email" id="request-popup-email" href="mailto:vbluia@outlook.com?subject=More%20photos%20of%20Luna%20Bluia&amp;body=Hi%2C%20please%20upload%20more%20photos%20of%20Luna%20Bluia."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send email</a><p class="request-note"><span aria-hidden="true">♛</span> You must be a subscriber to use this feature.</p><p class="request-verification">Send from your Stripe checkout email. Requests are accepted only after your subscription is verified.</p></section></dialog>
+<script type="module">
+const modelName=document.querySelector("main[data-model-name]").dataset.modelName;
+const requestMail="mailto:vbluia@outlook.com?subject="+encodeURIComponent("More photos of "+modelName)+"&body="+encodeURIComponent("Hi, please upload more photos of "+modelName+".");
+document.getElementById("request-email").href=requestMail;
+document.getElementById("request-popup-email").href=requestMail;
+const requestDialog=document.getElementById("request-dialog");
+document.getElementById("request-trigger").addEventListener("click",()=>{if(!requestDialog.open)requestDialog.showModal();});
+document.getElementById("request-close").addEventListener("click",()=>requestDialog.close());
+requestDialog.addEventListener("click",e=>{if(e.target===requestDialog)requestDialog.close();});
+import("/model-profile.js?v=20261213-4").catch(()=>{
+ const feed=document.getElementById("feed"),status=document.getElementById("cover-status"),dialog=document.getElementById("subscribe-dialog");
+ feed.textContent="Photos could not load. Please reload the page.";feed.classList.add("state");
+ status.textContent="Cover unavailable";status.hidden=false;status.parentElement.classList.add("is-unavailable");
+ document.getElementById("subscribe").onclick=()=>dialog.showModal();
+ document.getElementById("subscribe-close").onclick=()=>dialog.close();
+});
+</script>
+</body></html>
