@@ -650,17 +650,26 @@ function renderGallery(){
  if(chosen.length){
   const row=document.createElement("div");row.className="preview-grid"+(activeGallery===MODELS?" models-grid":"");
   if(activeGallery===MODELS){
-   // Published models are assigned in oldest-first order, using the same cutoff as their profile pages.
-   const modelPortraits=chosen.filter(item=>item.time<=Date.parse("2026-12-13T06:07:59.999Z")).sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key));
-   const publishedModels=[
-    {name:"Mira Bluia",slug:"mira-bluia",index:0},
-    {name:"Luna Bluia",slug:"luna-bluia",index:1}
-   ];
-   const publishedByKey=new Map(publishedModels.flatMap(model=>modelPortraits[model.index]?[[modelPortraits[model.index].key,model]]:[]));
+   // Keep the first two published profiles, then name every other Models portrait.
+   const ordered=chosen.slice().sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key));
+   const original=ordered.filter(item=>item.time<=Date.parse("2026-12-13T06:07:59.999Z"));
+   const publishedByKey=new Map();
+   if(original[0])publishedByKey.set(original[0].key,{name:"Mira Bluia",url:"/mira-bluia/"});
+   if(original[1])publishedByKey.set(original[1].key,{name:"Luna Bluia",url:"/luna-bluia/"});
+   const firstNames=["Aria","Nora","Sofia","Elena","Iris","Vera","Clara","Maya","Zara","Nina","Lila","Ava","Eva","Alina","Sienna","Ruby","Isla","Freya","Talia","Nadia","Rhea","Bella","Kiara","Amara","Layla","Dalia","Serena","Celina","Ariana","Aurora","Selena","Jade","Elara","Ayla","Naomi","Mila","Chloe","Celia","Kira","Amelia","Violet","Rosie","Sasha","Livia","Diana","Mina","Leona","Adele","Sana","Alba","Esme","Tessa","Yara","Dara","Rosa","Liana","Nola","Ines","Lola","Ada","Zoya","Veda","Amina","Lara","Cora","Tara","Zina","Naya","Rina","Faye","Lena","Anya","Mara","Raya","Suri","Enya","Thea","Kaya","Nessa","Aylaine","Ariel","Aisha","Sonia","Demi","Estelle","Kaia","Malia","Noelle","Alora","Nerina","Valeria","Daria","Evelina","Safira","Sarina","Ilana","Marina","Elisa","Adina","Nelia"];
+   function extraName(i){let letters="";do{letters=String.fromCharCode(97+i%26)+letters;i=Math.floor(i/26)-1;}while(i>=0);return "Avelia"+letters;}
+   let modelIndex=0;
+   for(const item of ordered){
+    if(publishedByKey.has(item.key))continue;
+    const first=firstNames[modelIndex]||extraName(modelIndex-firstNames.length);
+    modelIndex++;
+    const name=first+" Bluia";
+    const params=new URLSearchParams({name:first,key:item.key});
+    publishedByKey.set(item.key,{name,url:"/model/?"+params.toString()});
+   }
    chosen.forEach(item=>{
     const model=publishedByKey.get(item.key);
-    if(!model){row.append(makePreviewTile(item,true));return;}
-    const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";link.href="/"+model.slug+"/";link.setAttribute("aria-label","Visit "+model.name+"'s profile");
+    const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";link.href=model.url;link.setAttribute("aria-label","Visit "+model.name+"'s profile");
     const img=document.createElement("img");img.src=item.url;img.alt=model.name;img.loading="lazy";img.decoding="async";
     const name=document.createElement("span");name.className="model-profile-name";name.textContent=model.name;
     link.append(img,name);row.append(link);
