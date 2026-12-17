@@ -289,7 +289,7 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <a href="https://t.me/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Telegram @vbluia"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color:#36a9e3"><path d="M21.8 3.2 2.9 10.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 11.2-7.1c.5-.3 1-.1.6.3l-9.1 8.3-.4 4.8c.6 0 .8-.3 1.1-.6l2.3-2.2 4.8 3.5c.9.5 1.5.3 1.7-.8l3.1-15.1c.3-1.3-.5-1.8-1-1.4z"/></svg><span>Telegram @vbluia</span></a>
 </div>
 </section></template>
-<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-latest">Latest</button></nav>
+<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-top-models">Top Models</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-latest">Latest</button></nav>
 <section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters channel posts and photo previews">
 <div class="preview-loading" id="preview-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Loading today’s posts…</span></div>
 </section>
@@ -355,7 +355,7 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 </div></dialog>
 <dialog id="photo-dialog" class="photo-dialog" aria-label="View full-size photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Channel photo enlarged"></div></dialog>
 <script type="module">
-import {watchCommentCounts} from "/model-comments.js?v=20261217-2";
+import {watchCommentCounts} from "/model-comments.js?v=20261217-3";
 
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
@@ -364,6 +364,7 @@ const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages"
 let fanCommentCounts=null;
 watchCommentCounts(db,counts=>{
  fanCommentCounts=counts;
+ queueMicrotask(()=>{if(activeGallery===TOP_MODELS)renderGallery(true);});
  document.querySelectorAll(".model-comment-count").forEach(el=>{
   const count=counts?.get(el.dataset.modelKey)||0;
   el.hidden=counts===null;
@@ -470,7 +471,7 @@ const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.te
 const videoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url);
 const previewTabs=document.getElementById("preview-tabs");
 const ABOUT_ME=Symbol("about-me");
-const MODELS="models";
+const MODELS="models",TOP_MODELS="top-models";
 let veeGallery=new Map(),proGallery=new Map(),veeLoaded=false,proLoaded=false,activeGallery="latest";
 let veeToday=new Map(),proToday=new Map(),veeTodayLoaded=false,proTodayLoaded=false,latestInitialized=false,latestDay="";
 let previousPromptShown=false,lastLatestScrollTop=0,latestTouchStart=null;
@@ -627,7 +628,8 @@ function chooseClearPhoto(key,posts){
  clearPhotoChoice.set(key,{ids,index});
  return index;
 }
-function renderGallery(){
+function renderGallery(preserveScroll=false){
+ const previousScroll=feed.scrollTop;
  if(!veeLoaded||!proLoaded)return;
  const pictures=currentPictures();
  updateProfileStats();
@@ -639,8 +641,9 @@ function renderGallery(){
   groups.get(key).posts.push(post);
  }
  const entries=[...groups].sort((a,b)=>b[1].latest-a[1].latest||a[1].name.localeCompare(b[1].name));
- if(activeGallery!=="latest"&&activeGallery!==ABOUT_ME&&activeGallery!==MODELS&&!groups.has(activeGallery))activeGallery="latest";
+ if(activeGallery!=="latest"&&activeGallery!==ABOUT_ME&&activeGallery!==MODELS&&activeGallery!==TOP_MODELS&&!groups.has(activeGallery))activeGallery="latest";
  const buttons=document.createDocumentFragment();
+ const top=document.createElement("button");top.id="preview-top-models";top.type="button";top.className="preview-tab";top.setAttribute("role","tab");top.setAttribute("aria-selected",String(activeGallery===TOP_MODELS));top.textContent="Top Models";top.addEventListener("click",()=>{activeGallery=TOP_MODELS;renderGallery();});buttons.append(top);
  const models=document.createElement("button");models.id="preview-models";models.type="button";models.className="preview-tab";models.setAttribute("role","tab");models.setAttribute("aria-selected",String(activeGallery===MODELS));models.textContent="Models";addTabCount(models,groups.get(MODELS)?.posts.length||0);
  models.addEventListener("click",()=>{activeGallery=MODELS;renderGallery();});buttons.append(models);
  const latest=document.createElement("button");latest.id="preview-latest";latest.type="button";latest.className="preview-tab";latest.setAttribute("role","tab");latest.setAttribute("aria-selected",String(activeGallery==="latest"));latest.textContent="Latest";addTabCount(latest,todaysPosts().filter(p=>p.url||p.videoUrl).length);
@@ -661,11 +664,12 @@ function renderGallery(){
   feed.scrollTop=0;return;
  }
  if(activeGallery==="latest"){renderLatest();return;}
- const chosen=groups.get(activeGallery)?.posts||[];
+ const isModelGallery=activeGallery===MODELS||activeGallery===TOP_MODELS;
+ const chosen=groups.get(isModelGallery?MODELS:activeGallery)?.posts||[];
  const fragment=document.createDocumentFragment();
  if(chosen.length){
-  const row=document.createElement("div");row.className="preview-grid"+(activeGallery===MODELS?" models-grid":"");
-  if(activeGallery===MODELS){
+  const row=document.createElement("div");row.className="preview-grid"+(isModelGallery?" models-grid":"");
+  if(isModelGallery){
    // Keep the first two published profiles, then name every other Models portrait.
    const ordered=chosen.slice().sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key));
    const original=ordered.filter(item=>item.time<=Date.parse("2026-12-13T06:07:59.999Z"));
@@ -683,9 +687,10 @@ function renderGallery(){
     const params=new URLSearchParams({name:first,key:item.key});
     publishedByKey.set(item.key,{name,url:"/model/?"+params.toString()});
    }
-   chosen.forEach(item=>{
+   const ranked=activeGallery===TOP_MODELS?chosen.slice().sort((a,b)=>(fanCommentCounts?.get(b.key)||0)-(fanCommentCounts?.get(a.key)||0)):chosen;
+   ranked.forEach(item=>{
     const model=publishedByKey.get(item.key);
-    const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";const profileUrl=new URL(model.url,location.origin);profileUrl.searchParams.set("v","20261217-3");link.href=profileUrl.pathname+profileUrl.search;link.setAttribute("aria-label","Visit "+model.name+"'s profile");
+    const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";const profileUrl=new URL(model.url,location.origin);profileUrl.searchParams.set("v","20261217-4");link.href=profileUrl.pathname+profileUrl.search;link.setAttribute("aria-label","Visit "+model.name+"'s profile");
     const img=document.createElement("img");img.src=item.url;img.alt=model.name;img.loading="lazy";img.decoding="async";
     const name=document.createElement("span");name.className="model-profile-name";name.textContent=model.name;
     const count=document.createElement("span");count.className="model-comment-count";count.dataset.modelKey=item.key;count.hidden=fanCommentCounts===null;
@@ -703,7 +708,7 @@ function renderGallery(){
  }
  fragment.append(makeSubscribeCard());
  feed.replaceChildren(fragment);
- feed.scrollTop=0;
+ feed.scrollTop=preserveScroll?previousScroll:0;
 }
 function receiveGallery(kind,snapshot){
  const next=new Map();
