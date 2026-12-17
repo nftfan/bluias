@@ -250,6 +250,10 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .video-membership-message{margin-bottom:13px!important;font-weight:600;color:#ffe1ed!important}
 .videos-dialog .pay{background:linear-gradient(110deg,#d62d53,#ef4e76)}
 @media(max-width:390px){.creator-name-and-status{gap:3px}.creator-name-and-status h1{font-size:13px}.watch-videos-capsule{font-size:8px;padding:3px 5px;gap:3px}.watch-videos-capsule svg{width:11px;height:11px}.creator-profile-actions .subscribe{font-size:9px}}
+
+.models-grid .model-comment-count{position:absolute;z-index:2;top:5px;right:5px;display:inline-flex;align-items:center;gap:3px;padding:3px 6px;border-radius:999px;background:#ffffffe0;color:#173b69;font-size:10px;font-weight:750;line-height:1.2;pointer-events:none}
+.models-grid .model-comment-count[hidden]{display:none}
+.model-comment-count svg{width:11px;height:11px}
 </style></head>
 <body><main class="app">
 
@@ -351,10 +355,22 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 </div></dialog>
 <dialog id="photo-dialog" class="photo-dialog" aria-label="View full-size photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Channel photo enlarged"></div></dialog>
 <script type="module">
+import {watchCommentCounts} from "/model-comments.js?v=20261217-1";
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
+let fanCommentCounts=null;
+watchCommentCounts(db,counts=>{
+ fanCommentCounts=counts;
+ document.querySelectorAll(".model-comment-count").forEach(el=>{
+  const count=counts?.get(el.dataset.modelKey)||0;
+  el.hidden=counts===null;
+  el.querySelector("span").textContent=String(count);
+  el.setAttribute("aria-label",count+" comments");
+ });
+});
 const presence=document.getElementById("channel-presence"),presenceText=document.getElementById("presence-text");
 let presenceReady=false,channelConnected=false;
 function renderPresence(){
@@ -672,7 +688,10 @@ function renderGallery(){
     const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";link.href=model.url;link.setAttribute("aria-label","Visit "+model.name+"'s profile");
     const img=document.createElement("img");img.src=item.url;img.alt=model.name;img.loading="lazy";img.decoding="async";
     const name=document.createElement("span");name.className="model-profile-name";name.textContent=model.name;
-    link.append(img,name);row.append(link);
+    const count=document.createElement("span");count.className="model-comment-count";count.dataset.modelKey=item.key;count.hidden=fanCommentCounts===null;
+    const total=fanCommentCounts?.get(item.key)||0;count.setAttribute("aria-label",total+" comments");
+    count.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8 8.5 8.5 0 0 1-3.5-.8L4 20l1.3-4.1A8 8 0 1 1 20 11.5Z"/></svg><span></span>';count.querySelector("span").textContent=String(total);
+    link.append(img,name,count);row.append(link);
    });
   }else{
    const visible=chosen.slice(0,6),clearIndex=chooseClearPhoto(activeGallery,chosen);
