@@ -138,6 +138,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 
 .chat-trigger{position:relative;overflow:visible}
 .chat-notification{position:absolute;top:-5px;right:-4px;display:grid;place-items:center;min-width:14px;height:14px;padding:0 2px;border:1px solid #fff;border-radius:999px;background:#ed3754;color:#fff;font-size:9px;font-weight:750;line-height:1;pointer-events:none}
+
+/* Anonymous fan comments */
+.fan-comments{padding:18px 12px 20px;border-top:1px solid #edf0f4;background:#fff}
+.fan-comments h2{margin:0 0 10px;color:#1255b0;font-size:15px;font-weight:750}
+.fan-form{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.fan-input{width:100%;min-height:74px;padding:11px 13px;border:1px solid #dfe7f1;border-radius:13px;background:#f8faff;color:var(--ink);font:inherit;font-size:16px;line-height:1.4;resize:vertical;outline:none}
+.fan-input:focus{border-color:#1261d6;box-shadow:0 0 0 2px #1261d615}
+.fan-submit{border:0;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:750;padding:9px 17px;min-height:34px}
+.fan-submit:disabled{opacity:.45;cursor:default}
+.fan-status{align-self:flex-start;margin:0;color:var(--muted);font-size:10px;min-height:14px}
+.fan-privacy{margin:5px 0 0;color:var(--muted);font-size:10px}
+.fan-thread{display:grid;gap:9px;margin-top:16px}
+.fan-thread:empty{display:none}
+.fan-bubble{width:fit-content;max-width:96%;min-width:100px;padding:10px 13px;border:1px solid #e3ecf8;border-radius:4px 15px 15px 15px;background:#f1f6fd;overflow-wrap:anywhere}
+.fan-author{color:#1255b0;font-size:11px;font-weight:750}
+.fan-bubble p{margin:4px 0 0;font-size:13px;line-height:1.5;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -150,6 +166,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 </div>
 </section>
 <section id="feed" class="feed" aria-label="Latest photos"><p class="state" role="status">Loading…</p></section>
+<section id="fan-comments" class="fan-comments" aria-label="Fan comments" hidden><h2>Comments</h2><form class="fan-form"><textarea class="fan-input" aria-label="Write a comment" placeholder="Write a comment…" maxlength="300" rows="2" required></textarea><button type="submit" class="fan-submit" disabled>Comment</button><p class="fan-status" role="status">Connecting…</p></form><p class="fan-privacy">Your country flag is estimated from your internet connection using <a href="https://country.is/" target="_blank" rel="noopener noreferrer">Country.is</a> if needed.</p><div class="fan-thread" aria-live="polite"></div></section>
 <footer class="site-footer">© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
 <dialog id="viewer" aria-label="Mira Bluia photo"><button class="close" type="button" id="close" aria-label="Close photo">×</button><img id="full-photo" alt="Mira Bluia"></dialog>
@@ -178,7 +195,7 @@ const requestDialog=document.getElementById("request-dialog");
 document.getElementById("request-trigger").addEventListener("click",()=>{if(!requestDialog.open)requestDialog.showModal();});
 document.getElementById("request-close").addEventListener("click",()=>requestDialog.close());
 requestDialog.addEventListener("click",e=>{if(e.target===requestDialog)requestDialog.close();});
-import("/model-profile.js?v=20261217-1").catch(()=>{
+import("/model-profile.js?v=20261217-2").catch(()=>{
  const feed=document.getElementById("feed"),status=document.getElementById("cover-status"),dialog=document.getElementById("subscribe-dialog");
  feed.textContent="Could not load photos.";feed.classList.add("state");
  status.textContent="Cover unavailable";status.hidden=false;status.parentElement.classList.add("is-unavailable");
