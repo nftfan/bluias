@@ -1,3 +1,4 @@
+import {initFanComments} from "/model-comments.js?v=20261217-1";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 // Shared model profile logic. Set data-model-name, data-model-tag, data-model-index
@@ -11,6 +12,7 @@ const modelKey=profile.dataset.modelKey||"";
 const cutoff=Date.parse(profile.dataset.modelCutoff||"")||Infinity;
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config));
+const setCommentModel=initFanComments(db);
 const R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
 const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&(url.startsWith(R2_PUBLIC)||/\.(?:png|jpe?g|webp|gif)(?:[?#]|$)/i.test(url));
 const isModelTag=value=>/^models?(?: photos?)?$/i.test(normalizeTag(value));
@@ -56,6 +58,7 @@ function refresh(){
   if(dp&&dp.url!==coverUrl){coverUrl=dp.url;coverFrame.classList.remove("is-unavailable");coverStatus.textContent="Loading cover…";coverStatus.hidden=false;cover.src=dp.url;cover.hidden=false;avatarImg.src=dp.url;avatarImg.hidden=false;placeholder.hidden=true;}
   else if(!dp){coverUrl="";cover.hidden=true;cover.removeAttribute("src");avatarImg.hidden=true;avatarImg.removeAttribute("src");placeholder.hidden=false;coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");}
  }
+ setCommentModel(dp?.key||"");
  const seen=new Set(dp?[dp.url]:[]);
  posts=all.filter(p=>normalizeTag(p.tag)===tag).sort(newest).filter(p=>{if(seen.has(p.url))return false;seen.add(p.url);return true;});
  avatar.disabled=!posts.length;avatar.classList.toggle("has-story",posts.length>0);
