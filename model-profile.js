@@ -39,7 +39,7 @@ function lockedTile(post){
  b.append(img,lockIcon());b.addEventListener("click",openSubscribe);return b;
 }
 function render(){
- const state=loaded?(failed.vee||failed.pro?"Some photos could not load. Please reload the page.":"No photos yet."):"Loading latest photos…";
+ const state=loaded?(failed.vee||failed.pro?"Could not load photos.":"No photos yet"):"Loading…";
  const signature=JSON.stringify(posts.length?posts.map(p=>[p.key,p.url]):[state]);
  if(signature===lastRender)return;
  lastRender=signature;feed.replaceChildren();
