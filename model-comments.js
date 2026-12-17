@@ -59,19 +59,28 @@ export function initFanComments(db){
    else status.textContent="One comment per day across all models.";
   }
  }
+ function bubbleFor(c){
+  const bubble=document.createElement("article");bubble.className="fan-bubble";
+  const author=document.createElement("div");author.className="fan-author";author.textContent="Bluia Fan"+(flag(c.country)?" "+flag(c.country):"");
+  const body=document.createElement("p");body.textContent=c.text;
+  bubble.append(author,body);return bubble;
+ }
  function render(){
+  const comments=key?all.filter(c=>c.modelKey===key).sort((a,b)=>b.createdAt-a.createdAt):[];
   const fragment=document.createDocumentFragment();
-  all.filter(c=>c.modelKey===key).sort((a,b)=>b.createdAt-a.createdAt).forEach(c=>{
-   const bubble=document.createElement("article");bubble.className="fan-bubble";
-   const author=document.createElement("div");author.className="fan-author";author.textContent="Bluia Fan"+(flag(c.country)?" "+flag(c.country):"");
-   const body=document.createElement("p");body.textContent=c.text;
-   bubble.append(author,body);fragment.append(bubble);
-  });
+  comments.forEach(c=>fragment.append(bubbleFor(c)));
   thread.replaceChildren(fragment);
+  const chat=document.getElementById("chat-trigger"),badge=chat?.querySelector(".chat-notification"),recent=document.getElementById("chat-recent-comments"),recentThread=document.getElementById("chat-recent-thread");
+  if(badge){badge.hidden=!ready||!key;badge.textContent=String(comments.length);}
+  if(chat)chat.setAttribute("aria-label",ready&&key?"Open chat, "+comments.length+" fan comments":"Open chat");
+  if(recent&&recentThread){
+   recent.hidden=!ready||!key||!comments.length;
+   recentThread.replaceChildren(...comments.slice(0,5).map(bubbleFor));
+  }
  }
  section.hidden=false;
  onValue(ref(db,".info/serverTimeOffset"),snap=>{offset=Number(snap.val())||0;clockReady=true;state();},()=>{clockReady=true;state();});
- onValue(ref(db,ROOT),snap=>{all=unpack(snap);ready=true;readFailed=false;render();state();},()=>{ready=false;readFailed=true;state();});
+ onValue(ref(db,ROOT),snap=>{all=unpack(snap);ready=true;readFailed=false;render();state();},()=>{ready=false;readFailed=true;render();state();});
  input.addEventListener("input",state);
  window.addEventListener("storage",e=>{if(e.key===MARK)state();});
  document.addEventListener("visibilitychange",state);
@@ -96,6 +105,6 @@ export function initFanComments(db){
    console.warn("Bluia comment failed",error.code||error.message);
   }finally{busy=false;state();status.textContent=resultMessage;}
  });
- state();
+ render();state();
  return nextKey=>{const next=nextKey||"";if(next===key)return;key=next;render();state();};
 }
