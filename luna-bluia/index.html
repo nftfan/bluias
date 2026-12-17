@@ -166,7 +166,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 </div>
 </section>
 <section id="feed" class="feed" aria-label="Latest photos"><p class="state" role="status">Loading…</p></section>
-<section id="fan-comments" class="fan-comments" aria-label="Fan comments" hidden><h2>Comments</h2><form class="fan-form"><textarea class="fan-input" aria-label="Write a comment" placeholder="Write a comment…" maxlength="300" rows="2" required></textarea><button type="submit" class="fan-submit" disabled>Comment</button><p class="fan-status" role="status">Connecting…</p></form><p class="fan-privacy">Your country flag is estimated from your internet connection using <a href="https://country.is/" target="_blank" rel="noopener noreferrer">Country.is</a> if needed.</p><div class="fan-thread" aria-live="polite"></div></section>
+<section id="fan-comments" class="fan-comments" aria-label="Fan comments"><h2>Comments</h2><form class="fan-form"><textarea class="fan-input" aria-label="Write a comment" placeholder="Write a comment…" maxlength="300" rows="2" required></textarea><button type="submit" class="fan-submit" disabled>Comment</button><p class="fan-status" role="status">Connecting…</p></form><p class="fan-privacy">Your country flag is estimated from your internet connection using <a href="https://country.is/" target="_blank" rel="noopener noreferrer">Country.is</a> if needed.</p><div class="fan-thread" aria-live="polite"></div></section>
 <footer class="site-footer">© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
 <dialog id="viewer" aria-label="Luna Bluia photo"><button class="close" type="button" id="close" aria-label="Close photo">×</button><img id="full-photo" alt="Luna Bluia"></dialog>
@@ -195,8 +195,9 @@ const requestDialog=document.getElementById("request-dialog");
 document.getElementById("request-trigger").addEventListener("click",()=>{if(!requestDialog.open)requestDialog.showModal();});
 document.getElementById("request-close").addEventListener("click",()=>requestDialog.close());
 requestDialog.addEventListener("click",e=>{if(e.target===requestDialog)requestDialog.close();});
-import("/model-profile.js?v=20261217-2").catch(()=>{
+import("/model-profile.js?v=20261217-3").catch(()=>{
  const feed=document.getElementById("feed"),status=document.getElementById("cover-status"),dialog=document.getElementById("subscribe-dialog");
+ const commentStatus=document.querySelector(".fan-status");if(commentStatus)commentStatus.textContent="Comments are temporarily unavailable.";
  feed.textContent="Could not load photos.";feed.classList.add("state");
  status.textContent="Cover unavailable";status.hidden=false;status.parentElement.classList.add("is-unavailable");
  document.getElementById("subscribe").onclick=()=>dialog.showModal();
