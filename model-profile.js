@@ -1,4 +1,4 @@
-import {initFanComments} from "/model-comments.js?v=20261217-2";
+import {initFanComments} from "/model-comments.js?v=20261217-3";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 // Shared model profile logic. Set data-model-name, data-model-tag, data-model-index
