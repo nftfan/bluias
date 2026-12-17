@@ -251,9 +251,6 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .videos-dialog .pay{background:linear-gradient(110deg,#d62d53,#ef4e76)}
 @media(max-width:390px){.creator-name-and-status{gap:3px}.creator-name-and-status h1{font-size:13px}.watch-videos-capsule{font-size:8px;padding:3px 5px;gap:3px}.watch-videos-capsule svg{width:11px;height:11px}.creator-profile-actions .subscribe{font-size:9px}}
 
-.models-grid .model-comment-count{position:absolute;z-index:2;top:5px;right:5px;display:inline-flex;align-items:center;gap:3px;padding:3px 6px;border-radius:999px;background:#ffffffe0;color:#173b69;font-size:10px;font-weight:750;line-height:1.2;pointer-events:none}
-.models-grid .model-comment-count[hidden]{display:none}
-.model-comment-count svg{width:11px;height:11px}
 </style></head>
 <body><main class="app">
 
@@ -365,12 +362,7 @@ let fanCommentCounts=null;
 watchCommentCounts(db,counts=>{
  fanCommentCounts=counts;
  queueMicrotask(()=>{if(activeGallery===TOP_MODELS)renderGallery(true);});
- document.querySelectorAll(".model-comment-count").forEach(el=>{
-  const count=counts?.get(el.dataset.modelKey)||0;
-  el.hidden=counts===null;
-  el.querySelector("span").textContent=String(count);
-  el.setAttribute("aria-label",count+" comments");
- });
+
 });
 const presence=document.getElementById("channel-presence"),presenceText=document.getElementById("presence-text");
 let presenceReady=false,channelConnected=false;
@@ -694,10 +686,7 @@ function renderGallery(preserveScroll=false){
     const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";const profileUrl=new URL(model.url,location.origin);profileUrl.searchParams.set("v","20261217-4");link.href=profileUrl.pathname+profileUrl.search;link.setAttribute("aria-label","Visit "+model.name+"'s profile");
     const img=document.createElement("img");img.src=item.url;img.alt=model.name;img.loading="lazy";img.decoding="async";
     const name=document.createElement("span");name.className="model-profile-name";name.textContent=model.name;
-    const count=document.createElement("span");count.className="model-comment-count";count.dataset.modelKey=item.key;count.hidden=fanCommentCounts===null;
-    const total=fanCommentCounts?.get(item.key)||0;count.setAttribute("aria-label",total+" comments");
-    count.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8 8.5 8.5 0 0 1-3.5-.8L4 20l1.3-4.1A8 8 0 1 1 20 11.5Z"/></svg><span></span>';count.querySelector("span").textContent=String(total);
-    link.append(img,name,count);row.append(link);
+    link.append(img,name);row.append(link);
    });
   }else{
    const visible=chosen.slice(0,6),clearIndex=chooseClearPhoto(activeGallery,chosen);
