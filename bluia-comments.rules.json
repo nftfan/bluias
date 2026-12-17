@@ -1,0 +1,31 @@
+{
+  "rules": {
+    "bluiaFanCommentsV1": {
+      ".read": true,
+      "$day": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['modelKey','text','country','dayStart','createdAt']) && $day === (newData.child('dayStart').val() + '') && newData.child('dayStart').val() === now - (now % 86400000)",
+          "modelKey": {
+            ".validate": "newData.isString() && newData.val().length <= 220 && newData.val().matches(/^(vee|pro)-.+$/)"
+          },
+          "text": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300"
+          },
+          "country": {
+            ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches(/^[A-Z]{2}$/))"
+          },
+          "dayStart": {
+            ".validate": "newData.isNumber()"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber() && newData.val() === now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}
