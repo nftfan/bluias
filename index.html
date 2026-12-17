@@ -687,7 +687,8 @@ function renderGallery(preserveScroll=false){
     const params=new URLSearchParams({name:first,key:item.key});
     publishedByKey.set(item.key,{name,url:"/model/?"+params.toString()});
    }
-   const ranked=activeGallery===TOP_MODELS?chosen.slice().sort((a,b)=>(fanCommentCounts?.get(b.key)||0)-(fanCommentCounts?.get(a.key)||0)):chosen;
+   const ranked=activeGallery===TOP_MODELS?chosen.filter(item=>(fanCommentCounts?.get(item.key)||0)>0).sort((a,b)=>(fanCommentCounts?.get(b.key)||0)-(fanCommentCounts?.get(a.key)||0)):chosen;
+   if(activeGallery===TOP_MODELS&&!ranked.length){const empty=document.createElement("p");empty.className="preview-empty";empty.textContent=fanCommentCounts===null?"Loading top models…":"No models with comments yet.";fragment.append(empty);}
    ranked.forEach(item=>{
     const model=publishedByKey.get(item.key);
     const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";const profileUrl=new URL(model.url,location.origin);profileUrl.searchParams.set("v","20261217-4");link.href=profileUrl.pathname+profileUrl.search;link.setAttribute("aria-label","Visit "+model.name+"'s profile");
