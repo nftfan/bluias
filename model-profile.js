@@ -1,4 +1,4 @@
-import {initFanComments} from "/model-comments.js?v=20261217-1";
+import {initFanComments} from "/model-comments.js?v=20261217-2";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 // Shared model profile logic. Set data-model-name, data-model-tag, data-model-index
@@ -12,7 +12,8 @@ const modelKey=profile.dataset.modelKey||"";
 const cutoff=Date.parse(profile.dataset.modelCutoff||"")||Infinity;
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config));
-const setCommentModel=initFanComments(db);
+let setCommentModel=()=>{};
+try{setCommentModel=initFanComments(db);}catch(error){console.warn("Comments initialization failed",error);const status=document.querySelector(".fan-status");if(status)status.textContent="Comments are temporarily unavailable."; }
 const R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
 const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&(url.startsWith(R2_PUBLIC)||/\.(?:png|jpe?g|webp|gif)(?:[?#]|$)/i.test(url));
 const isModelTag=value=>/^models?(?: photos?)?$/i.test(normalizeTag(value));
