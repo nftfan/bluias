@@ -251,7 +251,8 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .videos-dialog .pay{background:linear-gradient(110deg,#d62d53,#ef4e76)}
 @media(max-width:390px){.creator-name-and-status{gap:3px}.creator-name-and-status h1{font-size:13px}.watch-videos-capsule{font-size:8px;padding:3px 5px;gap:3px}.watch-videos-capsule svg{width:11px;height:11px}.creator-profile-actions .subscribe{font-size:9px}}
 
-</style></head>
+</style>
+<link rel="stylesheet" href="/subscription-payment.css?v=20261217-1"></head>
 <body><main class="app">
 
 <section class="creator-profile" aria-label="Bluia Sisters profile">
@@ -292,37 +293,37 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 </section>
 <footer>© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
-<dialog id="subscribe-dialog" class="dialog" aria-labelledby="modal-heading"><div class="dialog-line"></div><div class="dialog-content">
-<button type="button" class="dialog-close" id="dialog-close" aria-label="Close">×</button>
-<div class="dialog-crown" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg></div>
-<h2 id="modal-heading">Unlock the Full Gallery ♡</h2>
-<p>Subscribe for access to the full Bluia Sisters gallery, previous posts, exclusive photos, videos and future updates.</p>
-<div class="notice"><strong>Use your preferred email at Stripe checkout.</strong><p>You'll receive full channel access information at the same email address you use for payment, after your subscription is verified.</p></div>
-<div class="price">$5 <small>/ month</small></div>
-<button class="pay pay-step" id="show-payment-info" type="button">Continue to Stripe · $5/month</button>
-<p class="small">Recurring monthly subscription. Access is arranged after payment verification. Need help? <a href="mailto:vbluia@outlook.com">Contact support</a>.</p>
+<dialog id="subscribe-dialog" class="dialog pro-payment-dialog" aria-labelledby="modal-heading">
+<div class="pro-payment-content">
+<button type="button" class="pro-close" id="dialog-close" aria-label="Close subscription">×</button>
+<div class="pro-heading"><span class="pro-crown" aria-hidden="true">♛</span><div><h2 id="modal-heading">Bluia Pro</h2><p>Unlock the full gallery, videos and updates.</p></div></div>
+<div class="pro-options">
+<div class="pro-option pro-stripe">
+<a class="pro-option-row" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">
+<span class="pro-method-icon pro-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>
+<span class="pro-option-name"><strong>Buy with Stripe</strong><small>Recurring subscription</small></span><span class="pro-amount"><strong>$5</strong><small>/ month</small></span><span class="pro-arrow" aria-hidden="true">↗</span>
+</a>
+<p class="pro-stripe-note">Your Pro link will be emailed to your checkout email after payment verification.</p>
+</div>
+<details class="pro-option pro-crypto">
+<summary class="pro-option-row"><span class="pro-method-icon pro-crypto-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 5 12l7 4 7-4-7-10ZM5 14l7 8 7-8-7 4-7-4Z"/></svg></span><span class="pro-option-name"><strong>Buy with Crypto</strong><small>USDT · Ethereum (ERC-20)</small></span><span class="pro-amount"><strong>$10</strong><small>2 months</small></span><span class="pro-chevron" aria-hidden="true">⌄</span></summary>
+<div class="pro-crypto-body"><p>Send exactly <strong>10 USDT</strong> via <strong>Ethereum (ERC-20)</strong> to this wallet. Do not use another network.</p>
+<div class="pro-wallet"><code id="pro-wallet-address">0xd538e3AaCE8D5A907d53e25E0FDa342aA724307c</code><button type="button" id="pro-copy-wallet" class="pro-copy" aria-label="Copy wallet address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div>
+<span id="pro-copy-status" class="pro-copy-status" role="status" aria-live="polite"></span>
+<p>After payment, email the wallet address you sent from. Your Pro subscription URL will be sent to your email after verification.</p>
+<a class="pro-email" href="mailto:vbluia@outlook.com?subject=Bluia%20Pro%20%E2%80%94%20crypto%20payment&amp;body=Hello%20Bluia%20Sisters%2C%0A%0AI%20have%20paid%2010%20USDT%20(Ethereum%20ERC-20)%20for%202%20months%20of%20Pro%20access.%0A%0ASender%20wallet%20address%3A%0ATransaction%20hash%20(if%20available)%3A%0A%0APlease%20send%20my%20Pro%20subscription%20URL%20to%20this%20email."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Email payment details <span aria-hidden="true">↗</span></a>
+</div></details>
+</div><p class="pro-help">Need help? <a href="mailto:vbluia@outlook.com">Contact support</a></p>
 </div></dialog>
-<dialog id="payment-info-dialog" class="dialog" aria-labelledby="payment-info-heading">
-<div class="dialog-line"></div>
-<div class="dialog-content">
-<button type="button" class="dialog-close" id="payment-info-close" aria-label="Close">×</button>
-<div class="dialog-crown" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg></div>
-<h2 id="payment-info-heading">How you'll receive Pro access</h2>
-<p>When you subscribe through Stripe, enter an email address you can access. After your payment is verified, the Bluia Sisters Pro access link will be sent to <strong>the email address used at checkout</strong>.</p>
-<div class="notice"><strong>Important: use the correct email</strong><p>Look out for your Pro link in your inbox (and spam folder). Access details are sent after payment verification, not instantly on this page.</p></div>
-<div class="price">$5 <small>/ month · recurring</small></div>
-<a class="pay" id="stripe-checkout" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">Proceed to secure Stripe checkout ↗</a>
-<button type="button" class="payment-back" id="payment-info-back">Back to subscription details</button>
-<p class="small">Need help? <a href="mailto:vbluia@outlook.com">Email Bluia Sisters support</a>.</p>
-</div></dialog>
+<script src="/subscription-payment.js?v=20261217-1"></script>
 <dialog id="close-friends-dialog" class="dialog friends-dialog" aria-labelledby="friends-heading"><div class="dialog-line"></div><div class="dialog-content">
 <button type="button" class="dialog-close" id="friends-close" aria-label="Close">×</button>
 <h2 id="friends-heading">Instagram Close Friends ♡</h2>
-<p><strong>You must be an active subscriber to become my Close Friend on Instagram.</strong> Submit your Instagram username and the email used for your Stripe payment. You can submit your details even before subscribing.</p>
+<p><strong>You must be an active subscriber to become my Close Friend on Instagram.</strong> Submit your Instagram username and the email used at Stripe checkout or to confirm your crypto payment. You can submit your details even before subscribing.</p>
 <form id="friends-form">
 <label class="visitor-label" for="instagram-username">Instagram username</label>
 <input id="instagram-username" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="@yourusername" required aria-label="Instagram username">
-<label class="visitor-label" for="friends-payment-email">Email used for Stripe payment</label><input id="friends-payment-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required><button type="submit" class="visitor-submit" id="friends-submit">Submit Close Friends request</button>
+<label class="visitor-label" for="friends-payment-email">Payment email</label><input id="friends-payment-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required><button type="submit" class="visitor-submit" id="friends-submit">Submit Close Friends request</button>
 </form>
 <p id="friends-status" class="visitor-status" role="status" aria-live="polite"></p>
 <button type="button" class="visitor-upgrade" id="friends-subscribe">Subscribe to Close Friends ♛</button>
@@ -335,7 +336,7 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <h2 id="archive-dialog-heading">Want to see previous posts?</h2>
 <p>Today's updates are free to explore. Become a member to access earlier Bluia Sisters posts and the full photo collections.</p>
 <button class="pay pay-step" id="archive-subscribe" type="button">Subscribe to unlock older posts</button>
-<p class="small">Membership is $5 per month. Your Pro access details arrive at the email used for Stripe payment after verification.</p>
+<p class="small">Pro access details arrive by email after payment verification.</p>
 </div></dialog>
 <dialog id="videos-dialog" class="dialog videos-dialog" aria-labelledby="videos-dialog-heading">
 <div class="dialog-line"></div><div class="dialog-content">
@@ -347,8 +348,8 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <div class="video-empty" id="video-empty" hidden>Video preview isn't available yet.</div>
 </div>
 <p class="video-membership-message">Become a member to watch videos and enjoy the full Bluia Sisters gallery.</p>
-<button type="button" class="pay pay-step" id="videos-subscribe">Subscribe · $5/month</button>
-<p class="small">Access details will be sent to your Stripe payment email after verification.</p>
+<button type="button" class="pay pay-step" id="videos-subscribe">Subscribe to Pro</button>
+<p class="small">Access details will be sent by email after payment verification.</p>
 </div></dialog>
 <dialog id="photo-dialog" class="photo-dialog" aria-label="View full-size photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Channel photo enlarged"></div></dialog>
 <script type="module">
@@ -395,15 +396,6 @@ document.getElementById("videos-subscribe").addEventListener("click",()=>{videos
 document.getElementById("archive-dialog-close").addEventListener("click",()=>previousDialog.close());
 previousDialog.addEventListener("click",event=>{if(event.target===previousDialog)previousDialog.close();});
 document.getElementById("archive-subscribe").addEventListener("click",()=>{previousDialog.close();modal.showModal();});
-const paymentInfoDialog=document.getElementById("payment-info-dialog");
-document.getElementById("show-payment-info").addEventListener("click",()=>{
- modal.close();paymentInfoDialog.showModal();
-});
-document.getElementById("payment-info-close").addEventListener("click",()=>paymentInfoDialog.close());
-document.getElementById("payment-info-back").addEventListener("click",()=>{
- paymentInfoDialog.close();modal.showModal();
-});
-paymentInfoDialog.addEventListener("click",event=>{if(event.target===paymentInfoDialog)paymentInfoDialog.close();});
 
 const friendsDialog=document.getElementById("close-friends-dialog"),friendsForm=document.getElementById("friends-form"),friendsInput=document.getElementById("instagram-username"),friendsStatus=document.getElementById("friends-status"),friendsSend=document.getElementById("friends-submit");
 document.getElementById("close-friends-trigger")?.addEventListener("click",()=>{friendsStatus.textContent="";friendsDialog.showModal();});
