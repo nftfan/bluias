@@ -47,7 +47,7 @@ export function initFanComments(db){
  const section=document.getElementById("fan-comments");
  if(!section)return ()=>{};
  const form=section.querySelector("form"),input=section.querySelector("textarea"),button=section.querySelector("button"),status=section.querySelector(".fan-status"),thread=section.querySelector(".fan-thread");
- let key="",all=[],ready=false,busy=false,offset=0,readFailed=false,clockReady=false;
+ let key=document.querySelector("main[data-model-name]")?.dataset.modelKey||"",all=[],ready=false,busy=false,offset=0,readFailed=false,clockReady=false;
  const today=()=>Math.floor((Date.now()+offset)/DAY)*DAY;
  function marked(){try{return localStorage.getItem(MARK)===String(today());}catch{return false;}}
  function state(){
