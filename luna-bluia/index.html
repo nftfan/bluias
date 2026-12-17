@@ -154,6 +154,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .fan-bubble{width:fit-content;max-width:96%;min-width:100px;padding:10px 13px;border:1px solid #e3ecf8;border-radius:4px 15px 15px 15px;background:#f1f6fd;overflow-wrap:anywhere}
 .fan-author{color:#1255b0;font-size:11px;font-weight:750}
 .fan-bubble p{margin:4px 0 0;font-size:13px;line-height:1.5;white-space:pre-wrap}
+
+.fan-country-info{font-size:10px;color:var(--muted);margin-top:5px}
+.fan-country-info summary{cursor:pointer;width:fit-content}
+.fan-country-info p{margin:4px 0}
 </style>
 </head>
 <body>
@@ -166,7 +170,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 </div>
 </section>
 <section id="feed" class="feed" aria-label="Latest photos"><p class="state" role="status">Loading…</p></section>
-<section id="fan-comments" class="fan-comments" aria-label="Fan comments"><h2>Comments</h2><form class="fan-form"><textarea class="fan-input" aria-label="Write a comment" placeholder="Write a comment…" maxlength="300" rows="2" required></textarea><button type="submit" class="fan-submit" disabled>Comment</button><p class="fan-status" role="status">Connecting…</p></form><p class="fan-privacy">Your country flag is estimated from your internet connection using <a href="https://country.is/" target="_blank" rel="noopener noreferrer">Country.is</a> if needed.</p><div class="fan-thread" aria-live="polite"></div></section>
+<section id="fan-comments" class="fan-comments" aria-label="Fan comments"><h2>Comments</h2><form class="fan-form"><textarea class="fan-input" aria-describedby="fan-country-info" aria-label="Write a comment" placeholder="Write a comment…" maxlength="300" rows="2" required></textarea><button type="submit" class="fan-submit" disabled>Comment</button><p class="fan-status" role="status">Connecting…</p></form><details class="fan-country-info" id="fan-country-info"><summary>Privacy</summary><p>Country flags use an approximate country lookup. Country.is may process your IP address.</p></details><div class="fan-thread" aria-live="polite"></div></section>
 <footer class="site-footer">© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
 <dialog id="viewer" aria-label="Luna Bluia photo"><button class="close" type="button" id="close" aria-label="Close photo">×</button><img id="full-photo" alt="Luna Bluia"></dialog>
