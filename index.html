@@ -355,7 +355,7 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 </div></dialog>
 <dialog id="photo-dialog" class="photo-dialog" aria-label="View full-size photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Channel photo enlarged"></div></dialog>
 <script type="module">
-import {watchCommentCounts} from "/model-comments.js?v=20261217-1";
+import {watchCommentCounts} from "/model-comments.js?v=20261217-2";
 
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
@@ -685,7 +685,7 @@ function renderGallery(){
    }
    chosen.forEach(item=>{
     const model=publishedByKey.get(item.key);
-    const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";link.href=model.url;link.setAttribute("aria-label","Visit "+model.name+"'s profile");
+    const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";const profileUrl=new URL(model.url,location.origin);profileUrl.searchParams.set("v","20261217-3");link.href=profileUrl.pathname+profileUrl.search;link.setAttribute("aria-label","Visit "+model.name+"'s profile");
     const img=document.createElement("img");img.src=item.url;img.alt=model.name;img.loading="lazy";img.decoding="async";
     const name=document.createElement("span");name.className="model-profile-name";name.textContent=model.name;
     const count=document.createElement("span");count.className="model-comment-count";count.dataset.modelKey=item.key;count.hidden=fanCommentCounts===null;
