@@ -274,6 +274,9 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 #album-dialog .album-instructions{margin:0 0 13px;color:#d9cbd9;font-size:12px;line-height:1.5}
 #album-dialog .album-buy{min-height:43px;gap:8px;font-size:13px}
 #album-dialog .album-buy svg{width:17px;height:17px;flex:none}
+/* Keep all five profile metrics readable alongside the avatar on small phones. */
+@media(max-width:480px){.profile-metrics{gap:4px}.profile-metric{flex:1 1 0;min-width:0}.profile-metric span{font-size:8px;white-space:nowrap}.profile-metric strong{font-size:12px}}
+@media(max-width:350px){.creator-avatar{width:62px;height:62px;margin-top:-30px}.creator-overlap{gap:5px}.profile-metrics{gap:2px}.profile-metric span{font-size:7.5px}}
 </style>
 <link rel="stylesheet" href="/subscription-payment.css?v=20261217-1"></head>
 <body><main class="app">
@@ -290,6 +293,7 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <div class="profile-metrics" aria-label="Content overview">
 <div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m4 18 5.5-5.5 3.5 3.5 3-3L21 18"/></svg><strong id="profile-photo-total">–</strong><span>Photos</span></div>
 <div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg><strong id="profile-video-total">50</strong><span>Videos</span></div>
+<div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="6" width="13" height="14" rx="2"/><path d="M17 3H5a2 2 0 0 0-2 2v12"/><circle cx="11" cy="10" r="1.2"/><path d="m8 17 3-3 2 2 3-3 4 4"/></svg><strong id="profile-album-total">–</strong><span>Albums</span></div>
 <div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><strong id="profile-collection-total">–</strong><span>Collections</span></div>
 <div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><strong id="profile-today-total">–</strong><span>Today</span></div>
 </div>
@@ -564,17 +568,18 @@ function updateProfileStats(){
  const pics=currentPictures(),tags=new Set(pics.map(p=>normalizeTag(p.tag).toLocaleLowerCase()).filter(Boolean));
  const today=todaysPosts();
  document.getElementById("profile-photo-total").textContent=String(pics.length);
+ if(veeLoaded&&proLoaded)document.getElementById("profile-album-total").textContent=String(pics.filter(p=>isAlbumTag(p.tag)).length);
  document.getElementById("profile-collection-total").textContent=String(tags.size);
  document.getElementById("profile-today-total").textContent=String(today.length);
 }
 function currentPictures(){
  return [...veeGallery.values(),...proGallery.values()].sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
 }
-function addTabCount(tab,count){
+function addTabCount(tab,count,unit="media"){
  const badge=document.createElement("span");
  badge.className="tab-media-count";
  badge.textContent=String(count);
- badge.setAttribute("aria-label",count+" media");
+ badge.setAttribute("aria-label",count+" "+unit);
  tab.append(badge);
 }
 function refreshLatestCount(){
@@ -691,7 +696,7 @@ function renderGallery(preserveScroll=false){
  models.addEventListener("click",()=>{activeGallery=MODELS;renderGallery();});buttons.append(models);
  const latest=document.createElement("button");latest.id="preview-latest";latest.type="button";latest.className="preview-tab";latest.setAttribute("role","tab");latest.setAttribute("aria-selected",String(activeGallery==="latest"));latest.textContent="Latest";addTabCount(latest,todaysPosts().filter(p=>p.url||p.videoUrl).length);
  latest.addEventListener("click",()=>{activeGallery="latest";latestInitialized=false;previousPromptShown=false;renderGallery();});buttons.append(latest);
- const albums=document.createElement("button");albums.id="preview-albums";albums.type="button";albums.className="preview-tab";albums.setAttribute("role","tab");albums.setAttribute("aria-selected",String(activeGallery===ALBUMS));albums.textContent="Albums";albums.addEventListener("click",selectAlbums);buttons.append(albums);
+ const albums=document.createElement("button");albums.id="preview-albums";albums.type="button";albums.className="preview-tab";albums.setAttribute("role","tab");albums.setAttribute("aria-selected",String(activeGallery===ALBUMS));albums.textContent="Albums";addTabCount(albums,groups.get(ALBUMS)?.posts.length||0,"albums");albums.addEventListener("click",selectAlbums);buttons.append(albums);
  for(const [key,group] of entries){
   if(key===MODELS||key===ALBUMS)continue;
   const tab=document.createElement("button");tab.type="button";tab.className="preview-tab";tab.setAttribute("role","tab");tab.setAttribute("aria-selected",String(activeGallery===key));const crown=document.createElement("span");crown.className="tab-crown";crown.setAttribute("aria-hidden","true");crown.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg>';
