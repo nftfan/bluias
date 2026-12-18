@@ -559,9 +559,9 @@ function openAlbum(post){
  if(!albumDialog.open)albumDialog.showModal();
 }
 function makeAlbumTile(post){
- const button=document.createElement("button");button.type="button";button.className="album-tile";button.setAttribute("aria-label","Request album "+albumCode(post)+" — 20 Photos, $5");button.setAttribute("aria-haspopup","dialog");
+ const button=document.createElement("button");button.type="button";button.className="album-tile";button.setAttribute("aria-label","Request album "+albumCode(post)+" — 20 Photos");button.setAttribute("aria-haspopup","dialog");
  const img=document.createElement("img");img.src=post.url;img.alt="Album cover";img.loading="lazy";img.decoding="async";
- const label=document.createElement("span");label.className="album-photo-count";label.textContent="20 Photos · $5";
+ const label=document.createElement("span");label.className="album-photo-count";label.textContent="20 Photos";
  button.append(img,label);button.addEventListener("click",()=>openAlbum(post));return button;
 }
 function updateProfileStats(){
