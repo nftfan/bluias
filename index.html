@@ -549,13 +549,45 @@ function channelDay(value){
 }
 function isModelTag(tag){return /^models?(?: photos?)?$/i.test(normalizeTag(tag));}
 function isAlbumTag(tag){return normalizeTag(tag).toLowerCase()===ALBUMS;}
-// The source-qualified Firebase record key is permanent and unique across both feeds.
-function albumCode(post){return "ALB-"+post.key;}
+// Stable, random-looking four-letter codes derived from source-qualified post IDs.
+// Allocate oldest first and resolve collisions so newer albums do not change existing codes.
+const ALBUM_CODE_SPACE=26**4;
+let albumCodeIndex=new Map();
+function albumCodeSeed(key){
+ let hash=2166136261;
+ for(const char of key)hash=Math.imul(hash^char.charCodeAt(0),16777619)>>>0;
+ return hash%ALBUM_CODE_SPACE;
+}
+function albumCodeLetters(value){
+ let code="";
+ for(let i=0;i<4;i++){code=String.fromCharCode(65+value%26)+code;value=Math.floor(value/26);}
+ return code;
+}
+function buildAlbumCodes(posts){
+ const unique=new Map();
+ for(const post of posts)if(post.url&&isAlbumTag(post.tag))unique.set(post.key,post);
+ const ordered=[...unique.values()].sort((a,b)=>a.time-b.time||(a.key<b.key?-1:a.key>b.key?1:0));
+ const codes=new Map(),used=new Set();
+ for(const post of ordered){
+  if(used.size>=ALBUM_CODE_SPACE)break;
+  let value=albumCodeSeed(post.key);
+  while(used.has(value))value=(value+1)%ALBUM_CODE_SPACE;
+  used.add(value);codes.set(post.key,albumCodeLetters(value));
+ }
+ return codes;
+}
+function refreshAlbumCodes(pictures=currentPictures()){
+ albumCodeIndex=buildAlbumCodes([...pictures,...todaysPosts()]);
+}
+function albumCode(post){
+ if(!albumCodeIndex.has(post.key))albumCodeIndex=buildAlbumCodes([...currentPictures(),...todaysPosts(),post]);
+ return albumCodeIndex.get(post.key)||albumCodeLetters(albumCodeSeed(post.key));
+}
 function openAlbum(post){
  const code=albumCode(post);
  albumCodeDisplay.textContent=code;
  albumCover.src=post.url;
- albumBuy.href="mailto:vbluia@outlook.com?subject="+encodeURIComponent("Album purchase request — "+code)+"&body="+encodeURIComponent("Hello Bluia Sisters,\n\nI would like to purchase this full album of 20 high-quality photos for $5.\n\nAlbum code: "+code+"\nCover: "+post.url+"\n\nPlease send me the album purchase link by email.\n\nThank you.");
+ albumBuy.href="mailto:vbluia@outlook.com?subject="+encodeURIComponent("Album purchase request — "+code)+"&body="+encodeURIComponent("Hello Bluia Sisters,\n\nI would like to purchase this full album of 20 high-quality photos for $5.\n\nAlbum code: "+code+"\n\nPlease send me the album purchase link by email.\n\nThank you.");
  if(!albumDialog.open)albumDialog.showModal();
 }
 function makeAlbumTile(post){
@@ -680,6 +712,7 @@ function renderGallery(preserveScroll=false){
  const previousScroll=feed.scrollTop;
  if(!veeLoaded||!proLoaded)return;
  const pictures=currentPictures();
+ refreshAlbumCodes(pictures);
  updateProfileStats();
  const groups=new Map();
  for(const post of pictures){
@@ -799,7 +832,7 @@ function receiveToday(kind,snapshot){
   next.set(child.key,{key:kind+"-"+child.key,time,url,videoUrl,text,tag:normalizeTag(val.photoTag)});
  });
  if(kind==="vee"){veeToday=next;veeTodayLoaded=true;}else{proToday=next;proTodayLoaded=true;}
- renderLatest();refreshLatestCount();updateProfileStats();
+ refreshAlbumCodes();renderLatest();refreshLatestCount();updateProfileStats();
 }
 function subscribeGallery(kind,path){
  const source=ref(db,path);
