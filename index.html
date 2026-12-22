@@ -277,6 +277,19 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 /* Keep all five profile metrics readable alongside the avatar on small phones. */
 @media(max-width:480px){.profile-metrics{gap:4px}.profile-metric{flex:1 1 0;min-width:0}.profile-metric span{font-size:8px;white-space:nowrap}.profile-metric strong{font-size:12px}}
 @media(max-width:350px){.creator-avatar{width:62px;height:62px;margin-top:-30px}.creator-overlap{gap:5px}.profile-metrics{gap:2px}.profile-metric span{font-size:7.5px}}
+
+/* Two-photo polls, with both choices equally sized. */
+.vote-list{display:grid;gap:14px;width:100%;max-width:580px;margin:0 auto}
+.vote-round{padding:10px;border:1px solid #483848;border-radius:12px;background:#1a1520}
+.vote-round h2{margin:2px 0 10px;text-align:center;color:#fff4fb;font-size:15px;line-height:1.35;font-weight:780;letter-spacing:-.25px}
+.vote-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.vote-choice{display:flex;flex-direction:column;min-width:0;width:100%;padding:0;border:1px solid #5b4058;border-radius:9px;overflow:hidden;background:#261b2b;color:#fff;cursor:pointer}
+.vote-image{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;background:#241a2b}
+.vote-image img{display:block;width:100%;height:100%;object-fit:cover}
+.vote-label{display:flex;justify-content:center;align-items:center;width:100%;min-height:37px;padding:7px 4px;background:linear-gradient(115deg,#873865,#c13f7a);color:white;font-size:12px;font-weight:750}
+.vote-choice:focus-visible{outline:2px solid #f4a8ce;outline-offset:2px}
+#subscribe-dialog .vote-subscribe-note{margin:0 0 12px;padding:9px 10px;border:1px solid #765469;border-radius:9px;background:#30222e;color:#ffe4ef;font-size:12px;font-weight:700;line-height:1.4}
+#subscribe-dialog .vote-subscribe-note[hidden]{display:none}
 </style>
 <link rel="stylesheet" href="/subscription-payment.css?v=20261217-1"></head>
 <body><main class="app">
@@ -314,7 +327,7 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <a href="https://t.me/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Telegram @vbluia"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color:#36a9e3"><path d="M21.8 3.2 2.9 10.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 11.2-7.1c.5-.3 1-.1.6.3l-9.1 8.3-.4 4.8c.6 0 .8-.3 1.1-.6l2.3-2.2 4.8 3.5c.9.5 1.5.3 1.7-.8l3.1-15.1c.3-1.3-.5-1.8-1-1.4z"/></svg><span>Telegram @vbluia</span></a>
 </div>
 </section></template>
-<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-top-models">Top Models</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-latest">Latest</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-albums">Albums</button></nav>
+<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-top-models">Top Models</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-latest">Latest</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-albums">Albums</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-vote">Vote</button></nav>
 <section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters channel posts and photo previews">
 <div class="preview-loading" id="preview-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Loading today’s posts…</span></div>
 </section>
@@ -324,6 +337,7 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <div class="pro-payment-content">
 <button type="button" class="pro-close" id="dialog-close" aria-label="Close subscription">×</button>
 <div class="pro-heading"><span class="pro-crown" aria-hidden="true">♛</span><div><h2 id="modal-heading">Bluia Pro</h2><p>Unlock the full gallery, videos and updates.</p></div></div>
+<p class="vote-subscribe-note" id="vote-subscribe-note" hidden>Subscribe to Bluia Pro to vote for your favourite Bluia Sister.</p>
 <div class="pro-options">
 <div class="pro-option pro-stripe">
 <a class="pro-option-row" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">
@@ -489,7 +503,7 @@ const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.te
 const videoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url);
 const previewTabs=document.getElementById("preview-tabs");
 const ABOUT_ME=Symbol("about-me");
-const MODELS="models",TOP_MODELS="top-models",ALBUMS="albums";
+const MODELS="models",TOP_MODELS="top-models",ALBUMS="albums",VOTE="vote";
 let veeGallery=new Map(),proGallery=new Map(),veeLoaded=false,proLoaded=false,activeGallery="latest";
 let veeToday=new Map(),proToday=new Map(),veeTodayLoaded=false,proTodayLoaded=false,latestInitialized=false,latestDay="";
 let previousPromptShown=false,lastLatestScrollTop=0,latestTouchStart=null;
@@ -506,6 +520,21 @@ function selectAlbums(){
  renderGallery();
 }
 document.getElementById("preview-albums").addEventListener("click",selectAlbums);
+function selectVote(){
+ activeGallery=VOTE;
+ if(!veeLoaded||!proLoaded){
+  for(const tab of previewTabs.querySelectorAll('[role="tab"]'))tab.setAttribute("aria-selected",String(tab.id==="preview-vote"));
+  const loading=document.createElement("p");loading.className="preview-empty";loading.textContent="Loading votes…";feed.replaceChildren(loading);
+ }
+ renderGallery();
+}
+document.getElementById("preview-vote").addEventListener("click",selectVote);
+const voteSubscribeNote=document.getElementById("vote-subscribe-note");
+function openVoteSubscription(){
+ voteSubscribeNote.hidden=false;
+ if(!modal.open)modal.showModal();
+}
+modal.addEventListener("close",()=>{voteSubscribeNote.hidden=true;});
 let lastPageScrollY=window.scrollY;
 window.addEventListener("scroll",()=>{
  const y=window.scrollY,feedPosition=feed.getBoundingClientRect();
@@ -549,6 +578,28 @@ function channelDay(value){
 }
 function isModelTag(tag){return /^models?(?: photos?)?$/i.test(normalizeTag(tag));}
 function isAlbumTag(tag){return normalizeTag(tag).toLowerCase()===ALBUMS;}
+function isVoteTag(tag){return normalizeTag(tag).toLowerCase()===VOTE;}
+// Pair consecutive Vote uploads oldest-first, then show the newest complete poll first.
+function makeVotePairs(photos){
+ const ordered=photos.filter(post=>post.url&&isVoteTag(post.tag)).slice().sort((a,b)=>a.time-b.time||(a.key<b.key?-1:a.key>b.key?1:0));
+ const pairs=[];
+ for(let i=0;i+1<ordered.length;i+=2)pairs.push([ordered[i],ordered[i+1]]);
+ return pairs.reverse();
+}
+function makeVoteRound(pair){
+ const round=document.createElement("article");round.className="vote-round";
+ const heading=document.createElement("h2");heading.textContent="Vote for your favourite Bluia Sister";
+ const choices=document.createElement("div");choices.className="vote-options";
+ pair.forEach((post,index)=>{
+  const letter=index===0?"A":"B";
+  const choice=document.createElement("button");choice.type="button";choice.className="vote-choice";choice.setAttribute("aria-label","Vote for Bluia Sister "+letter+" — subscription required");choice.setAttribute("aria-haspopup","dialog");
+  const frame=document.createElement("span");frame.className="vote-image";
+  const img=document.createElement("img");img.src=post.url;img.alt="Bluia Sister "+letter;img.loading="lazy";img.decoding="async";
+  const label=document.createElement("span");label.className="vote-label";label.textContent="Vote "+letter;
+  frame.append(img);choice.append(frame,label);choice.addEventListener("click",openVoteSubscription);choices.append(choice);
+ });
+ round.append(heading,choices);return round;
+}
 // Stable, random-looking four-letter codes derived from source-qualified post IDs.
 // Allocate oldest first and resolve collisions so newer albums do not change existing codes.
 const ALBUM_CODE_SPACE=26**4;
@@ -722,7 +773,7 @@ function renderGallery(preserveScroll=false){
   groups.get(key).posts.push(post);
  }
  const entries=[...groups].sort((a,b)=>b[1].latest-a[1].latest||a[1].name.localeCompare(b[1].name));
- if(activeGallery!=="latest"&&activeGallery!==ABOUT_ME&&activeGallery!==MODELS&&activeGallery!==TOP_MODELS&&activeGallery!==ALBUMS&&!groups.has(activeGallery))activeGallery="latest";
+ if(activeGallery!=="latest"&&activeGallery!==ABOUT_ME&&activeGallery!==MODELS&&activeGallery!==TOP_MODELS&&activeGallery!==ALBUMS&&activeGallery!==VOTE&&!groups.has(activeGallery))activeGallery="latest";
  const buttons=document.createDocumentFragment();
  const top=document.createElement("button");top.id="preview-top-models";top.type="button";top.className="preview-tab";top.setAttribute("role","tab");top.setAttribute("aria-selected",String(activeGallery===TOP_MODELS));top.textContent="Top Models";top.addEventListener("click",()=>{activeGallery=TOP_MODELS;renderGallery();});buttons.append(top);
  const models=document.createElement("button");models.id="preview-models";models.type="button";models.className="preview-tab";models.setAttribute("role","tab");models.setAttribute("aria-selected",String(activeGallery===MODELS));models.textContent="Models";addTabCount(models,groups.get(MODELS)?.posts.length||0);
@@ -730,8 +781,9 @@ function renderGallery(preserveScroll=false){
  const latest=document.createElement("button");latest.id="preview-latest";latest.type="button";latest.className="preview-tab";latest.setAttribute("role","tab");latest.setAttribute("aria-selected",String(activeGallery==="latest"));latest.textContent="Latest";addTabCount(latest,todaysPosts().filter(p=>p.url||p.videoUrl).length);
  latest.addEventListener("click",()=>{activeGallery="latest";latestInitialized=false;previousPromptShown=false;renderGallery();});buttons.append(latest);
  const albums=document.createElement("button");albums.id="preview-albums";albums.type="button";albums.className="preview-tab";albums.setAttribute("role","tab");albums.setAttribute("aria-selected",String(activeGallery===ALBUMS));albums.textContent="Albums";addTabCount(albums,groups.get(ALBUMS)?.posts.length||0,"albums");albums.addEventListener("click",selectAlbums);buttons.append(albums);
+ const vote=document.createElement("button");vote.id="preview-vote";vote.type="button";vote.className="preview-tab";vote.setAttribute("role","tab");vote.setAttribute("aria-selected",String(activeGallery===VOTE));vote.textContent="Vote";vote.addEventListener("click",selectVote);buttons.append(vote);
  for(const [key,group] of entries){
-  if(key===MODELS||key===ALBUMS)continue;
+  if(key===MODELS||key===ALBUMS||key===VOTE)continue;
   const tab=document.createElement("button");tab.type="button";tab.className="preview-tab";tab.setAttribute("role","tab");tab.setAttribute("aria-selected",String(activeGallery===key));const crown=document.createElement("span");crown.className="tab-crown";crown.setAttribute("aria-hidden","true");crown.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg>';
   const name=document.createElement("span");name.textContent=group.name;tab.append(crown,name);addTabCount(tab,group.posts.length);
   tab.addEventListener("click",()=>{activeGallery=key;renderGallery();});
@@ -754,6 +806,17 @@ function renderGallery(preserveScroll=false){
    feed.replaceChildren(grid);
   }else{
    const empty=document.createElement("p");empty.className="preview-empty";empty.textContent="No albums yet.";feed.replaceChildren(empty);
+  }
+  feed.scrollTop=preserveScroll?previousScroll:0;return;
+ }
+ if(activeGallery===VOTE){
+  const pairs=makeVotePairs(groups.get(VOTE)?.posts||[]);
+  if(pairs.length){
+   const list=document.createElement("div");list.className="vote-list";
+   for(const pair of pairs)list.append(makeVoteRound(pair));
+   feed.replaceChildren(list);
+  }else{
+   const empty=document.createElement("p");empty.className="preview-empty";empty.textContent="No votes yet.";feed.replaceChildren(empty);
   }
   feed.scrollTop=preserveScroll?previousScroll:0;return;
  }
@@ -784,7 +847,7 @@ function renderGallery(preserveScroll=false){
    if(activeGallery===TOP_MODELS&&!ranked.length){const empty=document.createElement("p");empty.className="preview-empty";empty.textContent=fanCommentCounts===null?"Loading top models…":"No models with comments yet.";fragment.append(empty);}
    ranked.forEach(item=>{
     const model=publishedByKey.get(item.key);
-    const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";const profileUrl=new URL(model.url,location.origin);profileUrl.searchParams.set("v","20261217-4");link.href=profileUrl.pathname+profileUrl.search;link.setAttribute("aria-label","Visit "+model.name+"'s profile");
+    const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";const profileUrl=new URL(model.url,location.origin);profileUrl.searchParams.set("v","20261222-1");link.href=profileUrl.pathname+profileUrl.search;link.setAttribute("aria-label","Visit "+model.name+"'s profile");
     const img=document.createElement("img");img.src=item.url;img.alt=model.name;img.loading="lazy";img.decoding="async";
     const name=document.createElement("span");name.className="model-profile-name";name.textContent=model.name;
     link.append(img,name);row.append(link);
@@ -803,14 +866,14 @@ function renderGallery(preserveScroll=false){
 }
 function receiveGallery(kind,snapshot){
  const next=new Map();
- // Keep every Models and Albums photo, but retain the existing 300-record window for other galleries.
+ // Keep every Models, Albums and Vote photo, but retain the existing 300-record window for other galleries.
  const recentStart=Math.max(0,snapshot.size-300);
  let index=0;
  snapshot.forEach(child=>{
   const isRecent=index++>=recentStart;
   const val=child.val();if(!val||typeof val!=="object")return;
   const tag=normalizeTag(val.photoTag);
-  if(!isRecent&&!isModelTag(tag)&&!isAlbumTag(tag))return;
+  if(!isRecent&&!isModelTag(tag)&&!isAlbumTag(tag)&&!isVoteTag(tag))return;
   const time=typeof val.createdAt==="number"?val.createdAt:0;
   const url=val.photoUrl||val.imageUrl;
   if(!photoIsValid(url))return;
