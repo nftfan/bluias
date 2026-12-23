@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100e16"><meta name="description" content="Bluia Sisters: All updates in one page">
+<meta name="theme-color" content="#ffffff"><meta name="description" content="Bluia Sisters: All updates in one page">
 <link rel="canonical" href="https://www.bluias.com/"><title>Bluia Sisters | Daily Updates, Photos & Close Friends</title>
 <style>
 :root{color-scheme:dark;--bg:#100d15;--line:#3a2a3d;--muted:#c0b3c2;--gradient:linear-gradient(112deg,#833ab4,#c13584 50%,#e1306c,#f77737)}
@@ -302,7 +302,99 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 @media(prefers-reduced-motion:reduce){.cover-slide,.cover-model-name{transition:none}.cover-slide.is-active img,.cover-slide.is-outgoing img{animation:none}}
 .creator-details{padding:4px 12px 7px}
 </style>
-<link rel="stylesheet" href="/subscription-payment.css?v=20261217-1"></head>
+<link rel="stylesheet" href="/subscription-payment.css?v=20261217-1">
+<style id="homepage-color-theme">
+/* Homepage-only blue, red and white theme. */
+:root{color-scheme:light;--bg:#edf3fb;--line:#dce6f4;--muted:#526984;--blue:#1558bc;--blue-dark:#123a73;--blue-pale:#eef5ff;--red:#dc2444;--gradient:linear-gradient(115deg,#1459c3,#2378e0)}
+body{background:var(--bg);color:#16345a}
+a{color:var(--blue)}
+.app{background:#fff;border-inline:1px solid #dfe9f6}
+.creator-profile{background:#fff;border-bottom:1px solid #e1e9f4}
+.creator-cover,.model-cover-slideshow{background:radial-gradient(ellipse at 70% 20%,#e0edff,#f8fbff 65%)}
+.cover-slide::after{background:linear-gradient(to bottom,transparent 55%,rgba(255,255,255,.12) 72%,rgba(255,255,255,.75) 90%,#fff 100%)}
+.cover-model-name{color:#10356d;max-width:calc(100% - 145px);text-shadow:0 1px 3px #fff,0 0 8px #fff}
+.cover-status{color:var(--muted)}
+.cover-playback{background:#ffffffdb;border-color:#fff;color:var(--blue-dark);box-shadow:0 2px 8px #123a7326}
+.cover-playback:focus-visible,.cover-slide:focus-visible{outline-color:var(--blue)}
+.creator-profile-actions .subscribe,.cover-actions .subscribe{background:linear-gradient(110deg,#c81c38,#e72e4b);color:#fff;border-color:#fff4;box-shadow:0 3px 12px #bb193a42}
+.creator-profile-actions .subscribe svg{stroke:#fff}
+.creator-details{background:#fff}
+.creator-name-row h1{color:var(--blue-dark)}
+.creator-name-row .profile-online{background:#f3f7fd;border:1px solid #dce7f4;color:#526984}
+.creator-name-row .profile-online.is-online{color:#1558bc;background:#eaf3ff}
+.creator-name-row .profile-online.is-away{color:#ae2140;background:#fff2f5;border-color:#f8d5dc}
+.channel-presence.is-online .presence-dot{background:#2577e1;box-shadow:0 0 0 2px #2577e12a}
+.channel-presence.is-away .presence-dot{background:#dc2444;box-shadow:0 0 0 2px #dc244426}
+.watch-videos-capsule{border-color:#cfe0f8;background:#edf5ff;color:var(--blue)}
+.watch-videos-capsule svg{color:var(--blue)}
+.watch-videos-capsule:focus-visible{outline-color:var(--blue)}
+.preview-tabs{background:#fff;border-bottom:1px solid #dbe7f6;gap:6px;padding:5px 8px;box-shadow:0 3px 9px #163c6b0d}
+.preview-tab,#preview-albums{color:var(--blue-dark);background:#f1f6fc;border:1px solid #e5edf8;border-radius:8px}
+.preview-tab[aria-selected="true"],#preview-albums[aria-selected="true"]{background:var(--gradient);border-color:#1760c7;color:#fff}
+#preview-pro{color:var(--red);background:#fff3f5;border-color:#f8d8df}
+#preview-pro[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.preview-tab:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
+.preview-feed{background:#fff;scrollbar-color:#b1cef3 transparent}
+.preview-loading,.preview-empty,.empty{color:var(--muted)}
+.empty strong{color:var(--blue-dark)}
+.loading-spinner{border-color:#d8e6f9;border-top-color:#1664cb;border-right-color:var(--red);box-shadow:none}
+.preview-grid .preview-tile,.album-tile{background:#eef4fc;border-color:#dce7f4}
+.preview-grid .preview-tile:focus-visible,.album-tile:focus-visible,.gallery-load-more:focus-visible{outline-color:#1760c7}
+.models-grid .model-profile-name{background:linear-gradient(transparent,#103b77e8);color:#fff}
+.album-photo-count{background:linear-gradient(transparent,#102e5adc);color:#fff}
+.gallery-load-more{background:#eff5ff;border-color:#d1e1f7;color:var(--blue)}
+.gallery-subscribe{background:linear-gradient(145deg,#f3f7fe,#fff);border-color:#d0e0f6;box-shadow:0 6px 20px #163c6b0b}
+.gallery-crown{color:var(--red)}
+.gallery-subscribe strong{color:var(--blue-dark)}
+.gallery-subscribe p{color:var(--muted)}
+.gallery-subscribe button,.pay,.visitor-submit{background:linear-gradient(112deg,#c91d3a,#e73150);color:#fff}
+footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
+.dialog{background:#fff;color:#17365e;border-color:#d6e3f4;box-shadow:0 24px 80px #102e5a36}
+.dialog::backdrop{background:#102e5a99;backdrop-filter:blur(5px)}
+.dialog-line{background:linear-gradient(90deg,#1760c7,#1760c7 56%,#dc2444 56%,#dc2444)}
+.dialog-close{background:#eef4fc;color:#17365e}
+.dialog h2,.dialog .notice strong{color:var(--blue-dark)}
+.dialog p,.dialog .small,.price small{color:var(--muted)}
+.notice{background:#f1f6ff;border-color:#d4e4fa}
+.visitor-label,.visitor-count{color:#476482}
+#visitor-chat-message,.friends-dialog input{background:#fff;border-color:#ccdcf0;color:#17365e}
+#visitor-chat-message:focus,.friends-dialog input:focus{border-color:#1760c7;outline-color:#1760c7}
+.visitor-upgrade{background:#edf5ff;color:#1558bc;border-color:#cfe0f8}
+.visitor-status{color:#1558bc!important}
+.videos-dialog .dialog-line{background:linear-gradient(90deg,#1760c7,#1760c7 56%,#dc2444 56%,#dc2444)}
+.video-preview-frame{border-color:#d3e2f6;background:#ecf3fd}
+.video-empty{background:#edf5ff;color:#476482}
+.video-membership-message{color:var(--blue-dark)!important}
+.videos-dialog .pay{background:linear-gradient(112deg,#c91d3a,#e73150)}
+#album-dialog{background:#fff;border-color:#d6e3f4}
+#album-dialog .album-cover{background:#edf5ff}
+#album-dialog .album-details p{color:var(--red)}
+#album-dialog .album-code-label,#album-dialog .album-instructions{color:var(--muted)}
+#album-dialog .album-code,#album-dialog h2{color:var(--blue-dark)}
+#album-dialog .album-buy{background:linear-gradient(112deg,#c91d3a,#e73150)}
+#subscribe-dialog.pro-payment-dialog{color-scheme:light;background:#fff;border-color:#d6e3f4;color:#17365e;box-shadow:0 24px 80px #102e5a40}
+#subscribe-dialog.pro-payment-dialog::backdrop{background:#102e5a99}
+#subscribe-dialog .pro-close{background:#eef4fc;color:var(--blue-dark);border-color:#dce7f4}
+#subscribe-dialog .pro-crown{background:#fff0f3;border-color:#f8d4dc;color:var(--red)}
+#subscribe-dialog .pro-heading h2{color:var(--blue-dark)}
+#subscribe-dialog .pro-heading p,#subscribe-dialog .pro-option-name small,#subscribe-dialog .pro-amount small,#subscribe-dialog p.pro-stripe-note,#subscribe-dialog p.pro-help{color:var(--muted)}
+#subscribe-dialog .pro-option{background:#f7faff;border-color:#dce7f4}
+#subscribe-dialog .pro-option-row{color:var(--blue-dark)}
+#subscribe-dialog .pro-card-icon,#subscribe-dialog .pro-crypto-icon{background:#e5efff;color:var(--blue)}
+#subscribe-dialog .pro-amount strong{color:var(--red)}
+#subscribe-dialog .pro-arrow,#subscribe-dialog .pro-chevron{color:var(--blue)}
+#subscribe-dialog .pro-crypto-body{border-color:#dce7f4}
+#subscribe-dialog .pro-crypto-body p{color:var(--muted)}
+#subscribe-dialog .pro-crypto-body p strong{color:var(--blue-dark)}
+#subscribe-dialog .pro-wallet{background:#fff;border-color:#cbdcf1}
+#subscribe-dialog .pro-wallet code{color:var(--blue-dark)}
+#subscribe-dialog .pro-copy{background:#edf5ff;border-color:#cbdcf1;color:var(--blue)}
+#subscribe-dialog .pro-copy-status{color:#1558bc}
+#subscribe-dialog .pro-email{background:var(--blue);color:#fff}
+#subscribe-dialog .pro-help a{color:var(--blue)}
+#subscribe-dialog .pro-unlock-note{background:#eef5ff;border-color:#cfe0f8;color:var(--blue-dark)}
+#subscribe-dialog :is(a,button,summary):focus-visible{outline-color:#1760c7}
+</style></head>
 <body><main class="app">
 
 <section class="creator-profile" aria-label="Bluia Sisters profile">
