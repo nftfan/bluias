@@ -394,8 +394,14 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 #subscribe-dialog .pro-help a{color:var(--blue)}
 #subscribe-dialog .pro-unlock-note{background:#eef5ff;border-color:#cfe0f8;color:var(--blue-dark)}
 #subscribe-dialog :is(a,button,summary):focus-visible{outline-color:#1760c7}
+
+/* Compact masthead above the homepage cover. */
+.site-masthead{display:flex;align-items:center;justify-content:center;flex:none;min-height:44px;padding:8px 12px 9px;background:#fff}
+.site-masthead h1{margin:0;color:var(--blue-dark);font-size:clamp(20px,5.4vw,25px);font-weight:900;line-height:1.12;letter-spacing:.065em;white-space:nowrap}
+.site-masthead h1 span{color:var(--red)}
 </style></head>
 <body><main class="app">
+<header class="site-masthead"><h1>BLUIA <span>SISTERS</span></h1></header>
 
 <section class="creator-profile" aria-label="Bluia Sisters profile">
 <div class="creator-cover model-cover-slideshow" id="model-cover" aria-label="Featured Bluia Sisters">
@@ -405,7 +411,7 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 <div class="creator-profile-actions cover-actions"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button><button type="button" class="cover-playback" id="cover-playback" aria-label="Pause slideshow" hidden><span aria-hidden="true" id="cover-playback-icon">Ⅱ</span></button></div>
 </div>
 <div class="creator-details">
-<div class="creator-name-row"><div class="creator-heading"><div class="creator-name-and-status"><h1>Bluia Sisters</h1><span class="channel-presence profile-online is-away" id="channel-presence" role="status"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Away</span></span><button class="watch-videos-capsule" type="button" id="watch-videos" aria-label="Watch videos" aria-haspopup="dialog" aria-controls="videos-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>Videos</button></div></div></div>
+<div class="creator-name-row"><div class="creator-heading"><div class="creator-name-and-status"><span class="channel-presence profile-online is-away" id="channel-presence" role="status"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Away</span></span><button class="watch-videos-capsule" type="button" id="watch-videos" aria-label="Watch videos" aria-haspopup="dialog" aria-controls="videos-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>Videos</button></div></div></div>
 
 </div>
 </section>
