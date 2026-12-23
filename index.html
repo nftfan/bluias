@@ -105,8 +105,6 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .preview-tab{flex:none;padding:4px 8px;border:0;border-radius:6px;background:transparent;color:#cbb6cc;font-size:10px;font-weight:750;white-space:nowrap;cursor:pointer;line-height:1.2;min-height:23px}
 .preview-tab[aria-selected="true"]{background:var(--gradient);color:white}
 .preview-tab{display:inline-flex;align-items:center;justify-content:center;gap:4px;max-width:none;overflow:visible}
-.tab-media-count{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;min-width:15px;width:max-content;height:15px;padding:0 4px;background:#e52d46;color:#fff;border-radius:999px;font-size:9px;font-weight:800;line-height:15px;white-space:nowrap;letter-spacing:0;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1px #ffffff18}
-.preview-tab[aria-selected="true"] .tab-media-count{background:#e32640;color:#fff}
 
 .preview-feed{padding:14px 12px 25px;align-items:stretch;justify-content:flex-start;gap:15px}
 .preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:start}
@@ -185,7 +183,6 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .creator-socials a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #493948;border-radius:10px;background:#221b26;text-decoration:none;color:#eddfeb;font-size:11px;font-weight:650;transition:background .15s}
 .creator-socials a:focus-visible,.creator-socials a:hover{background:#3a2839;outline-offset:2px}
 .creator-socials svg,.social-icon{width:16px;height:16px;flex:none}
-.about-me-panel{padding:14px 10px 20px;width:100%;max-width:680px;margin-inline:auto;box-sizing:border-box}.about-me-panel h2{margin:0 0 8px;font-size:16px;color:#fff4fb}.about-me-panel .creator-bio{font-size:12px;line-height:1.6;margin:10px 0 15px}
 .social-x{font-size:18px;line-height:1;color:#e9e9ee}
 @media(min-width:600px){.creator-details{padding-inline:22px;padding-bottom:17px}.creator-avatar{width:103px;height:103px;margin-top:-53px}.creator-name-row h1{font-size:25px}.creator-bio{font-size:13px;max-width:640px}.profile-metrics{gap:20px}}
 @media(max-width:370px){.creator-details{padding-inline:10px}.creator-avatar{width:78px;height:78px;margin-top:-40px}.profile-metrics{gap:4px}.profile-metric{min-width:43px}.profile-metric span{font-size:8px}.creator-bio{font-size:11px}.cover-chip{font-size:9px;padding:5px 8px;bottom:10px;right:9px}}
@@ -313,18 +310,7 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 </div>
 </section>
 
-<template id="about-me-template"><section class="about-me-panel" aria-label="About me"><h2>About me</h2>
-<div class="creator-subtitle">Photos, stories &amp; a closer look behind the scenes</div>
-<p class="creator-bio">Welcome to Bluia Sisters! Discover daily updates, new photo collections, and behind-the-scenes moments all in one place. Subscribe to explore the full gallery and join our Instagram Close Friends.</p>
-<div class="creator-socials">
-<a href="https://x.com/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Bluia Sisters on X, @vbluia"><span class="social-icon social-x" aria-hidden="true">𝕏</span><span>@vbluia</span></a>
-<a href="https://www.instagram.com/bluia_sisters/" target="_blank" rel="noopener noreferrer" aria-label="Bluia Sisters on Instagram, @bluia_sisters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>@bluia_sisters</span></a>
-<a href="https://www.instagram.com/vebluia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @vebluia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>@vebluia</span></a>
-<a href="https://www.instagram.com/bluia_dolls/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @bluia_dolls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>@bluia_dolls</span></a>
-<a href="https://t.me/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Telegram @vbluia"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color:#36a9e3"><path d="M21.8 3.2 2.9 10.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 11.2-7.1c.5-.3 1-.1.6.3l-9.1 8.3-.4 4.8c.6 0 .8-.3 1.1-.6l2.3-2.2 4.8 3.5c.9.5 1.5.3 1.7-.8l3.1-15.1c.3-1.3-.5-1.8-1-1.4z"/></svg><span>Telegram @vbluia</span></a>
-</div>
-</section></template>
-<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-albums">Albums</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-pro">Pro</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-about">About me</button></nav>
+<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-albums">Albums</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-pro">Pro</button></nav>
 <section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters channel posts and photo previews">
 <div class="preview-loading" id="preview-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Loading albums…</span></div>
 </section>
@@ -478,7 +464,6 @@ const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.te
 );
 const videoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url);
 const previewTabs=document.getElementById("preview-tabs");
-const ABOUT_ME=Symbol("about-me");
 const MODELS="models",ALBUMS="albums",PRO="pro";
 let veeGallery=new Map(),proGallery=new Map(),veeLoaded=false,proLoaded=false,activeGallery=ALBUMS;
 let veeToday=new Map(),proToday=new Map(),statsDay=channelDay(Date.now());
@@ -498,8 +483,7 @@ modal.addEventListener("close",()=>{proUnlockNote.hidden=true;});
 const fixedTabs=[
  [MODELS,document.getElementById("preview-models")],
  [ALBUMS,document.getElementById("preview-albums")],
- [PRO,document.getElementById("preview-pro")],
- [ABOUT_ME,document.getElementById("preview-about")]
+ [PRO,document.getElementById("preview-pro")]
 ];
 function selectGallery(key){
  const changed=activeGallery!==key;
@@ -576,18 +560,6 @@ function updateProfileStats(){
 }
 function currentPictures(){
  return [...veeGallery.values(),...proGallery.values()].sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
-}
-function addTabCount(tab,count,unit="media"){
- const badge=document.createElement("span");
- badge.className="tab-media-count";
- badge.textContent=String(count);
- badge.setAttribute("aria-label",count+" "+unit);
- tab.append(badge);
-}
-function setTabCount(tab,count,unit){
- let badge=tab.querySelector(".tab-media-count");
- if(!badge){addTabCount(tab,count,unit);return;}
- badge.textContent=String(count);badge.setAttribute("aria-label",count+" "+unit);
 }
 // Deterministic daily selection: all visitors see the same Lifestyle story on a given Belgium calendar day.
 function lifestyleStoryPhoto(){
@@ -692,12 +664,9 @@ function renderGallery(){
  const albums=pictures.filter(post=>isAlbumTag(post.tag));
  if(ready){
   refreshAlbumCodes(pictures);updateProfileStats();
-  setTabCount(fixedTabs[0][1],models.length,"models");
-  setTabCount(fixedTabs[1][1],albums.length,"albums");
  }
  stopGalleryPaging();
  if(activeGallery===PRO){feed.replaceChildren(makeSubscribeCard());return;}
- if(activeGallery===ABOUT_ME){feed.replaceChildren(document.getElementById("about-me-template").content.cloneNode(true));return;}
  if(!ready){showGalleryMessage(activeGallery===ALBUMS?"Loading albums…":"Loading models…");return;}
  if(activeGallery===ALBUMS){
   if(!albums.length){showGalleryMessage("No albums yet.");return;}
