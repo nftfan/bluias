@@ -300,6 +300,7 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .cover-playback{position:static;flex:none;width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid #ffffff50;border-radius:50%;background:#15101985;backdrop-filter:blur(8px);color:#fff;font-size:16px;font-weight:800;line-height:1;cursor:pointer}
 .cover-playback:focus-visible,.cover-slide:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){.cover-slide,.cover-model-name{transition:none}.cover-slide.is-active img,.cover-slide.is-outgoing img{animation:none}}
+.creator-details{padding:4px 12px 7px}
 </style>
 <link rel="stylesheet" href="/subscription-payment.css?v=20261217-1"></head>
 <body><main class="app">
@@ -312,16 +313,6 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <div class="creator-profile-actions cover-actions"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button><button type="button" class="cover-playback" id="cover-playback" aria-label="Pause slideshow" hidden><span aria-hidden="true" id="cover-playback-icon">Ⅱ</span></button></div>
 </div>
 <div class="creator-details">
-<div class="creator-overlap">
-<button class="creator-avatar story-avatar" id="story-photo-trigger" type="button" aria-label="View today's Lifestyle photo" title="View today's Lifestyle photo"><img src="https://huggingface.co/buckets/Bluia/albums/resolve/IMG_1954.jpeg?download=true" alt="Bluia Sisters profile photo"></button>
-<div class="profile-metrics" aria-label="Content overview">
-<div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m4 18 5.5-5.5 3.5 3.5 3-3L21 18"/></svg><strong id="profile-photo-total">–</strong><span>Photos</span></div>
-<div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg><strong id="profile-video-total">50</strong><span>Videos</span></div>
-<div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="6" width="13" height="14" rx="2"/><path d="M17 3H5a2 2 0 0 0-2 2v12"/><circle cx="11" cy="10" r="1.2"/><path d="m8 17 3-3 2 2 3-3 4 4"/></svg><strong id="profile-album-total">–</strong><span>Albums</span></div>
-<div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><strong id="profile-collection-total">–</strong><span>Collections</span></div>
-<div class="profile-metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><strong id="profile-today-total">–</strong><span>Today</span></div>
-</div>
-</div>
 <div class="creator-name-row"><div class="creator-heading"><div class="creator-name-and-status"><h1>Bluia Sisters</h1><span class="channel-presence profile-online is-away" id="channel-presence" role="status"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Away</span></span><button class="watch-videos-capsule" type="button" id="watch-videos" aria-label="Watch videos" aria-haspopup="dialog" aria-controls="videos-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>Videos</button></div></div></div>
 
 </div>
@@ -390,7 +381,6 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 <p class="album-instructions">Buy the full high-quality photo album for $5. Your purchase link will be sent by email.</p>
 <a class="pay album-buy" id="album-buy" href="mailto:vbluia@outlook.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Buy Album with Email</a>
 </div></dialog>
-<dialog id="photo-dialog" class="photo-dialog" aria-label="View full-size photo"><button id="photo-close" class="viewer-close" type="button" aria-label="Close photo">×</button><div class="viewer"><img id="photo-full" alt="Channel photo enlarged"></div></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
@@ -471,10 +461,6 @@ visitorForm.addEventListener("submit",async event=>{
 
 document.getElementById("dialog-close").addEventListener("click",()=>modal.close());
 modal.addEventListener("click",event=>{if(event.target===modal)modal.close();});
-const photoDialog=document.getElementById("photo-dialog"),fullPhoto=document.getElementById("photo-full");
-document.getElementById("photo-close").addEventListener("click",()=>photoDialog.close());
-photoDialog.addEventListener("click",event=>{if(event.target===photoDialog)photoDialog.close();});
-photoDialog.addEventListener("close",()=>fullPhoto.removeAttribute("src"));
 const R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
 const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&(
  url.startsWith(R2_PUBLIC)||/\.(?:png|jpe?g|webp|gif)(?:[?#]|$)/i.test(url)
@@ -567,35 +553,9 @@ function makeAlbumTile(post){
  const label=document.createElement("span");label.className="album-photo-count";label.textContent="20 Photos";
  button.append(img,label);button.addEventListener("click",()=>openAlbum(post));return button;
 }
-function updateProfileStats(){
- const pics=currentPictures(),tags=new Set(pics.map(p=>normalizeTag(p.tag).toLocaleLowerCase()).filter(Boolean));
- const today=todaysPosts();
- document.getElementById("profile-photo-total").textContent=String(pics.length);
- if(veeLoaded&&proLoaded)document.getElementById("profile-album-total").textContent=String(pics.filter(p=>isAlbumTag(p.tag)).length);
- document.getElementById("profile-collection-total").textContent=String(tags.size);
- document.getElementById("profile-today-total").textContent=String(today.length);
-}
 function currentPictures(){
  return [...veeGallery.values(),...proGallery.values()].sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
 }
-// Deterministic daily selection: all visitors see the same Lifestyle story on a given Belgium calendar day.
-function lifestyleStoryPhoto(){
- const options=currentPictures().filter(item=>/^lifestyle(?: photos?)?$/i.test(normalizeTag(item.tag)))
- .sort((a,b)=>a.key.localeCompare(b.key));
- if(!options.length)return null;
- const seed=channelDay(Date.now());
- let hash=2166136261;
- for(const char of seed){hash=Math.imul(hash^char.charCodeAt(0),16777619)>>>0;}
- return options[hash%options.length];
-}
-document.getElementById("story-photo-trigger").addEventListener("click",()=>{
- if(!veeLoaded||!proLoaded){alert("Lifestyle photos are loading. Please try again.");return;}
- const photo=lifestyleStoryPhoto();
- if(!photo){alert("No Lifestyle photos are available yet.");return;}
- fullPhoto.src=photo.url;
- fullPhoto.alt="Today's Lifestyle photo";
- photoDialog.showModal();
-});
 function makeSubscribeCard(){
  const card=document.createElement("div");card.className="gallery-subscribe";
  const icon=document.createElement("span");icon.textContent="♛";icon.className="gallery-crown";
@@ -789,7 +749,7 @@ function renderGallery(){
  const albums=pictures.filter(post=>isAlbumTag(post.tag));
  const profiles=ready?modelProfiles(models):null;
  if(ready){
-  refreshAlbumCodes(pictures);updateProfileStats();syncModelCover(models,profiles);
+  refreshAlbumCodes(pictures);syncModelCover(models,profiles);
  }
  stopGalleryPaging();
  if(activeGallery===PRO){feed.replaceChildren(makeSubscribeCard());return;}
@@ -832,7 +792,7 @@ function receiveToday(kind,snapshot){
   next.set(child.key,{key:kind+"-"+child.key,time,url,videoUrl,text,tag:normalizeTag(val.photoTag)});
  });
  if(kind==="vee")veeToday=next;else proToday=next;
- refreshAlbumCodes();updateProfileStats();
+ refreshAlbumCodes();
 }
 function subscribeGallery(kind,path){
  const source=ref(db,path);
@@ -848,14 +808,14 @@ subscribeGallery("vee","veeChatMessages");
 subscribeGallery("pro","proChannelMedia");
 // Keep today’s metadata for the profile statistics and stable album codes.
 const todayQueryTime=Date.now()-48*60*60*1000;
-onValue(query(ref(db,"veeChatMessages"),orderByChild("createdAt"),startAt(todayQueryTime)),snap=>receiveToday("vee",snap),()=>updateProfileStats());
-onValue(query(ref(db,"proChannelMedia"),orderByChild("createdAt"),startAt(todayQueryTime)),snap=>receiveToday("pro",snap),()=>updateProfileStats());
+onValue(query(ref(db,"veeChatMessages"),orderByChild("createdAt"),startAt(todayQueryTime)),snap=>receiveToday("vee",snap),()=>{});
+onValue(query(ref(db,"proChannelMedia"),orderByChild("createdAt"),startAt(todayQueryTime)),snap=>receiveToday("pro",snap),()=>{});
 setInterval(()=>{
  if(channelDay(Date.now())!==statsDay){
   statsDay=channelDay(Date.now());
   veeToday=new Map([...veeToday].filter(([,item])=>channelDay(item.time)===channelDay(Date.now())));
   proToday=new Map([...proToday].filter(([,item])=>channelDay(item.time)===channelDay(Date.now())));
-  refreshAlbumCodes();updateProfileStats();
+  refreshAlbumCodes();
  }
 },60000);
 </script></body></html>
