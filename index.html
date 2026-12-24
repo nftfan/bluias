@@ -582,7 +582,7 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 </div></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,get,set,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
 const presence=document.getElementById("channel-presence"),presenceText=document.getElementById("presence-text");
@@ -634,7 +634,6 @@ document.getElementById("newsletter-open").addEventListener("click",()=>{
 });
 document.getElementById("newsletter-close").addEventListener("click",()=>newsletterDialog.close());
 newsletterDialog.addEventListener("click",event=>{if(event.target===newsletterDialog)newsletterDialog.close();});
-function newsletterPermissionDenied(error){return /permission[-_ ]?denied/i.test(String(error?.code||error?.message||""));}
 newsletterForm.addEventListener("submit",async event=>{
  event.preventDefault();
  const email=newsletterEmail.value.trim().toLowerCase();
@@ -644,12 +643,7 @@ newsletterForm.addEventListener("submit",async event=>{
  if(newsletterSubmit.disabled)return;
  newsletterSubmit.disabled=true;newsletterStatus.classList.remove("error");newsletterStatus.textContent="Signing up…";
  try{
-  // Generate an unused key. Never write email addresses into a publicly readable collection.
-  const target=push(ref(db,NEWSLETTER_COLLECTION));
-  let blocked=false;
-  try{await get(target);}catch(error){if(!newsletterPermissionDenied(error))throw error;blocked=true;}
-  if(!blocked)throw Error("Newsletter storage is temporarily unavailable.");
-  await set(target,{email,consent:true,submittedAt:serverTimestamp(),source:"bluias.com"});
+  await push(ref(db,NEWSLETTER_COLLECTION),{email,consent:true,submittedAt:serverTimestamp(),source:"bluias.com"});
   newsletterEmail.value="";newsletterStatus.textContent="You're subscribed! Look out for the next Bluia Sisters newsletter.";
  }catch(error){
   newsletterStatus.classList.add("error");newsletterStatus.textContent="Could not join the newsletter right now. Please try again later.";
