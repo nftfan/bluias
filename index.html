@@ -474,6 +474,12 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 .sample-video-dialog::backdrop{background:#000}
 .sample-video-dialog video{display:block;width:100%;height:100%;object-fit:contain}
 .sample-video-close{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:2;display:grid;place-items:center;width:40px;height:40px;border:1px solid #ffffff70;border-radius:50%;background:#151923c9;color:#fff;cursor:pointer;font-size:24px;line-height:1}
+
+/* Full-width subscription action beneath the gallery tabs. */
+.subscribe-bar{flex:none;padding:7px 8px 0;background:#fff}
+.subscribe-bar .subscribe{display:flex;width:100%;min-height:39px;padding:8px 12px;gap:7px;border:0;border-radius:5px;background:linear-gradient(110deg,#c81c38,#e72e4b);color:#fff;font-size:13px;font-weight:800;box-shadow:0 2px 6px #bb193a25;cursor:pointer}
+.subscribe-bar .subscribe svg{width:16px;height:16px;stroke:currentColor}
+.subscribe-bar .subscribe:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
 </style></head>
 <body><main class="app">
 <header class="site-masthead"><h1>BLUIA <span>SISTERS</span></h1></header>
@@ -483,13 +489,14 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 <a class="cover-slide" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" draggable="false"><span class="cover-model-name"></span></a>
 <a class="cover-slide" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" draggable="false"><span class="cover-model-name"></span></a>
 <p class="cover-status" id="cover-slideshow-status">Loading models…</p>
-<div class="creator-profile-actions cover-actions"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button><button type="button" class="cover-playback" id="cover-playback" aria-label="Pause slideshow" hidden><span aria-hidden="true" id="cover-playback-icon">Ⅱ</span></button></div>
+<div class="creator-profile-actions cover-actions"><button type="button" class="cover-playback" id="cover-playback" aria-label="Pause slideshow" hidden><span aria-hidden="true" id="cover-playback-icon">Ⅱ</span></button></div>
 <div class="cover-meta"><span class="channel-presence profile-online is-away" id="channel-presence" role="status"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Away</span></span><button class="watch-videos-capsule" type="button" id="watch-videos" aria-label="Watch videos" aria-haspopup="dialog" aria-controls="videos-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>Videos</button></div>
 </div>
 
 </section>
 
 <nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-albums">Photos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-videos">Videos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-pro">Pro</button></nav>
+<div class="subscribe-bar"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button></div>
 <section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters channel posts and photo previews">
 <div class="preview-loading" id="preview-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Loading photos…</span></div>
 </section>
