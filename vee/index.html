@@ -212,6 +212,33 @@ videoInput.addEventListener("change",()=>selectMedia(videoInput,true));
 const PROOF_PROXY_URL="https://upload-proxy.gotshotu.workers.dev";
 const PROOF_R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
 function compressImage(file){return new Promise(resolve=>{if(file.size<300*1024){resolve(file);return;}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{try{let w=img.naturalWidth,h=img.naturalHeight;if(Math.max(w,h)>1280){const ratio=1280/Math.max(w,h);w=Math.round(w*ratio);h=Math.round(h*ratio);}const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(img,0,0,w,h);canvas.toBlob(blob=>{URL.revokeObjectURL(url);if(blob&&blob.size<file.size){resolve(new File([blob],(file.name||"photo").replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}));}else resolve(file);},"image/jpeg",.72);}catch(e){URL.revokeObjectURL(url);resolve(file);}};img.onerror=()=>{URL.revokeObjectURL(url);resolve(file);};img.src=url;});}
+function captureVideoDetails(entry){
+ return new Promise(resolve=>{
+  const video=document.createElement("video");video.preload="auto";video.muted=true;video.playsInline=true;
+  let finished=false,capturing=false,width=0,height=0,timer;
+  function finish(poster=null){
+   if(finished)return;finished=true;clearTimeout(timer);
+   video.onloadedmetadata=video.onloadeddata=video.onseeked=video.onerror=null;video.removeAttribute("src");video.load();
+   resolve({width,height,poster});
+  }
+  function capture(){
+   if(capturing||finished)return;capturing=true;width=video.videoWidth||width;height=video.videoHeight||height;
+   if(!width||!height){finish();return;}
+   try{
+    const scale=Math.min(1,640/Math.max(width,height)),canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));
+    canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);
+    canvas.toBlob(blob=>finish(blob?new File([blob],entry.file.name.replace(/\.mp4$/i,"")+"-poster.jpg",{type:"image/jpeg"}):null),"image/jpeg",.7);
+   }catch(e){finish();}
+  }
+  video.onloadedmetadata=()=>{width=video.videoWidth;height=video.videoHeight;};
+  video.onloadeddata=()=>{
+   if(Number.isFinite(video.duration)&&video.duration>.4&&video.currentTime<.1){try{video.currentTime=Math.min(.3,video.duration/2);return;}catch(e){}}
+   capture();
+  };
+  video.onseeked=capture;video.onerror=()=>finish();timer=setTimeout(()=>finish(),5000);video.src=entry.preview;
+ });
+}
 async function uploadMedia(entry){
  const file=entry.isVideo?(entry.file.type==="video/mp4"?entry.file:new File([entry.file],entry.file.name,{type:"video/mp4"})):await compressImage(entry.file);
  const body=new FormData();body.append("file",file,file.name);
@@ -233,7 +260,7 @@ async function deleteMedia(item,button,field){
  try{
   const path=ref(db,"veeChatMessages/"+item.key);
   if((typeof item.text==="string"&&item.text.trim())||item[other]){
-   const changes={[field]:null};if(!item[other])changes.photoTag=null;await update(path,changes);
+   const changes={[field]:null};if(isVideo){changes.videoWidth=null;changes.videoHeight=null;changes.videoPosterUrl=null;}if(!item[other])changes.photoTag=null;await update(path,changes);
   }else await remove(path);
   error.textContent="";
  }catch(e){
@@ -319,8 +346,13 @@ document.getElementById("compose-form").addEventListener("submit",async event=>{
     const entry=files[i];
     previewDescription.textContent="Uploading "+(i+1)+" of "+files.length+"…";
     try{
+     const details=entry.isVideo?await captureVideoDetails(entry):null;
      const mediaUrl=await uploadMedia(entry);
      const record={text:i===0?text:"",[entry.isVideo?"videoUrl":"photoUrl"]:mediaUrl,createdAt:serverTimestamp()};
+     if(details){
+      if(details.width&&details.height){record.videoWidth=details.width;record.videoHeight=details.height;}
+      if(details.poster){try{record.videoPosterUrl=await uploadMedia({file:details.poster,isVideo:false});}catch(e){/* Video upload remains valid if its optional poster fails. */}}
+     }
      if(tag)record.photoTag=tag;
      await push(messagesRef,record);
      delivered++;
