@@ -1,0 +1,27 @@
+{
+  "rules": {
+    "bluiaNewsletterSignupsV1": {
+      ".read": false,
+      ".write": false,
+      "$signupId": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['email','consent','submittedAt','source'])",
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 254 && newData.val().matches(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/)"
+        },
+        "consent": {
+          ".validate": "newData.val() === true"
+        },
+        "submittedAt": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "source": {
+          ".validate": "newData.val() === 'bluias.com'"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
