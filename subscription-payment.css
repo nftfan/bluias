@@ -1,41 +1,46 @@
-/* Compact subscription payment dialog shared by the homepage and model profiles. */
-#subscribe-dialog.pro-payment-dialog{box-sizing:border-box;position:fixed;inset:0;width:min(390px,calc(100vw - 24px));max-width:100%;height:auto;max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #3b333d;border-radius:20px;background:#151219;color:#fbf8fc;box-shadow:0 24px 80px #0008;color-scheme:dark;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
-#subscribe-dialog.pro-payment-dialog::backdrop{background:#080609bd;backdrop-filter:blur(5px)}
-#subscribe-dialog .pro-payment-content{position:relative;padding:17px 15px 13px}
-#subscribe-dialog .pro-close{position:absolute;top:11px;right:11px;width:32px;height:32px;display:grid;place-items:center;padding:0;background:#29242c;color:#e3dee5;border:1px solid #3b353e;border-radius:50%;font-size:23px;line-height:1;cursor:pointer}
-#subscribe-dialog .pro-heading{display:flex;align-items:center;gap:10px;padding-right:34px;margin-bottom:15px}
-#subscribe-dialog .pro-crown{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid #9a6d7f;border-radius:12px;background:linear-gradient(145deg,#493044,#261e2b);color:#ffc7d9;font-size:23px;line-height:1}
-#subscribe-dialog .pro-heading h2{color:#fff;margin:0 0 3px;font-size:21px;line-height:1.15;letter-spacing:-.6px}
-#subscribe-dialog .pro-heading p{color:#bcb4c1;margin:0;font-size:11px;line-height:1.45}
-#subscribe-dialog .pro-options{display:grid;gap:8px}
-#subscribe-dialog .pro-option{min-width:0;overflow:hidden;border:1px solid #39333d;border-radius:12px;background:#201b23}
-#subscribe-dialog .pro-option-row{display:flex;align-items:center;gap:9px;min-width:0;padding:11px 10px;color:#fff;text-decoration:none;cursor:pointer;list-style:none}
-#subscribe-dialog .pro-option-row::-webkit-details-marker{display:none}
-#subscribe-dialog .pro-method-icon{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px}
-#subscribe-dialog .pro-card-icon{background:#42336b;color:#d9c8ff}
-#subscribe-dialog .pro-crypto-icon{background:#3d3422;color:#f8d58d}
-#subscribe-dialog .pro-method-icon svg,#subscribe-dialog .pro-copy svg,#subscribe-dialog .pro-email svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#subscribe-dialog .pro-option-name{display:flex;flex-direction:column;min-width:0;flex:1}
-#subscribe-dialog .pro-option-name strong{font-size:13px;font-weight:700;line-height:1.3}
-#subscribe-dialog .pro-option-name small,#subscribe-dialog .pro-amount small{color:#bcb4c1;font-size:10px;line-height:1.35;margin-top:3px}
-#subscribe-dialog .pro-amount{display:flex;flex-direction:column;align-items:flex-end;flex:none;white-space:nowrap}
-#subscribe-dialog .pro-amount strong{font-size:20px;font-weight:780;line-height:1;letter-spacing:-.5px}
-#subscribe-dialog .pro-arrow,#subscribe-dialog .pro-chevron{color:#bfb5c3;font-size:17px;line-height:1;flex:none;width:13px;text-align:center}
-#subscribe-dialog .pro-crypto[open] .pro-chevron{transform:rotate(180deg)}
-#subscribe-dialog p.pro-stripe-note{margin:0;padding:0 11px 10px 53px;color:#bcb4c1;font-size:11px;line-height:1.45}
-#subscribe-dialog .pro-crypto-body{border-top:1px solid #38313c;padding:11px 10px 10px}
-#subscribe-dialog .pro-crypto-body p{margin:0 0 9px;color:#d8d1dc;font-size:12px;line-height:1.45}
-#subscribe-dialog .pro-crypto-body p strong{color:#fff}
-#subscribe-dialog .pro-wallet{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #4d4350;border-radius:9px;background:#151219}
-#subscribe-dialog .pro-wallet code{min-width:0;flex:1;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.5;color:#f6edf9;overflow-wrap:anywhere;user-select:all;white-space:normal}
-#subscribe-dialog .pro-copy{flex:none;display:flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:6px 9px;border:1px solid #5b4d60;border-radius:7px;background:#332a37;color:#fff;line-height:1.2;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer}
-#subscribe-dialog .pro-copy svg{width:14px;height:14px}
-#subscribe-dialog .pro-copy-status{display:block;color:#a8e3b7;font-size:10px;line-height:1.4;margin:0 0 9px}
-#subscribe-dialog .pro-copy-status:not(:empty){margin-top:5px}
-#subscribe-dialog .pro-email{display:flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 10px;border-radius:8px;background:#eee3ef;color:#251b29;text-decoration:none;font-size:12px;font-weight:750}
-#subscribe-dialog .pro-email span{margin-left:auto}
-#subscribe-dialog .pro-email svg{width:16px;height:16px}
-#subscribe-dialog p.pro-help{margin:10px 0 0;text-align:center;color:#afa7b5;font-size:11px;line-height:1.4}
-#subscribe-dialog .pro-help a{color:#f3c8dc;text-decoration:underline;text-underline-offset:2px}
-#subscribe-dialog :is(a,button,summary):focus-visible{outline:2px solid #f5b5d4;outline-offset:-2px}
-@media(max-width:350px){#subscribe-dialog .pro-payment-content{padding:14px 11px 11px}#subscribe-dialog .pro-option-row{gap:7px;padding:10px 8px}#subscribe-dialog .pro-option-name strong{font-size:12px}#subscribe-dialog .pro-option-name small{font-size:9px}#subscribe-dialog .pro-amount strong{font-size:18px}#subscribe-dialog p.pro-stripe-note{padding-left:49px}}
+/* Two-step Stripe subscription flow, used across Bluia Sisters. */
+#subscribe-dialog.pro-payment-dialog,#pro-checkout-dialog.pro-confirm-dialog{
+ --pro-bg:#fff;--pro-text:#17365e;--pro-muted:#526984;--pro-surface:#f3f7fd;--pro-border:#dce7f4;--pro-icon:#1558bc;--pro-accent:#d82648;--pro-accent-soft:#fff0f4;--pro-focus:#1760c7;--pro-backdrop:#102e5a99;
+ box-sizing:border-box;position:fixed;inset:0;width:min(380px,calc(100vw - 24px));max-width:100%;height:auto;max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid var(--pro-border);border-radius:18px;background:var(--pro-bg);color:var(--pro-text);box-shadow:0 24px 75px #102e5a40;color-scheme:light;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;
+}
+#subscribe-dialog.pro-payment-dialog[open],#pro-checkout-dialog.pro-confirm-dialog[open]{animation:pro-popup-in .26s cubic-bezier(.16,1,.3,1) both}
+#subscribe-dialog.pro-payment-dialog::backdrop,#pro-checkout-dialog.pro-confirm-dialog::backdrop{background:#102e5a99;backdrop-filter:blur(6px);animation:pro-backdrop-in .2s ease both}
+@keyframes pro-popup-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pro-backdrop-in{from{opacity:0}to{opacity:1}}
+:is(#subscribe-dialog,#pro-checkout-dialog) .pro-payment-content{position:relative;padding:17px 15px 13px}
+:is(#subscribe-dialog,#pro-checkout-dialog) .pro-close{position:absolute;top:10px;right:10px;width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid var(--pro-border);border-radius:50%;background:var(--pro-surface);color:var(--pro-text);font-size:22px;line-height:1;cursor:pointer}
+:is(#subscribe-dialog,#pro-checkout-dialog) .pro-heading{display:flex;align-items:center;gap:10px;padding-right:30px;margin:0 0 14px;text-align:left}
+:is(#subscribe-dialog,#pro-checkout-dialog) .pro-heading h2{color:var(--pro-text);margin:0 0 3px;font-size:21px;font-weight:800;line-height:1.15;letter-spacing:-.5px}
+:is(#subscribe-dialog,#pro-checkout-dialog) .pro-heading p{color:var(--pro-muted);margin:0;font-size:11px;line-height:1.4}
+:is(#subscribe-dialog,#pro-checkout-dialog) .pro-mark{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:12px;background:var(--pro-accent-soft);color:var(--pro-accent);border:1px solid var(--pro-border)}
+:is(#subscribe-dialog,#pro-checkout-dialog) svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:is(#subscribe-dialog,#pro-checkout-dialog) .pro-mark svg{width:24px;height:24px}
+#subscribe-dialog.pro-payment-dialog .pro-unlock-note{margin:0 0 10px;padding:7px 9px;border:1px solid var(--pro-border);border-radius:8px;background:var(--pro-surface);color:var(--pro-text);font-size:11px;font-weight:700}
+#subscribe-dialog .pro-unlock-note[hidden]{display:none}
+#subscribe-dialog .pro-benefits{display:grid;gap:10px;list-style:none;padding:0;margin:0 0 14px}
+#subscribe-dialog .pro-benefits li{display:flex;align-items:flex-start;gap:8px;min-width:0}
+#subscribe-dialog .pro-check{display:grid;place-items:center;flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#e8f7ef;color:#168048}
+#subscribe-dialog .pro-check svg{width:13px;height:13px;stroke-width:2.5}
+#subscribe-dialog .pro-benefits li strong{display:block;color:var(--pro-text);font-size:12px;line-height:1.25;font-weight:780}
+#subscribe-dialog .pro-benefits li small{display:block;margin-top:2px;color:var(--pro-muted);font-size:11px;line-height:1.3}
+#subscribe-dialog .pro-price-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 11px;margin:0 0 10px;border:1px solid var(--pro-border);border-radius:10px;background:var(--pro-surface)}
+#subscribe-dialog .pro-price-card .pro-price-label{display:flex;flex-direction:column;gap:2px}
+#subscribe-dialog .pro-price-label strong{font-size:12px;color:var(--pro-text)}
+#subscribe-dialog .pro-price-label small{font-size:10px;color:var(--pro-muted)}
+#subscribe-dialog .pro-price-value{white-space:nowrap;color:var(--pro-accent);font-size:25px;line-height:1;font-weight:850;letter-spacing:-.8px}
+#subscribe-dialog .pro-price-value small{font-size:11px;font-weight:650;color:var(--pro-muted);letter-spacing:0}
+:is(#subscribe-dialog,#pro-checkout-dialog) .pro-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;padding:9px 10px;border:0;border-radius:8px;background:linear-gradient(110deg,#c81c38,#e52b50);color:#fff;text-decoration:none;font:750 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;cursor:pointer;box-shadow:0 4px 10px #d8264825}
+:is(#subscribe-dialog,#pro-checkout-dialog) .pro-primary svg{width:16px;height:16px}
+:is(#subscribe-dialog,#pro-checkout-dialog) .pro-checkout-note{display:flex;align-items:center;justify-content:center;gap:5px;margin:8px 0 0;color:var(--pro-muted);font-size:10px;line-height:1.4;text-align:center}
+:is(#subscribe-dialog,#pro-checkout-dialog) .pro-checkout-note svg{width:12px;height:12px;color:var(--pro-icon)}
+:is(#subscribe-dialog,#pro-checkout-dialog) .pro-help{margin:8px 0 0;text-align:center;color:var(--pro-muted);font-size:11px;line-height:1.4}
+:is(#subscribe-dialog,#pro-checkout-dialog) .pro-help a{color:var(--pro-icon);text-decoration:underline;text-underline-offset:2px}
+#pro-checkout-dialog .pro-steps{display:grid;gap:12px;list-style:none;margin:0 0 15px;padding:12px;border:1px solid var(--pro-border);border-radius:11px;background:var(--pro-surface)}
+#pro-checkout-dialog .pro-steps li{display:flex;gap:9px;align-items:flex-start}
+#pro-checkout-dialog .pro-step-number{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#e1ecfd;color:var(--pro-icon);font-weight:800;font-size:11px}
+#pro-checkout-dialog .pro-steps strong{display:block;font-size:12px;line-height:1.3;color:var(--pro-text)}
+#pro-checkout-dialog .pro-steps p{margin:3px 0 0;color:var(--pro-muted);font-size:11px;line-height:1.45}
+#pro-checkout-dialog .pro-back{display:block;margin:7px auto 0;padding:5px 10px;border:0;background:transparent;color:var(--pro-icon);font-size:11px;font-weight:750;cursor:pointer}
+:is(#subscribe-dialog,#pro-checkout-dialog) :is(a,button):focus-visible{outline:2px solid var(--pro-focus);outline-offset:2px}
+@media(max-width:350px){:is(#subscribe-dialog,#pro-checkout-dialog) .pro-payment-content{padding:14px 11px 11px}:is(#subscribe-dialog,#pro-checkout-dialog) .pro-heading h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){#subscribe-dialog.pro-payment-dialog[open],#pro-checkout-dialog.pro-confirm-dialog[open],#subscribe-dialog.pro-payment-dialog::backdrop,#pro-checkout-dialog.pro-confirm-dialog::backdrop{animation:none}}

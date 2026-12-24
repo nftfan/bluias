@@ -166,7 +166,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .chat-recent-thread .fan-bubble{background:#fff;font-size:12px}
 .chat-recent-thread .fan-bubble p{font-size:12px}
 </style>
-<link rel="stylesheet" href="/subscription-payment.css?v=20261217-1">
+<link rel="stylesheet" href="/subscription-payment.css?v=20261224-2">
 <link rel="stylesheet" href="/model-marriage.css?v=20261222-1">
 </head>
 <body>
@@ -187,26 +187,31 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <dialog id="subscribe-dialog" class="pro-payment-dialog" aria-labelledby="subscribe-title">
 <div class="pro-payment-content">
 <button type="button" class="pro-close" id="subscribe-close" aria-label="Close subscription">×</button>
-<div class="pro-heading"><span class="pro-crown" aria-hidden="true">♛</span><div><h2 id="subscribe-title">Bluia Pro</h2><p>Unlock the full gallery, videos and updates.</p></div></div>
-<div class="pro-options">
-<div class="pro-option pro-stripe">
-<a class="pro-option-row" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">
-<span class="pro-method-icon pro-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>
-<span class="pro-option-name"><strong>Buy with Stripe</strong><small>Recurring subscription</small></span><span class="pro-amount"><strong>$5</strong><small>/ month</small></span><span class="pro-arrow" aria-hidden="true">↗</span>
-</a>
-<p class="pro-stripe-note">Your Pro link will be emailed to your checkout email after payment verification.</p>
-</div>
-<details class="pro-option pro-crypto">
-<summary class="pro-option-row"><span class="pro-method-icon pro-crypto-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 5 12l7 4 7-4-7-10ZM5 14l7 8 7-8-7 4-7-4Z"/></svg></span><span class="pro-option-name"><strong>Buy with Crypto</strong><small>USDT · Ethereum (ERC-20)</small></span><span class="pro-amount"><strong>$10</strong><small>2 months</small></span><span class="pro-chevron" aria-hidden="true">⌄</span></summary>
-<div class="pro-crypto-body"><p>Send exactly <strong>10 USDT</strong> via <strong>Ethereum (ERC-20)</strong> to this wallet. Do not use another network.</p>
-<div class="pro-wallet"><code id="pro-wallet-address">0xd538e3AaCE8D5A907d53e25E0FDa342aA724307c</code><button type="button" id="pro-copy-wallet" class="pro-copy" aria-label="Copy wallet address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div>
-<span id="pro-copy-status" class="pro-copy-status" role="status" aria-live="polite"></span>
-<p>After payment, email the wallet address you sent from. Your Pro subscription URL will be sent to your email after verification.</p>
-<a class="pro-email" href="mailto:vbluia@outlook.com?subject=Bluia%20Pro%20%E2%80%94%20crypto%20payment&amp;body=Hello%20Bluia%20Sisters%2C%0A%0AI%20have%20paid%2010%20USDT%20(Ethereum%20ERC-20)%20for%202%20months%20of%20Pro%20access.%0A%0ASender%20wallet%20address%3A%0ATransaction%20hash%20(if%20available)%3A%0A%0APlease%20send%20my%20Pro%20subscription%20URL%20to%20this%20email."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Email payment details <span aria-hidden="true">↗</span></a>
-</div></details>
-</div><p class="pro-help">Need help? <a href="mailto:vbluia@outlook.com">Contact support</a></p>
+<div class="pro-heading"><span class="pro-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg></span><div><h2 id="subscribe-title">Bluia Pro</h2><p>Enjoy the complete Bluia Sisters experience.</p></div></div>
+<ul class="pro-benefits" aria-label="Pro benefits">
+<li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Full photo gallery</strong><small>Explore clear, unblurred photos in full size.</small></div></li>
+<li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Exclusive videos</strong><small>Watch Pro videos in full screen.</small></div></li>
+<li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Complete channel archive</strong><small>Enjoy previous posts and new Pro updates.</small></div></li>
+</ul>
+<div class="pro-price-card"><div class="pro-price-label"><strong>Monthly Pro membership</strong><small>Recurring subscription · USD</small></div><div class="pro-price-value">$5 <small>/ month</small></div></div>
+<button type="button" class="pro-primary" id="pro-buy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Buy Pro</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<p class="pro-checkout-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure payment with Stripe</p>
+<p class="pro-help">Need help? <a href="mailto:vbluia@outlook.com">Contact support</a></p>
 </div></dialog>
-<script src="/subscription-payment.js?v=20261217-1"></script>
+<dialog id="pro-checkout-dialog" class="pro-confirm-dialog" aria-labelledby="pro-checkout-title">
+<div class="pro-payment-content">
+<button type="button" class="pro-close" id="pro-checkout-close" aria-label="Close payment instructions">×</button>
+<div class="pro-heading"><span class="pro-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><div><h2 id="pro-checkout-title">Your Pro link</h2><p>Here's how you'll receive your access.</p></div></div>
+<ol class="pro-steps">
+<li><span class="pro-step-number" aria-hidden="true">1</span><div><strong>Use your email at checkout</strong><p>Enter an email address you can access when paying $5/month through Stripe.</p></div></li>
+<li><span class="pro-step-number" aria-hidden="true">2</span><div><strong>Payment verification</strong><p>Once your payment is verified, your private Pro subscription link will be sent to that same email address.</p></div></li>
+<li><span class="pro-step-number" aria-hidden="true">3</span><div><strong>Open your Pro link</strong><p>Check your inbox and spam folder for the email, then open the link to access Pro.</p></div></li>
+</ol>
+<a class="pro-primary" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Continue to Stripe</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+<button class="pro-back" id="pro-checkout-back" type="button">Back to benefits</button>
+<p class="pro-help">Questions? <a href="mailto:vbluia@outlook.com">Contact support</a></p>
+</div></dialog>
+<script src="/subscription-payment.js?v=20261224-2"></script>
 <dialog id="marriage-dialog" aria-labelledby="marriage-title">
 <div class="marriage-content">
 <button type="button" class="close marriage-close" id="marriage-close" aria-label="Close marriage offer">×</button>
@@ -217,7 +222,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <p class="marriage-disclaimer">Virtual marriage keepsake for entertainment only; not a legal marriage.</p>
 </div></dialog>
 <script src="/model-marriage.js?v=20261222-1"></script>
-<dialog id="request-dialog" aria-labelledby="request-dialog-title"><button type="button" class="close" id="request-close" aria-label="Close photo request">×</button><section class="photo-request"><h2 id="request-dialog-title">Love this girl?</h2><p>Request more photos of her.</p><a class="request-email" id="request-popup-email" href="mailto:vbluia@outlook.com?subject=More%20photos%20of%20Mira%20Bluia&amp;body=Hi%2C%20please%20upload%20more%20photos%20of%20Mira%20Bluia."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send email</a><p class="request-note"><span aria-hidden="true">♛</span> You must be a subscriber to use this feature.</p><p class="request-verification">Send from your Stripe checkout email or the email used to confirm your crypto payment. Requests are accepted only after your subscription is verified.</p></section></dialog>
+<dialog id="request-dialog" aria-labelledby="request-dialog-title"><button type="button" class="close" id="request-close" aria-label="Close photo request">×</button><section class="photo-request"><h2 id="request-dialog-title">Love this girl?</h2><p>Request more photos of her.</p><a class="request-email" id="request-popup-email" href="mailto:vbluia@outlook.com?subject=More%20photos%20of%20Mira%20Bluia&amp;body=Hi%2C%20please%20upload%20more%20photos%20of%20Mira%20Bluia."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send email</a><p class="request-note"><span aria-hidden="true">♛</span> You must be a subscriber to use this feature.</p><p class="request-verification">Send from the email associated with your verified Pro subscription. Requests are accepted only after your subscription is verified.</p></section></dialog>
 <dialog id="chat-dialog" aria-labelledby="chat-title"><button type="button" class="close" id="chat-close" aria-label="Close demo chat">×</button><div class="chat-head"><span class="chat-avatar"><span id="chat-initial">B</span><img id="chat-avatar-img" alt="" hidden></span><div><h2 id="chat-title">Bluia</h2></div></div><div class="chat-body"><p class="chat-bubble" id="chat-welcome"></p><p class="chat-caption">Welcome message</p><section id="chat-recent-comments" class="chat-recent" aria-label="Recent fan comments" hidden><h3>Recent comments</h3><div id="chat-recent-thread" class="chat-recent-thread"></div></section></div><div class="chat-footer"><button type="button" id="chat-subscribe" class="checkout">♛ Subscribe to Pro</button></div></dialog>
 <script type="module">
 const modelName=document.querySelector("main[data-model-name]").dataset.modelName;

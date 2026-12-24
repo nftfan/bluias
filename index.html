@@ -316,7 +316,7 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 @media(prefers-reduced-motion:reduce){.cover-slide,.cover-model-name{transition:none}.cover-slide.is-active img,.cover-slide.is-outgoing img{animation:none}}
 .creator-details{padding:4px 12px 7px}
 </style>
-<link rel="stylesheet" href="/subscription-payment.css?v=20261217-1">
+<link rel="stylesheet" href="/subscription-payment.css?v=20261224-2">
 <style id="homepage-color-theme">
 /* Homepage-only blue, red and white theme. */
 :root{color-scheme:light;--bg:#edf3fb;--line:#dce6f4;--muted:#526984;--blue:#1558bc;--blue-dark:#123a73;--blue-pale:#eef5ff;--red:#dc2444;--gradient:linear-gradient(115deg,#1459c3,#2378e0)}
@@ -386,29 +386,6 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 #album-dialog .album-code-label,#album-dialog .album-instructions{color:var(--muted)}
 #album-dialog .album-code,#album-dialog h2{color:var(--blue-dark)}
 #album-dialog .album-buy{background:linear-gradient(112deg,#c91d3a,#e73150)}
-#subscribe-dialog.pro-payment-dialog{color-scheme:light;background:#fff;border-color:#d6e3f4;color:#17365e;box-shadow:0 24px 80px #102e5a40}
-#subscribe-dialog.pro-payment-dialog::backdrop{background:#102e5a99}
-#subscribe-dialog .pro-close{background:#eef4fc;color:var(--blue-dark);border-color:#dce7f4}
-#subscribe-dialog .pro-crown{background:#fff0f3;border-color:#f8d4dc;color:var(--red)}
-#subscribe-dialog .pro-heading h2{color:var(--blue-dark)}
-#subscribe-dialog .pro-heading p,#subscribe-dialog .pro-option-name small,#subscribe-dialog .pro-amount small,#subscribe-dialog p.pro-stripe-note,#subscribe-dialog p.pro-help{color:var(--muted)}
-#subscribe-dialog .pro-option{background:#f7faff;border-color:#dce7f4}
-#subscribe-dialog .pro-option-row{color:var(--blue-dark)}
-#subscribe-dialog .pro-card-icon,#subscribe-dialog .pro-crypto-icon{background:#e5efff;color:var(--blue)}
-#subscribe-dialog .pro-amount strong{color:var(--red)}
-#subscribe-dialog .pro-arrow,#subscribe-dialog .pro-chevron{color:var(--blue)}
-#subscribe-dialog .pro-crypto-body{border-color:#dce7f4}
-#subscribe-dialog .pro-crypto-body p{color:var(--muted)}
-#subscribe-dialog .pro-crypto-body p strong{color:var(--blue-dark)}
-#subscribe-dialog .pro-wallet{background:#fff;border-color:#cbdcf1}
-#subscribe-dialog .pro-wallet code{color:var(--blue-dark)}
-#subscribe-dialog .pro-copy{background:#edf5ff;border-color:#cbdcf1;color:var(--blue)}
-#subscribe-dialog .pro-copy-status{color:#1558bc}
-#subscribe-dialog .pro-email{background:var(--blue);color:#fff}
-#subscribe-dialog .pro-help a{color:var(--blue)}
-#subscribe-dialog .pro-unlock-note{background:#eef5ff;border-color:#cfe0f8;color:var(--blue-dark)}
-#subscribe-dialog :is(a,button,summary):focus-visible{outline-color:#1760c7}
-
 /* Compact masthead above the homepage cover. */
 .site-masthead{display:flex;align-items:center;justify-content:center;flex:none;min-height:44px;padding:8px 12px 9px;background:#fff}
 .site-masthead h1{margin:0;color:var(--blue-dark);font-size:clamp(20px,5.4vw,25px);font-weight:900;line-height:1.12;letter-spacing:.065em;white-space:nowrap}
@@ -505,31 +482,36 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 <dialog id="subscribe-dialog" class="dialog pro-payment-dialog" aria-labelledby="modal-heading">
 <div class="pro-payment-content">
 <button type="button" class="pro-close" id="dialog-close" aria-label="Close subscription">×</button>
-<div class="pro-heading"><span class="pro-crown" aria-hidden="true">♛</span><div><h2 id="modal-heading">Bluia Pro</h2><p>Unlock the full gallery, videos and updates.</p></div></div>
+<div class="pro-heading"><span class="pro-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg></span><div><h2 id="modal-heading">Bluia Pro</h2><p>Enjoy the complete Bluia Sisters experience.</p></div></div>
 <p class="pro-unlock-note" id="pro-unlock-note" hidden>Subscribe to unlock Pro content.</p>
-<div class="pro-options">
-<div class="pro-option pro-stripe">
-<a class="pro-option-row" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer">
-<span class="pro-method-icon pro-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>
-<span class="pro-option-name"><strong>Buy with Stripe</strong><small>Recurring subscription</small></span><span class="pro-amount"><strong>$5</strong><small>/ month</small></span><span class="pro-arrow" aria-hidden="true">↗</span>
-</a>
-<p class="pro-stripe-note">Your Pro link will be emailed to your checkout email after payment verification.</p>
-</div>
-<details class="pro-option pro-crypto">
-<summary class="pro-option-row"><span class="pro-method-icon pro-crypto-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 5 12l7 4 7-4-7-10ZM5 14l7 8 7-8-7 4-7-4Z"/></svg></span><span class="pro-option-name"><strong>Buy with Crypto</strong><small>USDT · Ethereum (ERC-20)</small></span><span class="pro-amount"><strong>$10</strong><small>2 months</small></span><span class="pro-chevron" aria-hidden="true">⌄</span></summary>
-<div class="pro-crypto-body"><p>Send exactly <strong>10 USDT</strong> via <strong>Ethereum (ERC-20)</strong> to this wallet. Do not use another network.</p>
-<div class="pro-wallet"><code id="pro-wallet-address">0xd538e3AaCE8D5A907d53e25E0FDa342aA724307c</code><button type="button" id="pro-copy-wallet" class="pro-copy" aria-label="Copy wallet address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div>
-<span id="pro-copy-status" class="pro-copy-status" role="status" aria-live="polite"></span>
-<p>After payment, email the wallet address you sent from. Your Pro subscription URL will be sent to your email after verification.</p>
-<a class="pro-email" href="mailto:vbluia@outlook.com?subject=Bluia%20Pro%20%E2%80%94%20crypto%20payment&amp;body=Hello%20Bluia%20Sisters%2C%0A%0AI%20have%20paid%2010%20USDT%20(Ethereum%20ERC-20)%20for%202%20months%20of%20Pro%20access.%0A%0ASender%20wallet%20address%3A%0ATransaction%20hash%20(if%20available)%3A%0A%0APlease%20send%20my%20Pro%20subscription%20URL%20to%20this%20email."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Email payment details <span aria-hidden="true">↗</span></a>
-</div></details>
-</div><p class="pro-help">Need help? <a href="mailto:vbluia@outlook.com">Contact support</a></p>
+<ul class="pro-benefits" aria-label="Pro benefits">
+<li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Full photo gallery</strong><small>Explore clear, unblurred photos in full size.</small></div></li>
+<li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Exclusive videos</strong><small>Watch Pro videos in full screen.</small></div></li>
+<li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Complete channel archive</strong><small>Enjoy previous posts and new Pro updates.</small></div></li>
+</ul>
+<div class="pro-price-card"><div class="pro-price-label"><strong>Monthly Pro membership</strong><small>Recurring subscription · USD</small></div><div class="pro-price-value">$5 <small>/ month</small></div></div>
+<button type="button" class="pro-primary" id="pro-buy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Buy Pro</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<p class="pro-checkout-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure payment with Stripe</p>
+<p class="pro-help">Need help? <a href="mailto:vbluia@outlook.com">Contact support</a></p>
 </div></dialog>
-<script src="/subscription-payment.js?v=20261217-1"></script>
+<dialog id="pro-checkout-dialog" class="pro-confirm-dialog" aria-labelledby="pro-checkout-title">
+<div class="pro-payment-content">
+<button type="button" class="pro-close" id="pro-checkout-close" aria-label="Close payment instructions">×</button>
+<div class="pro-heading"><span class="pro-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><div><h2 id="pro-checkout-title">Your Pro link</h2><p>Here's how you'll receive your access.</p></div></div>
+<ol class="pro-steps">
+<li><span class="pro-step-number" aria-hidden="true">1</span><div><strong>Use your email at checkout</strong><p>Enter an email address you can access when paying $5/month through Stripe.</p></div></li>
+<li><span class="pro-step-number" aria-hidden="true">2</span><div><strong>Payment verification</strong><p>Once your payment is verified, your private Pro subscription link will be sent to that same email address.</p></div></li>
+<li><span class="pro-step-number" aria-hidden="true">3</span><div><strong>Open your Pro link</strong><p>Check your inbox and spam folder for the email, then open the link to access Pro.</p></div></li>
+</ol>
+<a class="pro-primary" href="https://buy.stripe.com/cNi8wH33y9TMgtz6RhbAs0a" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Continue to Stripe</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+<button class="pro-back" id="pro-checkout-back" type="button">Back to benefits</button>
+<p class="pro-help">Questions? <a href="mailto:vbluia@outlook.com">Contact support</a></p>
+</div></dialog>
+<script src="/subscription-payment.js?v=20261224-2"></script>
 <dialog id="close-friends-dialog" class="dialog friends-dialog" aria-labelledby="friends-heading"><div class="dialog-line"></div><div class="dialog-content">
 <button type="button" class="dialog-close" id="friends-close" aria-label="Close">×</button>
 <h2 id="friends-heading">Instagram Close Friends ♡</h2>
-<p><strong>You must be an active subscriber to become my Close Friend on Instagram.</strong> Submit your Instagram username and the email used at Stripe checkout or to confirm your crypto payment. You can submit your details even before subscribing.</p>
+<p><strong>You must be an active subscriber to become my Close Friend on Instagram.</strong> Submit your Instagram username and the email associated with your Pro subscription. You can submit your details even before subscribing.</p>
 <form id="friends-form">
 <label class="visitor-label" for="instagram-username">Instagram username</label>
 <input id="instagram-username" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="@yourusername" required aria-label="Instagram username">
