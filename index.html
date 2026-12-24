@@ -429,6 +429,15 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 .albums-grid .model-profile-name{position:absolute;inset:auto 0 0;padding:16px 3px 7px;background:linear-gradient(transparent,#103b77e8);color:#fff;font-size:11px;font-weight:800;line-height:1.2;text-align:center;text-shadow:0 1px 5px #000;pointer-events:none}
 .albums-grid .locked-preview-label{position:absolute;inset:auto 0 0;padding:16px 3px 7px;background:linear-gradient(transparent,#102e5adc);color:#fff;font-size:10px;font-weight:800;text-align:center;pointer-events:none}
 .albums-grid .preview-tile:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
+
+/* Text posts use a full-width row with a compact, soft chat bubble. */
+.feed-message-row{grid-column:1/-1;display:flex;justify-content:flex-start;padding:4px 2px 6px;min-width:0}
+.feed-message-bubble{position:relative;max-width:min(91%,560px);min-width:92px;margin:0;padding:12px 14px 8px;border:1px solid #d5e4fa;border-radius:4px 17px 17px 17px;background:linear-gradient(145deg,#eef6ff,#f7faff);color:#16345a;box-shadow:0 2px 8px #17365e0b}
+.feed-message-bubble .feed-message-copy{display:block;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;font-weight:500;line-height:1.55}
+.feed-message-bubble time{display:block;margin-top:5px;color:#6b819c;font-size:10px;font-weight:600;text-align:right}
+.feed-message-bubble.is-locked{background:#fff3f6;border-color:#f6dbe4;color:#ae2140;text-align:left;cursor:pointer;font:inherit}
+.feed-message-bubble.is-locked:hover{background:#ffe9ef}
+.feed-message-bubble.is-locked:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
 </style></head>
 <body><main class="app">
 <header class="site-masthead"><h1>BLUIA <span>SISTERS</span></h1></header>
@@ -679,9 +688,10 @@ function makeAlbumTile(post){
  const label=document.createElement("span");label.className="album-photo-count";label.textContent="20 Photos";
  button.append(img,label);button.addEventListener("click",()=>openAlbum(post));return button;
 }
-function currentPictures(){
+function currentGalleryPosts(){
  return [...veeGallery.values(),...proGallery.values()].sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
 }
+function currentPictures(){return currentGalleryPosts().filter(post=>post.url);}
 function makeSubscribeCard(){
  const card=document.createElement("div");card.className="gallery-subscribe";
  const icon=document.createElement("span");icon.textContent="♛";icon.className="gallery-crown";
@@ -846,14 +856,14 @@ function galleryPostTag(post){
  const tag=normalizeTag(post.tag);
  if(isModelTag(tag))return "Models";
  if(isAlbumTag(tag))return "Albums";
- if(tag.toLowerCase()==="vote")return "Vote";
- return tag||"Untagged";
+ return tag||(post.url?"Untagged":"Messages");
 }
 function albumGroupKey(post){return albumPostingDate(post)+"|"+galleryPostTag(post).toLowerCase();}
 function groupAlbumFeed(pictures){
  // Input is newest-first; preserve that order for dates and each tag's newest post.
  const days=new Map();
  for(const post of pictures){
+  if(normalizeTag(post.tag).toLowerCase()==="vote")continue;
   const day=albumPostingDate(post),tag=galleryPostTag(post).toLowerCase();
   if(!days.has(day))days.set(day,new Map());
   const tags=days.get(day);
@@ -868,14 +878,32 @@ function makeAlbumDateDivider(label,tag){
  const category=document.createElement("span");category.className="album-tag-label";category.textContent=tag;category.title=tag;
  heading.append(date,category);return heading;
 }
+function makeFeedMessage(post){
+ const row=document.createElement("div");row.className="feed-message-row";
+ // The old Latest feed exposed today's Pro updates; older Pro messages stay gated.
+ const locked=post.source==="pro"&&(!post.time||channelDay(post.time)!==channelDay(Date.now()));
+ const bubble=document.createElement(locked?"button":"article");bubble.className="feed-message-bubble"+(locked?" is-locked":"");
+ const copy=document.createElement(locked?"span":"p");copy.className="feed-message-copy";copy.textContent=locked?"Subscribe to read this message":post.text;
+ bubble.append(copy);
+ if(locked){bubble.type="button";bubble.addEventListener("click",openProSubscription);}
+ const date=new Date(post.time);
+ if(post.time>0&&Number.isFinite(date.getTime())){
+  const stamp=document.createElement("time");stamp.dateTime=date.toISOString();
+  stamp.textContent=date.toLocaleTimeString("en-GB",{timeZone:"Europe/Brussels",hour:"2-digit",minute:"2-digit"});
+  bubble.append(stamp);
+ }
+ row.append(bubble);return row;
+}
 function makeUnifiedGalleryTile(post,profiles){
- if(isAlbumTag(post.tag))return makeAlbumTile(post);
- if(isModelTag(post.tag))return makeModelTile(post,profiles);
- const vote=galleryPostTag(post)==="Vote";
- const button=document.createElement("button");button.type="button";button.className="preview-tile"+(vote?" preview-clear":"");button.setAttribute("aria-label",vote?"Vote — subscription required":"Subscribe to unlock "+galleryPostTag(post)+" photo");button.setAttribute("aria-haspopup","dialog");
+ const fragment=document.createDocumentFragment();
+ if(post.text)fragment.append(makeFeedMessage(post));
+ if(!post.url)return fragment;
+ if(isAlbumTag(post.tag)){fragment.append(makeAlbumTile(post));return fragment;}
+ if(isModelTag(post.tag)){fragment.append(makeModelTile(post,profiles));return fragment;}
+ const button=document.createElement("button");button.type="button";button.className="preview-tile";button.setAttribute("aria-label","Subscribe to unlock "+galleryPostTag(post)+" photo");button.setAttribute("aria-haspopup","dialog");
  const img=document.createElement("img");img.src=post.url;img.alt=galleryPostTag(post)+" photo preview";img.loading="lazy";img.decoding="async";
- const label=document.createElement("span");label.className="locked-preview-label";label.textContent=vote?"Vote":"Subscribe to unlock";
- button.append(img,label);button.addEventListener("click",openProSubscription);return button;
+ const label=document.createElement("span");label.className="locked-preview-label";label.textContent="Subscribe to unlock";
+ button.append(img,label);button.addEventListener("click",openProSubscription);fragment.append(button);return fragment;
 }
 function appendGalleryPage(page,limit){
  if(gridPage!==page)return;
@@ -927,22 +955,24 @@ function renderGallery(){
  if(activeGallery===PRO){feed.replaceChildren(makeSubscribeCard());return;}
  if(!ready){showGalleryMessage(activeGallery===ALBUMS?"Loading albums…":"Loading models…");return;}
  if(activeGallery===ALBUMS){
-  if(!pictures.length){showGalleryMessage("No photos yet.");return;}
-  mountPagedGallery(ALBUMS,groupAlbumFeed(pictures),item=>makeUnifiedGalleryTile(item,profiles),"albums-grid");return;
+  const posts=groupAlbumFeed(currentGalleryPosts());
+  if(!posts.length){showGalleryMessage("No posts yet.");return;}
+  mountPagedGallery(ALBUMS,posts,item=>makeUnifiedGalleryTile(item,profiles),"albums-grid");return;
  }
  if(!models.length){showGalleryMessage("No models yet.");return;}
  mountPagedGallery(MODELS,models,item=>makeModelTile(item,profiles),"preview-grid models-grid");
 }
 function receiveGallery(kind,snapshot){
  const next=new Map();
- // Keep every photo record; rendering remains paginated.
+ // Keep channel photo and text posts; visitor messages use a separate path.
  snapshot.forEach(child=>{
   const val=child.val();if(!val||typeof val!=="object")return;
   const tag=normalizeTag(val.photoTag);
   const time=typeof val.createdAt==="number"?val.createdAt:0;
-  const url=val.photoUrl||val.imageUrl;
-  if(!photoIsValid(url))return;
-  next.set(child.key,{key:kind+"-"+child.key,url,tag,time});
+  const url=photoIsValid(val.photoUrl||val.imageUrl)?(val.photoUrl||val.imageUrl):null;
+  const text=typeof val.text==="string"?val.text.trim():"";
+  if(!url&&!text)return;
+  next.set(child.key,{key:kind+"-"+child.key,url,tag,time,text,source:kind});
  });
  if(kind==="vee"){veeGallery=next;veeLoaded=true;}else{proGallery=next;proLoaded=true;}
  renderGallery();
@@ -984,6 +1014,7 @@ setInterval(()=>{
   veeToday=new Map([...veeToday].filter(([,item])=>channelDay(item.time)===channelDay(Date.now())));
   proToday=new Map([...proToday].filter(([,item])=>channelDay(item.time)===channelDay(Date.now())));
   refreshAlbumCodes();
+  if(activeGallery===ALBUMS)renderGallery();
  }
 },60000);
 </script></body></html>
