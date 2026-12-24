@@ -419,6 +419,16 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 .album-date-divider{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-width:0;margin:9px 2px 3px;color:var(--blue-dark);font-size:12px;font-weight:750;line-height:1.35;text-align:left}
 .album-date-divider::after{content:"";flex:1;min-width:20px;height:1px;background:#ccdbee}
 .album-date-divider:first-child{margin-top:3px}
+
+/* Unified album feed: date on the left, category on the right. */
+.album-date-divider::after{order:1}
+.album-date-divider .album-date-label{flex:none;white-space:nowrap}
+.album-date-divider .album-tag-label{order:2;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--blue);font-size:11px;font-weight:800}
+.albums-grid .preview-tile{aspect-ratio:9/16;border:1px solid #dce7f4;border-radius:8px;display:block;background:#eef4fc;cursor:pointer}
+.albums-grid .preview-tile.preview-clear img{filter:none;transform:none}
+.albums-grid .model-profile-name{position:absolute;inset:auto 0 0;padding:16px 3px 7px;background:linear-gradient(transparent,#103b77e8);color:#fff;font-size:11px;font-weight:800;line-height:1.2;text-align:center;text-shadow:0 1px 5px #000;pointer-events:none}
+.albums-grid .locked-preview-label{position:absolute;inset:auto 0 0;padding:16px 3px 7px;background:linear-gradient(transparent,#102e5adc);color:#fff;font-size:10px;font-weight:800;text-align:center;pointer-events:none}
+.albums-grid .preview-tile:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
 </style></head>
 <body><main class="app">
 <header class="site-masthead"><h1>BLUIA <span>SISTERS</span></h1></header>
@@ -832,8 +842,40 @@ function albumPostingDate(post){
  const date=new Date(post.time);
  return post.time>0&&Number.isFinite(date.getTime())?albumDateFormatter.format(date):"Date unavailable";
 }
-function makeAlbumDateDivider(label){
- const heading=document.createElement("h2");heading.className="album-date-divider";heading.textContent=label;return heading;
+function galleryPostTag(post){
+ const tag=normalizeTag(post.tag);
+ if(isModelTag(tag))return "Models";
+ if(isAlbumTag(tag))return "Albums";
+ if(tag.toLowerCase()==="vote")return "Vote";
+ return tag||"Untagged";
+}
+function albumGroupKey(post){return albumPostingDate(post)+"|"+galleryPostTag(post).toLowerCase();}
+function groupAlbumFeed(pictures){
+ // Input is newest-first; preserve that order for dates and each tag's newest post.
+ const days=new Map();
+ for(const post of pictures){
+  const day=albumPostingDate(post),tag=galleryPostTag(post).toLowerCase();
+  if(!days.has(day))days.set(day,new Map());
+  const tags=days.get(day);
+  if(!tags.has(tag))tags.set(tag,[]);
+  tags.get(tag).push(post);
+ }
+ return [...days.values()].flatMap(tags=>[...tags.values()].flat());
+}
+function makeAlbumDateDivider(label,tag){
+ const heading=document.createElement("h2");heading.className="album-date-divider";
+ const date=document.createElement("span");date.className="album-date-label";date.textContent=label;
+ const category=document.createElement("span");category.className="album-tag-label";category.textContent=tag;category.title=tag;
+ heading.append(date,category);return heading;
+}
+function makeUnifiedGalleryTile(post,profiles){
+ if(isAlbumTag(post.tag))return makeAlbumTile(post);
+ if(isModelTag(post.tag))return makeModelTile(post,profiles);
+ const vote=galleryPostTag(post)==="Vote";
+ const button=document.createElement("button");button.type="button";button.className="preview-tile"+(vote?" preview-clear":"");button.setAttribute("aria-label",vote?"Vote — subscription required":"Subscribe to unlock "+galleryPostTag(post)+" photo");button.setAttribute("aria-haspopup","dialog");
+ const img=document.createElement("img");img.src=post.url;img.alt=galleryPostTag(post)+" photo preview";img.loading="lazy";img.decoding="async";
+ const label=document.createElement("span");label.className="locked-preview-label";label.textContent=vote?"Vote":"Subscribe to unlock";
+ button.append(img,label);button.addEventListener("click",openProSubscription);return button;
 }
 function appendGalleryPage(page,limit){
  if(gridPage!==page)return;
@@ -843,7 +885,7 @@ function appendGalleryPage(page,limit){
   const item=page.items[i];
   if(page.key===ALBUMS){
    const date=albumPostingDate(item);
-   if(i===0||date!==albumPostingDate(page.items[i-1]))fragment.append(makeAlbumDateDivider(date));
+   if(i===0||albumGroupKey(item)!==albumGroupKey(page.items[i-1]))fragment.append(makeAlbumDateDivider(date,galleryPostTag(item)));
   }
   fragment.append(page.makeTile(item));
  }
@@ -877,7 +919,6 @@ function renderGallery(){
  const ready=veeLoaded&&proLoaded;
  const pictures=currentPictures();
  const models=pictures.filter(post=>isModelTag(post.tag));
- const albums=pictures.filter(post=>isAlbumTag(post.tag));
  const profiles=ready?modelProfiles(models):null;
  if(ready){
   refreshAlbumCodes(pictures);syncModelCover(models,profiles);
@@ -886,22 +927,18 @@ function renderGallery(){
  if(activeGallery===PRO){feed.replaceChildren(makeSubscribeCard());return;}
  if(!ready){showGalleryMessage(activeGallery===ALBUMS?"Loading albums…":"Loading models…");return;}
  if(activeGallery===ALBUMS){
-  if(!albums.length){showGalleryMessage("No albums yet.");return;}
-  mountPagedGallery(ALBUMS,albums,makeAlbumTile,"albums-grid");return;
+  if(!pictures.length){showGalleryMessage("No photos yet.");return;}
+  mountPagedGallery(ALBUMS,groupAlbumFeed(pictures),item=>makeUnifiedGalleryTile(item,profiles),"albums-grid");return;
  }
  if(!models.length){showGalleryMessage("No models yet.");return;}
  mountPagedGallery(MODELS,models,item=>makeModelTile(item,profiles),"preview-grid models-grid");
 }
 function receiveGallery(kind,snapshot){
  const next=new Map();
- // Keep full Models and Albums metadata for stable names, codes and accurate counts; preserve older Vote records for the existing profile statistics.
- const recentStart=Math.max(0,snapshot.size-300);
- let index=0;
+ // Keep every photo record; rendering remains paginated.
  snapshot.forEach(child=>{
-  const isRecent=index++>=recentStart;
   const val=child.val();if(!val||typeof val!=="object")return;
   const tag=normalizeTag(val.photoTag);
-  if(!isRecent&&!isModelTag(tag)&&!isAlbumTag(tag)&&normalizeTag(tag).toLowerCase()!=="vote")return;
   const time=typeof val.createdAt==="number"?val.createdAt:0;
   const url=val.photoUrl||val.imageUrl;
   if(!photoIsValid(url))return;
