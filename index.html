@@ -438,6 +438,12 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 .feed-message-bubble.is-locked{background:#fff3f6;border-color:#f6dbe4;color:#ae2140;text-align:left;cursor:pointer;font:inherit}
 .feed-message-bubble.is-locked:hover{background:#ffe9ef}
 .feed-message-bubble.is-locked:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
+
+/* Video posts are lightweight cards; playback remains gated by Pro. */
+.albums-grid .feed-video-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;aspect-ratio:9/16;border:1px solid #d5e4fa;border-radius:8px;background:radial-gradient(ellipse at 50% 35%,#dceaff,#edf5ff 75%);color:var(--blue-dark);font-weight:750}
+.feed-video-card svg{width:34px;height:34px;color:var(--blue);stroke:currentColor}
+.feed-video-card .video-card-title{font-size:12px}
+.feed-video-card .locked-preview-label{color:var(--blue-dark);background:none;font-size:10px;padding:4px 3px 8px}
 </style></head>
 <body><main class="app">
 <header class="site-masthead"><h1>BLUIA <span>SISTERS</span></h1></header>
@@ -600,7 +606,7 @@ const R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
 const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&(
  url.startsWith(R2_PUBLIC)||/\.(?:png|jpe?g|webp|gif)(?:[?#]|$)/i.test(url)
 );
-const videoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url);
+const videoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&(url.startsWith(R2_PUBLIC)||/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url));
 const previewTabs=document.getElementById("preview-tabs");
 const MODELS="models",ALBUMS="albums",PRO="pro";
 let veeGallery=new Map(),proGallery=new Map(),veeLoaded=false,proLoaded=false,activeGallery=ALBUMS;
@@ -856,7 +862,7 @@ function galleryPostTag(post){
  const tag=normalizeTag(post.tag);
  if(isModelTag(tag))return "Models";
  if(isAlbumTag(tag))return "Albums";
- return tag||(post.url?"Untagged":"Messages");
+ return tag||(post.videoUrl?"Videos":post.url?"Untagged":"Messages");
 }
 function albumGroupKey(post){return albumPostingDate(post)+"|"+galleryPostTag(post).toLowerCase();}
 function groupAlbumFeed(pictures){
@@ -894,9 +900,15 @@ function makeFeedMessage(post){
  }
  row.append(bubble);return row;
 }
+function makeFeedVideoCard(post){
+ const button=document.createElement("button");button.type="button";button.className="preview-tile feed-video-card";button.setAttribute("aria-label","Subscribe to watch video");button.setAttribute("aria-haspopup","dialog");
+ button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg><span class="video-card-title">Video</span><span class="locked-preview-label">Subscribe to watch</span>';
+ button.addEventListener("click",openProSubscription);return button;
+}
 function makeUnifiedGalleryTile(post,profiles){
  const fragment=document.createDocumentFragment();
  if(post.text)fragment.append(makeFeedMessage(post));
+ if(post.videoUrl)fragment.append(makeFeedVideoCard(post));
  if(!post.url)return fragment;
  if(isAlbumTag(post.tag)){fragment.append(makeAlbumTile(post));return fragment;}
  if(isModelTag(post.tag)){fragment.append(makeModelTile(post,profiles));return fragment;}
@@ -964,15 +976,16 @@ function renderGallery(){
 }
 function receiveGallery(kind,snapshot){
  const next=new Map();
- // Keep channel photo and text posts; visitor messages use a separate path.
+ // Keep channel photo, video and text posts; visitor messages use a separate path.
  snapshot.forEach(child=>{
   const val=child.val();if(!val||typeof val!=="object")return;
   const tag=normalizeTag(val.photoTag);
   const time=typeof val.createdAt==="number"?val.createdAt:0;
   const url=photoIsValid(val.photoUrl||val.imageUrl)?(val.photoUrl||val.imageUrl):null;
+  const videoUrl=videoIsValid(val.videoUrl)?val.videoUrl:null;
   const text=typeof val.text==="string"?val.text.trim():"";
-  if(!url&&!text)return;
-  next.set(child.key,{key:kind+"-"+child.key,url,tag,time,text,source:kind});
+  if(!url&&!videoUrl&&!text)return;
+  next.set(child.key,{key:kind+"-"+child.key,url,videoUrl,tag,time,text,source:kind});
  });
  if(kind==="vee"){veeGallery=next;veeLoaded=true;}else{proGallery=next;proLoaded=true;}
  renderGallery();
