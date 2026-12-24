@@ -414,6 +414,11 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 .site-masthead h1,.site-masthead h1 span{color:#c72e75}
 .site-masthead h1{font-family:"Bodoni 72",Didot,"Baskerville",Georgia,serif;font-size:clamp(23px,6.1vw,30px);font-weight:700;letter-spacing:.07em;line-height:1.04}
 @media(max-width:350px){.cover-meta{right:8px;gap:3px}.cover-meta .profile-online,.cover-meta .watch-videos-capsule{padding:4px 6px;font-size:9px}.cover-actions .subscribe{left:8px}}
+
+/* Date groups span all three album columns without affecting lazy pagination. */
+.album-date-divider{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-width:0;margin:9px 2px 3px;color:var(--blue-dark);font-size:12px;font-weight:750;line-height:1.35;text-align:left}
+.album-date-divider::after{content:"";flex:1;min-width:20px;height:1px;background:#ccdbee}
+.album-date-divider:first-child{margin-top:3px}
 </style></head>
 <body><main class="app">
 <header class="site-masthead"><h1>BLUIA <span>SISTERS</span></h1></header>
@@ -822,11 +827,26 @@ function stopGalleryPaging(){
  if(gridPage?.observer)gridPage.observer.disconnect();
  gridPage=null;
 }
+const albumDateFormatter=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Brussels",day:"numeric",month:"long",year:"numeric"});
+function albumPostingDate(post){
+ const date=new Date(post.time);
+ return post.time>0&&Number.isFinite(date.getTime())?albumDateFormatter.format(date):"Date unavailable";
+}
+function makeAlbumDateDivider(label){
+ const heading=document.createElement("h2");heading.className="album-date-divider";heading.textContent=label;return heading;
+}
 function appendGalleryPage(page,limit){
  if(gridPage!==page)return;
  const target=Math.min(page.items.length,Math.max(page.loaded,limit));
  const fragment=document.createDocumentFragment();
- for(let i=page.loaded;i<target;i++)fragment.append(page.makeTile(page.items[i]));
+ for(let i=page.loaded;i<target;i++){
+  const item=page.items[i];
+  if(page.key===ALBUMS){
+   const date=albumPostingDate(item);
+   if(i===0||date!==albumPostingDate(page.items[i-1]))fragment.append(makeAlbumDateDivider(date));
+  }
+  fragment.append(page.makeTile(item));
+ }
  page.grid.append(fragment);page.loaded=target;
  galleryLimits.set(page.key,Math.max(galleryLimits.get(page.key)||GRID_PAGE_SIZE,target));
  if(page.loaded>=page.items.length){
