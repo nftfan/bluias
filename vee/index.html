@@ -116,7 +116,7 @@ textarea:focus{border-color:#d97bb1}
 <form id="compose-form" class="form-row">
 <label class="attach" for="photo-input" title="Attach photo" aria-label="Attach photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5Z"/><circle cx="9" cy="9" r="1.4"/><path d="m5 17 4.5-4.5 3.2 3.2 2.6-2.6L20 18"/></svg></label>
 <input id="photo-input" type="file" accept="image/*" multiple hidden>
-<label class="attach attach-video" for="video-input" title="Attach MP4 video" aria-label="Attach MP4 video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></label>
+<label class="attach attach-video" for="video-input" title="Attach MP4 video (up to 100 MB)" aria-label="Attach MP4 video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></label>
 <input id="video-input" type="file" accept="video/mp4,.mp4" multiple hidden>
 <textarea id="message-input" rows="1" maxlength="1000" placeholder="Write a message…" aria-label="Message"></textarea>
 <button id="send" class="send" type="submit" title="Send message" aria-label="Send message" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
@@ -192,7 +192,7 @@ function clearPhoto(){
  pendingFiles=[];fileInput.value="";videoInput.value="";tagInput.value="";renderPreviews();
 }
 document.getElementById("remove-photo").addEventListener("click",()=>{if(!sending)clearPhoto();});
-const MAX_VIDEO_BYTES=20*1024*1024;
+const MAX_VIDEO_BYTES=100*1024*1024;
 function selectMedia(picker,isVideo){
  const files=Array.from(picker.files||[]);picker.value="";
  if(!files.length||sending)return;
@@ -204,7 +204,7 @@ function selectMedia(picker,isVideo){
   if(!valid||!file.size){rejected++;continue;}
   pendingFiles.push({file,preview:URL.createObjectURL(file),isVideo});
  }
- error.textContent=files.length>available?"Only 10 attachments can be selected per batch.":rejected?(isVideo?"Use MP4 videos up to 20 MB. ":"Use images up to 10 MB. ")+rejected+" unsupported or oversized file(s) skipped.":"";
+ error.textContent=files.length>available?"Only 10 attachments can be selected per batch.":rejected?(isVideo?"Use MP4 videos up to 100 MB. ":"Use images up to 10 MB. ")+rejected+" unsupported or oversized file(s) skipped.":"";
  renderPreviews();
 }
 fileInput.addEventListener("change",()=>selectMedia(fileInput,false));
@@ -239,117 +239,16 @@ function captureVideoDetails(entry){
   video.onseeked=capture;video.onerror=()=>finish();timer=setTimeout(()=>finish(),5000);video.src=entry.preview;
  });
 }
-function videoRecorderMime(){
- if(typeof MediaRecorder!=="function")return "";
- for(const mime of ["video/mp4","video/mp4;codecs=avc1.42001F,mp4a.40.2","video/webm;codecs=vp8,opus","video/webm"]){
-  if(typeof MediaRecorder.isTypeSupported!=="function"||MediaRecorder.isTypeSupported(mime))return mime;
- }
- return "";
-}
-let compressionAudioContext=null;
-function prepareCompressionAudio(){
- try{
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(AudioContextClass){compressionAudioContext=new AudioContextClass();compressionAudioContext.resume().catch(()=>{});}
- }catch(e){compressionAudioContext=null;}
-}
-function compressVideoFile(file,targetBytes,maxEdge=1280){
- return new Promise((resolve,reject)=>{
-  const mimeType=videoRecorderMime(),canvas=document.createElement("canvas");
-  if(!mimeType||typeof canvas.captureStream!=="function"||!compressionAudioContext){reject(Error("This browser cannot compress video with audio. Try an MP4 under 2 MB."));return;}
-  const video=document.createElement("video");video.preload="auto";video.playsInline=true;video.muted=false;
-  video.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
-  document.body.append(video);
-  const objectUrl=URL.createObjectURL(file);
-  let stream=null,source=null,destination=null,recorder=null,frame=0,timeout=0,completed=false,started=false;
-  const chunks=[];
-  function clean(){
-   clearTimeout(timeout);cancelAnimationFrame(frame);
-   video.onloadeddata=video.onseeked=video.onended=video.onerror=null;video.pause();video.removeAttribute("src");video.load();video.remove();
-   if(stream)for(const track of stream.getTracks())track.stop();
-   try{source?.disconnect();destination?.disconnect();}catch(e){}
-   URL.revokeObjectURL(objectUrl);
-  }
-  function fail(err){
-   if(completed)return;completed=true;
-   if(recorder&&recorder.state!=="inactive")try{recorder.stop();}catch(e){}
-   clean();reject(err instanceof Error?err:Error("Video compression failed."));
-  }
-  function finish(){
-   if(completed)return;
-   const type=recorder.mimeType||mimeType;const blob=new Blob(chunks,{type});
-   if(!blob.size){fail(Error("Video compression produced no output."));return;}
-   completed=true;clean();const ext=type.toLowerCase().includes("mp4")?".mp4":".webm";
-   resolve(new File([blob],file.name.replace(/\.[^.]+$/,"")+"-compressed"+ext,{type:type.split(";")[0]}));
-  }
-  function draw(){
-   if(completed)return;
-   try{context.drawImage(video,0,0,canvas.width,canvas.height);}catch(e){}
-   if(recorder&&recorder.state==="recording"&&!video.ended)frame=requestAnimationFrame(draw);
-  }
-  let context=null;
-  function startRecording(){
-   if(started||completed)return;started=true;
-   try{
-    const duration=video.duration,w=video.videoWidth,h=video.videoHeight;
-    if(!Number.isFinite(duration)||duration<=0||!w||!h)throw Error("Unable to read video dimensions.");
-    const scale=Math.min(1,maxEdge/Math.max(w,h));canvas.width=Math.max(2,Math.round(w*scale/2)*2);canvas.height=Math.max(2,Math.round(h*scale/2)*2);
-    context=canvas.getContext("2d");if(!context)throw Error("Video compression is unavailable.");
-    context.drawImage(video,0,0,canvas.width,canvas.height);
-    stream=canvas.captureStream(24);
-    if(compressionAudioContext.state!=="running")throw Error("Tap Send again to enable video and audio compression.");
-    for(const track of destination.stream.getAudioTracks())stream.addTrack(track);
-    const audioBitsPerSecond=64000,videoBitsPerSecond=Math.max(120000,Math.min(2200000,Math.floor(targetBytes*8*.85/duration-audioBitsPerSecond)));
-    recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond,audioBitsPerSecond});
-    recorder.ondataavailable=event=>{if(event.data&&event.data.size)chunks.push(event.data);};
-    recorder.onerror=()=>fail(Error("Video compression failed."));
-    recorder.onstop=finish;
-    video.onended=()=>{if(recorder.state!=="inactive")recorder.stop();};
-    recorder.start(500);draw();
-    video.play().catch(()=>fail(Error("Video compression could not start. Try a smaller MP4.")));
-    clearTimeout(timeout);timeout=setTimeout(()=>fail(Error("Video compression timed out. Try a smaller MP4.")),Math.max(30000,(duration+20)*1000));
-   }catch(e){fail(e);}
-  }
-  video.onerror=()=>fail(Error("Could not decode this video."));
-  video.onloadeddata=()=>{
-   if(completed||started)return;
-   video.pause();
-   if(video.currentTime>.05){video.onseeked=startRecording;video.currentTime=0;}else startRecording();
-  };
-  timeout=setTimeout(()=>fail(Error("Video could not be opened for compression.")),12000);
-  try{destination=compressionAudioContext.createMediaStreamDestination();source=compressionAudioContext.createMediaElementSource(video);source.connect(destination);}catch(e){fail(e);return;}
-  video.src=objectUrl;
-  // Start loading/decoding from the user's Send gesture. Audio is routed to the recorder only.
-  video.play().catch(()=>{});
- });
-}
-async function requestUpload(file,isVideo){
+async function uploadMedia(entry){
+ const file=entry.isVideo?(entry.file.type==="video/mp4"?entry.file:new File([entry.file],entry.file.name,{type:"video/mp4"})):await compressImage(entry.file);
  const body=new FormData();body.append("file",file,file.name);
  const response=await fetch(PROOF_PROXY_URL,{method:"POST",body});
  if(!response.ok){
-  const err=Error("Cloudflare "+(isVideo?"video":"photo")+" upload error "+response.status);err.status=response.status;throw err;
+  if(response.status===413)throw Error("Cloudflare rejected the "+(entry.isVideo?"video":"photo")+" size (413). The upload worker's file-size limit must be increased.");
+  throw Error("Cloudflare "+(entry.isVideo?"video":"photo")+" upload error "+response.status);
  }
  const data=await response.json();if(!data.success||typeof data.fileName!=="string"||!data.fileName)throw Error(data.error||"Upload failed");
  return PROOF_R2_PUBLIC+encodeURIComponent(data.fileName);
-}
-async function uploadMedia(entry){
- if(!entry.isVideo)return requestUpload(await compressImage(entry.file),false);
- const original=entry.file.type==="video/mp4"?entry.file:new File([entry.file],entry.file.name,{type:"video/mp4"});
- if(!entry.rejectedSize){try{return await requestUpload(original,true);}catch(err){if(err.status!==413)throw err;entry.rejectedSize=true;}}
- const targets=[{bytes:3*1024*1024,edge:1280},{bytes:1.5*1024*1024,edge:960},{bytes:750*1024,edge:640}];
- let lastSize=original.size;
- for(const target of targets){
-  if(target.bytes>=lastSize*.9)continue;
-  previewDescription.textContent="Compressing video… keep this page open";
-  let compressed;
-  try{compressed=await compressVideoFile(original,target.bytes,target.edge);}catch(err){
-   throw Error("The upload server rejected the size (413). "+err.message);
-  }
-  if(compressed.size>=lastSize)continue;
-  lastSize=compressed.size;previewDescription.textContent="Uploading compressed video ("+(compressed.size/1048576).toFixed(1)+" MB)…";
-  try{return await requestUpload(compressed,true);}catch(err){if(err.status!==413)throw err;}
- }
- throw Error("Cloudflare still rejects this video (413). Try a smaller MP4 or increase the upload worker's file-size limit.");
 }
 function isUploadedPhoto(url){return typeof url==="string"&&url.startsWith(PROOF_R2_PUBLIC)&&url.length<2048;}
 function isUploadedVideo(url){return typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&(url.startsWith(PROOF_R2_PUBLIC)||/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url));}
@@ -438,7 +337,6 @@ document.getElementById("compose-form").addEventListener("submit",async event=>{
  const text=input.value.trim(),files=[...pendingFiles];
  if((!text&&!files.length)||text.length>1000||sending||!connected||!subscribed)return;
  sending=true;refreshSend();error.textContent="";
- if(files.some(entry=>entry.isVideo))prepareCompressionAudio();
  const tag=normalTag(tagInput.value);
  let delivered=0;
  try{
@@ -474,7 +372,7 @@ document.getElementById("compose-form").addEventListener("submit",async event=>{
   else renderPreviews();
   if(delivered===files.length&&files.length)error.textContent=delivered+" attachment"+(delivered===1?"":"s")+" posted successfully.";
  }catch(e){error.textContent="Could not send: "+(e.message||"Firebase error")+". Try again.";}
- finally{if(compressionAudioContext){compressionAudioContext.close().catch(()=>{});compressionAudioContext=null;}sending=false;renderPreviews();refreshSend();}
+ finally{sending=false;renderPreviews();refreshSend();}
 });
 refreshSend();
 </script></body></html>
