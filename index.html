@@ -750,7 +750,7 @@ function albumCode(post){
 }
 function makeAlbumTile(post){
  const code=albumCode(post),link=document.createElement("a");
- link.className="album-tile";link.href="/albumcode/?"+new URLSearchParams({code,cover:post.url}).toString();link.setAttribute("aria-label","Open album "+code+" — 20 Photos");
+ link.className="album-tile";link.href="/albumcode/?"+new URLSearchParams({code,cover:post.url,post:post.key}).toString();link.setAttribute("aria-label","Open album "+code+" — 20 Photos");
  const img=document.createElement("img");img.src=post.url;img.alt="Album cover";img.loading="lazy";img.decoding="async";
  const label=document.createElement("span");label.className="album-photo-count";label.textContent="20 Photos";
  link.append(img,label);return link;

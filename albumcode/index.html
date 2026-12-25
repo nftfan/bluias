@@ -94,7 +94,7 @@ if(valid){
  el("checkout-code").textContent=code;document.title="Album "+code+" | Bluia Sisters";
  emailModal.href=albumMailto(code);
  // Stripe records the selected album code in the Checkout Session for reconciliation.
- const checkoutUrl=new URL(stripePay.href);checkoutUrl.searchParams.set("client_reference_id",code);stripePay.href=checkoutUrl.href;
+ const checkoutUrl=new URL(stripePay.href);const postKey=params.get("post")||"";const reference=/^(?:vee|pro)-[A-Za-z0-9_-]{1,120}$/.test(postKey)?code+"__"+postKey:code;checkoutUrl.searchParams.set("client_reference_id",reference);stripePay.href=checkoutUrl.href;
  buy.disabled=false;
  buy.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();});
 }else{

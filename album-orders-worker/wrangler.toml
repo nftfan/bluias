@@ -1,0 +1,13 @@
+name = "bluia-album-orders"
+main = "worker.mjs"
+compatibility_date = "2026-12-24"
+workers_dev = true
+
+[vars]
+ALBUM_PAYMENT_LINK_ID = "plink_1Up2xS1b889EkXVQ1dkHDJJ1"
+STRIPE_LIVEMODE = "true"
+
+[[d1_databases]]
+binding = "ORDERS"
+database_name = "bluia-album-orders"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
