@@ -20,7 +20,7 @@ h1{font-size:clamp(23px,6.6vw,29px);line-height:1.12;letter-spacing:-.8px;margin
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 10px;border:1px solid transparent;border-radius:8px;font-size:12px;font-weight:800;text-align:center;line-height:1.2;white-space:normal}.button.primary{background:linear-gradient(112deg,#bb1535,#ed365a);color:#fff;box-shadow:0 3px 9px #ce1d4223}.button.blue{background:linear-gradient(112deg,#1454b7,#2879e2);color:#fff}.button.secondary{color:var(--blue);border-color:#d4e4fa;background:#edf5ff}.button:focus-visible,.copy-code:focus-visible,.back:focus-visible{outline:2px solid #2780ed;outline-offset:3px}.button:disabled,.button[aria-disabled=true]{opacity:.5;pointer-events:none}
 .notice{color:var(--muted);font-size:11px;line-height:1.45;margin:10px 0 0;text-align:center}
 .grid-head{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:17px 2px 8px}.grid-head h2{color:var(--blue-dark);font-size:14px;margin:0;font-weight:800}.grid-head span{font-size:10px;color:var(--muted)}
-.album-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.photo-slot{position:relative;display:grid;place-items:center;aspect-ratio:9/16;border:1px solid #d6e3f4;border-radius:8px;overflow:hidden;background:#dce6f6}.photo-slot::before{content:"";position:absolute;inset:-15%;background:radial-gradient(ellipse at 32% 26%,#efd2df 0 12%,transparent 42%),radial-gradient(ellipse at 62% 65%,#8ca9d6 0 16%,transparent 47%),linear-gradient(145deg,#e1e9fa,#c7d7e9 45%,#eac9d9);filter:blur(15px);transform:scale(1.05);opacity:.85}.photo-slot:nth-child(3n+2)::before{background:radial-gradient(ellipse at 70% 22%,#eed9cd 0 12%,transparent 44%),radial-gradient(ellipse at 37% 70%,#94abc5 0 14%,transparent 48%),linear-gradient(155deg,#d9e7fa,#c9d4e5,#f1d2e0)}.photo-slot:nth-child(3n+3)::before{background:radial-gradient(ellipse at 35% 20%,#c0d0e9 0 17%,transparent 46%),radial-gradient(ellipse at 65% 70%,#d1aebe 0 15%,transparent 50%),linear-gradient(145deg,#ead8e6,#dbe5f6,#d6c3d6)}.lock-icon{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #ffffffdb;background:#ffffffa8;color:#496584;box-shadow:0 2px 10px #26395713}.lock-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.album-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.photo-slot{position:relative;display:grid;place-items:center;aspect-ratio:9/16;border:1px solid #d6e3f4;border-radius:8px;overflow:hidden;background:#dce6f6}.photo-slot::before{content:"";position:absolute;inset:-15%;background:radial-gradient(ellipse at 32% 26%,#efd2df 0 12%,transparent 42%),radial-gradient(ellipse at 62% 65%,#8ca9d6 0 16%,transparent 47%),linear-gradient(145deg,#e1e9fa,#c7d7e9 45%,#eac9d9);filter:blur(15px);transform:scale(1.05);opacity:.85}.photo-slot.is-preview::before{display:none}.photo-slot.is-preview img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.photo-slot.is-preview img[hidden]{display:none!important}.photo-slot .preview-label{position:absolute;z-index:2;inset:auto 0 0;padding:14px 5px 6px;background:linear-gradient(transparent,#183561bb);color:#fff;font-size:10px;font-weight:800;text-align:center}.photo-slot:nth-child(3n+2)::before{background:radial-gradient(ellipse at 70% 22%,#eed9cd 0 12%,transparent 44%),radial-gradient(ellipse at 37% 70%,#94abc5 0 14%,transparent 48%),linear-gradient(155deg,#d9e7fa,#c9d4e5,#f1d2e0)}.photo-slot:nth-child(3n+3)::before{background:radial-gradient(ellipse at 35% 20%,#c0d0e9 0 17%,transparent 46%),radial-gradient(ellipse at 65% 70%,#d1aebe 0 15%,transparent 50%),linear-gradient(145deg,#ead8e6,#dbe5f6,#d6c3d6)}.lock-icon{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #ffffffdb;background:#ffffffa8;color:#496584;box-shadow:0 2px 10px #26395713}.lock-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #checkout{position:fixed;inset:0;width:min(410px,calc(100vw - 24px));max-width:100%;margin:auto;max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #d6e2f2;padding:17px;border-radius:17px;background:#fff;color:var(--ink);box-shadow:0 24px 80px #102e5a44}
 #checkout[open]{animation:arrive .24s cubic-bezier(.16,1,.3,1) both}#checkout::backdrop{background:#102e5a99;backdrop-filter:blur(5px)}@keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 .close{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:#eef4fc;color:#17365e;font-size:22px;line-height:1;cursor:pointer}
@@ -43,8 +43,8 @@ h1{font-size:clamp(23px,6.6vw,29px);line-height:1.12;letter-spacing:-.8px;margin
 <p class="notice">Your album will be created after payment. Send us your album code once you have paid.</p>
 <p id="error" role="status" hidden></p>
 </section>
-<div class="grid-head"><h2>20 photos</h2><span>Album to be created after purchase</span></div>
-<div class="album-grid" id="photo-grid" aria-label="20 locked photo placeholders"></div>
+<div class="grid-head"><h2>20 photos</h2><span id="preview-count">20 locked</span></div>
+<div class="album-grid" id="photo-grid" aria-label="Album preview and locked photo placeholders"></div>
 </main>
 <dialog id="checkout" aria-labelledby="checkout-title">
 <button type="button" class="close" id="checkout-close" aria-label="Close payment instructions">×</button>
@@ -56,7 +56,7 @@ h1{font-size:clamp(23px,6.6vw,29px);line-height:1.12;letter-spacing:-.8px;margin
 <li class="step"><span class="step-num" aria-hidden="true">2</span><div class="step-content"><strong>Send your album code after payment</strong><p>Return here and tap Send Email. Your album code is already included. Send from your checkout email, or mention it if you use a different address.</p><a id="email-modal" class="button blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Send Email</a></div></li>
 <li class="step"><span class="step-num" aria-hidden="true">3</span><div class="step-content"><strong>Receive your album by email</strong><p>We'll verify your payment and create the 20-photo album, then email it to you.</p></div></li>
 </ol>
-<div class="delivery-note">The photos shown here are locked placeholders, not available downloads. Payment does not unlock them automatically.</div>
+<div class="delivery-note">The first photo is a preview; the 19 other slots are locked placeholders. Payment does not unlock them automatically.</div>
 </dialog>
 <script>
 const supportEmail="vbluia@outlook.com";
@@ -66,8 +66,26 @@ const valid=/^[A-Z]{4}$/.test(code);
 const el=id=>document.getElementById(id);
 const dialog=el("checkout"),buy=el("buy"),copy=el("copy-code"),emailPage=el("email-page"),emailModal=el("email-modal");
 const icon='<span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>';
+const requestedCover=params.get("cover")||"";
+function safeCoverUrl(value){
+ if(typeof value!=="string"||value.length>=2048)return "";
+ try{const u=new URL(value);if(u.protocol!=="https:"||u.username||u.password)return "";if(u.hostname==="pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev"||/\.(?:png|jpe?g|webp|gif)$/i.test(u.pathname))return u.href;}catch{}
+ return "";
+}
+const coverUrl=valid?safeCoverUrl(requestedCover):"";
 const fragment=document.createDocumentFragment();
-for(let i=0;i<20;i++){const tile=document.createElement("div");tile.className="photo-slot";tile.setAttribute("aria-label","Photo "+(i+1)+" — locked placeholder");tile.innerHTML=icon;fragment.append(tile);}
+for(let i=0;i<20;i++){
+ const tile=document.createElement("div");tile.className="photo-slot";
+ tile.setAttribute("aria-label","Photo "+(i+1)+" — locked placeholder");tile.innerHTML=icon;
+ if(i===0&&coverUrl){
+  const img=document.createElement("img");img.alt="Album preview — photo 1 of 20";img.referrerPolicy="no-referrer";img.decoding="async";img.hidden=true;
+  const label=document.createElement("span");label.className="preview-label";label.textContent="Preview";label.hidden=true;
+  img.addEventListener("load",()=>{tile.classList.add("is-preview");tile.setAttribute("aria-label","Photo 1 — visible preview");tile.querySelector(".lock-icon").hidden=true;img.hidden=false;label.hidden=false;el("preview-count").textContent="1 preview · 19 locked";});
+  img.addEventListener("error",()=>{img.remove();label.remove();});
+  tile.append(img,label);img.src=coverUrl;
+ }
+ fragment.append(tile);
+}
 el("photo-grid").append(fragment);
 function albumMailto(value){
  const subject="Paid album request — "+value;
