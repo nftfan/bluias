@@ -35,3 +35,8 @@
 /* Eagerly load the single real photo, keeping it visually hidden until loaded. */
 .feed .preview-tile .model-preview-image{opacity:0}
 .feed .preview-tile.model-clear-preview .model-preview-image{opacity:1;filter:none;transform:none}
+
+.join-telegram-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;margin-top:6px;padding:8px 12px;border:0;border-radius:6px;background:#229ed9;color:#fff;text-decoration:none;font-size:13px;font-weight:800;line-height:1.2;text-align:center;box-shadow:0 2px 6px #1478af20}
+.join-telegram-btn svg{width:17px;height:17px;flex:none;color:#fff}
+.join-telegram-btn:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
+.model-subscription-action .join-telegram-btn{min-height:44px;border-radius:8px}
