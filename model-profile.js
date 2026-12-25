@@ -26,29 +26,30 @@ const failed={vee:false,pro:false};
 const coverStatus=document.getElementById("cover-status");
 const coverFrame=cover.parentElement;
 let coverUrl="",lastRender="";
-function openSubscribe(){if(!subscription.open)subscription.showModal();}
-document.getElementById("subscribe").addEventListener("click",openSubscribe);
-document.getElementById("subscribe-close").addEventListener("click",()=>subscription.close());
-subscription.addEventListener("click",e=>{if(e.target===subscription)subscription.close();});
 function openStory(){const story=posts[0];if(!story)return;fullPhoto.src=story.url;fullPhoto.alt=name+" latest story";if(!viewer.open)viewer.showModal();}
 avatar.addEventListener("click",openStory);
 document.getElementById("close").addEventListener("click",()=>viewer.close());
 viewer.addEventListener("click",e=>{if(e.target===viewer)viewer.close();});
 viewer.addEventListener("close",()=>fullPhoto.removeAttribute("src"));
-function lockIcon(){const crown=document.createElement("span");crown.className="lock-symbol";crown.setAttribute("aria-hidden","true");crown.textContent="♛";return crown;}
-function lockedTile(post){
- const b=document.createElement("button");b.type="button";b.className="preview-tile locked-tile";b.setAttribute("aria-label","View "+name+" photo — subscribe");
- const img=document.createElement("img");img.src=post.url;img.alt=name+" photo";img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>{img.hidden=true;b.setAttribute("aria-label","Photo unavailable — subscribe");});
- b.append(img,lockIcon());b.addEventListener("click",openSubscribe);return b;
+function lockIcon(){
+ const lock=document.createElement("span");lock.className="lock-symbol";lock.setAttribute("aria-hidden","true");
+ lock.innerHTML='<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';return lock;
+}
+function lockedTile(post,index){
+ const b=document.createElement("button");b.type="button";b.className="preview-tile locked-tile older-blurred";b.setAttribute("aria-label",name+" photo slot "+(index+1)+" — subscribe");
+ if(post){
+  const img=document.createElement("img");img.src=post.url;img.alt=name+" preview photo";img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>{img.hidden=true;});
+  b.append(img);
+ }
+ b.append(lockIcon());return b;
 }
 function render(){
- const state=loaded?(failed.vee||failed.pro?"Could not load photos.":"No photos yet"):"Loading…";
- const signature=JSON.stringify(posts.length?posts.map(p=>[p.key,p.url]):[state]);
+ const visible=posts.slice(0,6);
+ const signature=JSON.stringify(visible.map(p=>[p.key,p.url]));
  if(signature===lastRender)return;
  lastRender=signature;feed.replaceChildren();
- if(!posts.length){const p=document.createElement("p");p.className="state";p.setAttribute("role","status");p.textContent=state;feed.append(p);return;}
  const grid=document.createElement("div");grid.className="preview-grid";
- posts.forEach((post,index)=>{const tile=lockedTile(post);if(index===0)tile.classList.add("latest-clear");else tile.classList.add("older-blurred");grid.append(tile);});
+ for(let i=0;i<6;i++)grid.append(lockedTile(visible[i]||null,i));
  feed.append(grid);
 }
 function refresh(){

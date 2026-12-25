@@ -1,0 +1,15 @@
+/* Personalized subscription and six locked preview slots. */
+.model-subscription-action{padding:0 10px 10px}
+.model-subscribe-btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:linear-gradient(110deg,#c81c38,#e52b50);color:#fff;font-size:13px;font-weight:800;line-height:1.25;text-align:center;box-shadow:0 3px 8px #d8264825;cursor:pointer}
+.model-subscribe-btn .model-price{font-size:11px;font-weight:650;opacity:.92;white-space:nowrap}
+.model-subscribe-btn:focus-visible,.feed .locked-tile:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
+.feed .preview-grid{padding:0 10px 10px;gap:5px}
+.feed .preview-tile{border-radius:7px;border:1px solid #dce7f4;aspect-ratio:3/4;background:#e4ecf7;isolation:isolate;cursor:pointer}
+.feed .preview-tile::before{content:"";position:absolute;inset:-10%;background:radial-gradient(ellipse at 38% 30%,#f0cbd8 5%,transparent 42%),radial-gradient(ellipse at 75% 72%,#91add3 5%,transparent 49%),linear-gradient(130deg,#dce7f5,#e0d1e4);filter:blur(16px);z-index:0}
+.feed .preview-tile:nth-child(3n+2)::before{background:radial-gradient(ellipse at 65% 24%,#e0c6d6 5%,transparent 45%),linear-gradient(145deg,#c6d8ef,#e7d2de)}
+.feed .preview-tile:nth-child(3n+3)::before{background:radial-gradient(ellipse at 30% 60%,#c09fbd 5%,transparent 45%),linear-gradient(145deg,#dce8f6,#d5c6e2)}
+.feed .preview-tile.locked-tile img{filter:blur(17px);transform:scale(1.13);z-index:1}
+.feed .lock-symbol{position:absolute;inset:auto 6px 6px auto;z-index:2;width:25px;height:25px;background:#102e5a80;color:white;border:1px solid #ffffff50}
+.feed .lock-symbol svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#subscribe-dialog .model-delivery{margin:0 0 11px;font-size:11px;line-height:1.45;color:#526781}
+@media(min-width:480px){.model-subscription-action{padding:0 14px 12px}.feed .preview-grid{padding:0 14px 12px;gap:7px}}
