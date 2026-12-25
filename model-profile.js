@@ -6,6 +6,7 @@ const profile=document.querySelector("main[data-model-name]");
 const name=profile.dataset.modelName;
 const normalizeTag=value=>typeof value==="string"?value.trim().replace(/\s+/g," ").slice(0,40).toLocaleLowerCase():"";
 const tag=normalizeTag(profile.dataset.modelTag||name.split(" ")[0]);
+const ownPhotoTag=value=>{const t=normalizeTag(value);return t===tag||t===normalizeTag(name);};
 const index=Math.max(0,Number(profile.dataset.modelIndex)||0);
 const modelKey=profile.dataset.modelKey||"";
 const cutoff=Date.parse(profile.dataset.modelCutoff||"")||Infinity;
@@ -29,19 +30,22 @@ function lockIcon(){
 }
 function lockedTile(post,index){
  const b=document.createElement("button");b.type="button";b.className="preview-tile locked-tile older-blurred";b.setAttribute("aria-label",name+" photo slot "+(index+1)+" — subscribe");
+ const lock=lockIcon();b.append(lock);
  if(post){
-  const img=document.createElement("img");img.src=post.url;img.alt=name+" preview photo";img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>{img.hidden=true;});
-  b.append(img);
+  const img=document.createElement("img");img.alt=name+" latest preview photo";img.loading="lazy";img.decoding="async";img.hidden=true;
+  img.addEventListener("load",()=>{b.classList.add("model-clear-preview");img.hidden=false;lock.hidden=true;b.setAttribute("aria-label",name+" preview photo — subscribe for more");});
+  img.addEventListener("error",()=>{img.hidden=true;lock.hidden=false;});
+  b.append(img);img.src=post.url;
  }
- b.append(lockIcon());return b;
+ return b;
 }
 function render(){
- const visible=posts.slice(0,6);
- const signature=JSON.stringify(visible.map(p=>[p.key,p.url]));
+ const first=posts[0]||null;
+ const signature=JSON.stringify(first?[first.key,first.url]:[]);
  if(signature===lastRender)return;
  lastRender=signature;feed.replaceChildren();
  const grid=document.createElement("div");grid.className="preview-grid";
- for(let i=0;i<6;i++)grid.append(lockedTile(visible[i]||null,i));
+ for(let i=0;i<6;i++)grid.append(lockedTile(i===0?first:null,i));
  feed.append(grid);
 }
 function refresh(){
@@ -53,13 +57,13 @@ function refresh(){
   else if(!dp){coverUrl="";cover.hidden=true;cover.removeAttribute("src");coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");}
  }
  const seen=new Set(dp?[dp.url]:[]);
- posts=all.filter(p=>normalizeTag(p.tag)===tag).sort(newest).filter(p=>{if(seen.has(p.url))return false;seen.add(p.url);return true;});
+ posts=all.filter(p=>ownPhotoTag(p.tag)).sort(newest).filter(p=>{if(seen.has(p.url))return false;seen.add(p.url);return true;});
  render();
 }
 cover.addEventListener("load",()=>{coverStatus.hidden=true;coverFrame.classList.remove("is-unavailable");});
 cover.addEventListener("error",()=>{cover.hidden=true;coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");});
 function receive(kind,snapshot){failed[kind]=false;const items=[];snapshot.forEach(child=>{const val=child.val();if(!val||typeof val!=="object")return;
- const postTag=normalizeTag(val.photoTag);if(!isModelTag(postTag)&&postTag!==tag)return;
+ const postTag=normalizeTag(val.photoTag);if(!isModelTag(postTag)&&!ownPhotoTag(postTag))return;
  const url=val.photoUrl||val.imageUrl;if(!photoIsValid(url))return;
  items.push({key:kind+"-"+child.key,url,tag:postTag,time:typeof val.createdAt==="number"?val.createdAt:0,text:typeof val.text==="string"?val.text.trim():""});
  });sources[kind]=items;refresh();
