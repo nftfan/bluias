@@ -272,19 +272,6 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .album-tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .album-photo-count{position:absolute;inset:auto 0 0;padding:16px 3px 7px;background:linear-gradient(transparent,#0b0611de);color:#fff;font-size:11px;font-weight:800;line-height:1.2;text-shadow:0 1px 5px #000;pointer-events:none}
 .album-tile:focus-visible{outline:2px solid #f4a8ce;outline-offset:2px}
-#album-dialog{width:min(360px,calc(100vw - 24px));border-radius:17px;border-color:#554050;background:#19141e}
-#album-dialog .dialog-content{padding:16px}
-#album-dialog .dialog-close{width:30px;height:30px;line-height:1}
-#album-dialog .album-summary{display:flex;align-items:center;gap:12px;margin:2px 0 13px;padding-right:25px}
-#album-dialog .album-cover{display:block;width:72px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#28202c;flex:none}
-#album-dialog .album-details{min-width:0}
-#album-dialog h2{font-size:20px;line-height:1.2;letter-spacing:-.4px;margin:0 0 5px}
-#album-dialog .album-details p{margin:0 0 8px;font-size:13px;font-weight:700;color:#f0d9eb}
-#album-dialog .album-code-label{display:block;color:#bbaaba;font-size:10px;margin-bottom:3px}
-#album-dialog .album-code{display:block;overflow-wrap:anywhere;user-select:all;color:#f2dced;font:11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace}
-#album-dialog .album-instructions{margin:0 0 13px;color:#d9cbd9;font-size:12px;line-height:1.5}
-#album-dialog .album-buy{min-height:43px;gap:8px;font-size:13px}
-#album-dialog .album-buy svg{width:17px;height:17px;flex:none}
 /* Keep all five profile metrics readable alongside the avatar on small phones. */
 @media(max-width:480px){.profile-metrics{gap:4px}.profile-metric{flex:1 1 0;min-width:0}.profile-metric span{font-size:8px;white-space:nowrap}.profile-metric strong{font-size:12px}}
 @media(max-width:350px){.creator-avatar{width:62px;height:62px;margin-top:-30px}.creator-overlap{gap:5px}.profile-metrics{gap:2px}.profile-metric span{font-size:7.5px}}
@@ -380,12 +367,6 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 .video-empty{background:#edf5ff;color:#476482}
 .video-membership-message{color:var(--blue-dark)!important}
 .videos-dialog .pay{background:linear-gradient(112deg,#c91d3a,#e73150)}
-#album-dialog{background:#fff;border-color:#d6e3f4}
-#album-dialog .album-cover{background:#edf5ff}
-#album-dialog .album-details p{color:var(--red)}
-#album-dialog .album-code-label,#album-dialog .album-instructions{color:var(--muted)}
-#album-dialog .album-code,#album-dialog h2{color:var(--blue-dark)}
-#album-dialog .album-buy{background:linear-gradient(112deg,#c91d3a,#e73150)}
 /* Compact masthead above the homepage cover. */
 .site-masthead{display:flex;align-items:center;justify-content:center;flex:none;min-height:44px;padding:8px 12px 9px;background:#fff}
 .site-masthead h1{margin:0;color:var(--blue-dark);font-size:clamp(20px,5.4vw,25px);font-weight:900;line-height:1.12;letter-spacing:.065em;white-space:nowrap}
@@ -573,13 +554,6 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 <p class="small">Access details will be sent by email after payment verification.</p>
 </div></dialog>
 <dialog id="sample-video-dialog" class="sample-video-dialog" aria-label="Full-screen sample video"><button type="button" id="sample-video-close" class="sample-video-close" aria-label="Close video">×</button><video id="sample-video-player" controls playsinline preload="none"></video></dialog>
-<dialog id="album-dialog" class="dialog" aria-labelledby="album-heading">
-<div class="dialog-content">
-<button type="button" class="dialog-close" id="album-close" aria-label="Close album request">×</button>
-<div class="album-summary"><img class="album-cover" id="album-cover" alt="Album cover"><div class="album-details"><h2 id="album-heading">Request this Album</h2><p>20 high-quality photos · $5</p><span class="album-code-label">Album code</span><code class="album-code" id="album-code"></code></div></div>
-<p class="album-instructions">Buy the full high-quality photo album for $5. Your purchase link will be sent by email.</p>
-<a class="pay album-buy" id="album-buy" href="mailto:vbluia@outlook.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Buy Album with Email</a>
-</div></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
@@ -710,10 +684,6 @@ let veeToday=new Map(),proToday=new Map(),statsDay=channelDay(Date.now());
 const GRID_PAGE_SIZE=18;
 const galleryLimits=new Map();
 let gridPage=null;
-const albumDialog=document.getElementById("album-dialog"),albumCover=document.getElementById("album-cover"),albumCodeDisplay=document.getElementById("album-code"),albumBuy=document.getElementById("album-buy");
-document.getElementById("album-close").addEventListener("click",()=>albumDialog.close());
-albumDialog.addEventListener("click",event=>{if(event.target===albumDialog)albumDialog.close();});
-albumDialog.addEventListener("close",()=>{albumCover.removeAttribute("src");});
 const proUnlockNote=document.getElementById("pro-unlock-note");
 function openProSubscription(){
  proUnlockNote.hidden=false;
@@ -778,18 +748,12 @@ function albumCode(post){
  if(!albumCodeIndex.has(post.key))albumCodeIndex=buildAlbumCodes([...currentPictures(),...todaysPosts(),post]);
  return albumCodeIndex.get(post.key)||albumCodeLetters(albumCodeSeed(post.key));
 }
-function openAlbum(post){
- const code=albumCode(post);
- albumCodeDisplay.textContent=code;
- albumCover.src=post.url;
- albumBuy.href="mailto:vbluia@outlook.com?subject="+encodeURIComponent("Album purchase request — "+code)+"&body="+encodeURIComponent("Hello Bluia Sisters,\n\nI would like to purchase this full album of 20 high-quality photos for $5.\n\nAlbum code: "+code+"\n\nPlease send me the album purchase link by email.\n\nThank you.");
- if(!albumDialog.open)albumDialog.showModal();
-}
 function makeAlbumTile(post){
- const button=document.createElement("button");button.type="button";button.className="album-tile";button.setAttribute("aria-label","Request album "+albumCode(post)+" — 20 Photos");button.setAttribute("aria-haspopup","dialog");
+ const code=albumCode(post),link=document.createElement("a");
+ link.className="album-tile";link.href="/albumcode/?code="+encodeURIComponent(code);link.setAttribute("aria-label","Open album "+code+" — 20 Photos");
  const img=document.createElement("img");img.src=post.url;img.alt="Album cover";img.loading="lazy";img.decoding="async";
  const label=document.createElement("span");label.className="album-photo-count";label.textContent="20 Photos";
- button.append(img,label);button.addEventListener("click",()=>openAlbum(post));return button;
+ link.append(img,label);return link;
 }
 function currentGalleryPosts(){
  return [...veeGallery.values(),...proGallery.values()].sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
