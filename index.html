@@ -302,9 +302,13 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .cover-playback:focus-visible,.cover-slide:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){.cover-slide,.cover-model-name{transition:none}.cover-slide.is-active img,.cover-slide.is-outgoing img{animation:none}}
 .creator-details{padding:4px 12px 7px}
-.join-telegram-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;margin-top:6px;padding:8px 12px;border:0;border-radius:6px;background:#229ed9;color:#fff;text-decoration:none;font-size:13px;font-weight:800;line-height:1.2;text-align:center;box-shadow:0 2px 6px #1478af20}
-.join-telegram-btn svg{width:17px;height:17px;flex:none;color:#fff}
-.join-telegram-btn:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
+.social-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:5px}
+.social-button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:31px;padding:5px 4px;border:0;border-radius:6px;color:#fff;text-decoration:none;font-size:11px;font-weight:750;line-height:1.15;text-align:center;white-space:nowrap}
+.social-button svg{width:14px;height:14px;flex:none;color:inherit}
+.social-button.social-telegram{background:#229ed9}
+.social-button.social-x{background:#111}
+.social-button.social-instagram{background:linear-gradient(112deg,#9c32bc,#d92e7f 55%,#e45c38)}
+.social-button:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
 </style>
 <link rel="stylesheet" href="/subscription-payment.css?v=20261224-2">
 <style id="homepage-color-theme">
@@ -460,7 +464,7 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 </section>
 
 <nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-albums">Photos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-videos">Videos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-pro">Pro</button></nav>
-<div class="subscribe-bar"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button><a class="join-telegram-btn" href="https://t.me/vbluia" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.8 3.6 2.7 11c-1.3.5-1.2 1.2-.2 1.5l4.9 1.5 11.4-7.2c.5-.3 1-.1.6.3l-9.2 8.3-.4 4.7c.5 0 .7-.2 1-.5l2.4-2.3 5.1 3.8c.9.5 1.6.3 1.8-.9l3.2-15.1c.3-1.1-.4-1.8-1.5-1.5Z"/></svg><span>Join Free Telegram</span></a></div>
+<div class="subscribe-bar"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button><div class="social-buttons" aria-label="Social media"><a class="social-button social-telegram" href="https://t.me/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Join Free Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.8 3.6 2.7 11c-1.3.5-1.2 1.2-.2 1.5l4.9 1.5 11.4-7.2c.5-.3 1-.1.6.3l-9.2 8.3-.4 4.7c.5 0 .7-.2 1-.5l2.4-2.3 5.1 3.8c.9.5 1.6.3 1.8-.9l3.2-15.1c.3-1.1-.4-1.8-1.5-1.5Z"/></svg><span>Telegram</span></a><a class="social-button social-x" href="https://x.com/vbluia?s=11" target="_blank" rel="noopener noreferrer" aria-label="Follow on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3L10.5 12.6 1 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.5 3.9H4.7L17.8 20Z"/></svg><span>X</span></a><a class="social-button social-instagram" href="https://www.instagram.com/bluia_sisters/" target="_blank" rel="noopener noreferrer" aria-label="Follow bluia_sisters on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></div></div>
 <section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters channel posts and photo previews">
 <div class="preview-loading" id="preview-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Loading photos…</span></div>
 </section>
