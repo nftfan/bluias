@@ -167,7 +167,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .chat-recent-thread .fan-bubble p{font-size:12px}
 </style>
 <link rel="stylesheet" href="/subscription-payment.css?v=20261224-2">
-<link rel="stylesheet" href="/model-subscription.css?v=20261225-4">
+<link rel="stylesheet" href="/model-subscription.css?v=20261225-5">
 </head>
 <body>
 <main class="app" data-model-name="Luna Bluia" data-model-tag="Luna" data-model-index="1" data-model-cutoff="2026-12-13T06:07:59.999Z">
@@ -196,7 +196,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <script type="module">
 const modelName=document.querySelector("main[data-model-name]").dataset.modelName;
 window.initModelSubscription?.(modelName);
-import("/model-profile.js?v=20261225-4").catch(()=>{
+import("/model-profile.js?v=20261225-5").catch(()=>{
  const feed=document.getElementById("feed"),status=document.getElementById("cover-status"),dialog=document.getElementById("subscribe-dialog");
  // Keep the six locked preview slots available if the photo feed cannot load.
  status.textContent="Cover unavailable";status.hidden=false;status.parentElement.classList.add("is-unavailable");

@@ -31,3 +31,7 @@
 /* Only the most recent matching model photo is a clear preview. */
 .feed .preview-tile.model-clear-preview img{filter:none;transform:none}
 .feed .preview-tile.model-clear-preview::before{display:none}
+
+/* Eagerly load the single real photo, keeping it visually hidden until loaded. */
+.feed .preview-tile .model-preview-image{opacity:0}
+.feed .preview-tile.model-clear-preview .model-preview-image{opacity:1;filter:none;transform:none}

@@ -4,7 +4,7 @@ import {getDatabase,ref,onValue,query,limitToLast} from "https://www.gstatic.com
 // and data-model-cutoff on the page's main element. The tag is the first name.
 const profile=document.querySelector("main[data-model-name]");
 const name=profile.dataset.modelName;
-const normalizeTag=value=>typeof value==="string"?value.trim().replace(/\s+/g," ").slice(0,40).toLocaleLowerCase():"";
+const normalizeTag=value=>typeof value==="string"?value.trim().replace(/^#+\s*/,"").replace(/\s+/g," ").slice(0,40).toLocaleLowerCase():"";
 const tag=normalizeTag(profile.dataset.modelTag||name.split(" ")[0]);
 const ownPhotoTag=value=>{const t=normalizeTag(value);return t===tag||t===normalizeTag(name);};
 const index=Math.max(0,Number(profile.dataset.modelIndex)||0);
@@ -32,10 +32,12 @@ function lockedTile(post,index){
  const b=document.createElement("button");b.type="button";b.className="preview-tile locked-tile older-blurred";b.setAttribute("aria-label",name+" photo slot "+(index+1)+" — subscribe");
  const lock=lockIcon();b.append(lock);
  if(post){
-  const img=document.createElement("img");img.alt=name+" latest preview photo";img.loading="lazy";img.decoding="async";img.hidden=true;
-  img.addEventListener("load",()=>{b.classList.add("model-clear-preview");img.hidden=false;lock.hidden=true;b.setAttribute("aria-label",name+" preview photo — subscribe for more");});
-  img.addEventListener("error",()=>{img.hidden=true;lock.hidden=false;});
+  const img=document.createElement("img");img.className="model-preview-image";img.alt=name+" latest preview photo";img.loading="eager";img.decoding="async";
+  const reveal=()=>{b.classList.add("model-clear-preview");lock.hidden=true;b.setAttribute("aria-label",name+" preview photo — subscribe for more");};
+  img.addEventListener("load",reveal);
+  img.addEventListener("error",()=>{b.classList.remove("model-clear-preview");img.hidden=true;lock.hidden=false;});
   b.append(img);img.src=post.url;
+  if(img.complete&&img.naturalWidth>0)reveal();
  }
  return b;
 }
@@ -56,7 +58,7 @@ function refresh(){
   if(dp&&dp.url!==coverUrl){coverUrl=dp.url;coverFrame.classList.remove("is-unavailable");coverStatus.textContent="Loading cover…";coverStatus.hidden=false;cover.src=dp.url;cover.hidden=false;}
   else if(!dp){coverUrl="";cover.hidden=true;cover.removeAttribute("src");coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");}
  }
- const seen=new Set(dp?[dp.url]:[]);
+ const seen=new Set();
  posts=all.filter(p=>ownPhotoTag(p.tag)).sort(newest).filter(p=>{if(seen.has(p.url))return false;seen.add(p.url);return true;});
  render();
 }
