@@ -26,7 +26,7 @@ h1{font-size:clamp(23px,6.6vw,29px);line-height:1.12;letter-spacing:-.8px;margin
 .close{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:#eef4fc;color:#17365e;font-size:22px;line-height:1;cursor:pointer}
 #checkout h2{font-size:21px;line-height:1.18;color:var(--blue-dark);margin:0 32px 5px 0;letter-spacing:-.5px}
 .checkout-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:#f5f9ff;border-radius:9px;padding:10px 11px;margin:10px 0 12px;font-size:12px;color:var(--blue-dark);font-weight:750}.checkout-summary strong{font-size:19px;color:var(--red)}.checkout-summary code{font-size:13px;letter-spacing:.04em}
-.steps{padding:0;margin:0;list-style:none;display:grid;gap:10px}.step{display:flex;gap:9px;align-items:flex-start}.step-num{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:#e8f1ff;color:#175abc;font-size:11px;font-weight:800}.step-content{flex:1;min-width:0}.step-content strong{display:block;font-size:12px;color:var(--ink);margin:0 0 2px}.step-content p{margin:0;font-size:11px;color:var(--muted);line-height:1.45}.step-content .button{margin-top:7px;min-height:40px;width:100%}.delivery-note{margin-top:12px;padding:9px 10px;border:1px solid #dce7f4;background:#f5f9ff;border-radius:8px;color:#405c82;font-size:11px;line-height:1.45}
+.checkout-pay{width:100%;margin-top:12px;min-height:43px}
 #error{color:var(--red);font-size:12px;margin:8px 0 0}[hidden]{display:none!important}
 @media(max-width:520px){.shell{padding:9px 10px 24px}.order{padding:13px}.album-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.lock-icon{width:29px;height:29px}.actions .button{padding:9px 6px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){#checkout[open]{animation:none}}
@@ -45,24 +45,18 @@ h1{font-size:clamp(23px,6.6vw,29px);line-height:1.12;letter-spacing:-.8px;margin
 <div class="album-grid" id="photo-grid" aria-label="Album preview and locked photo placeholders"></div>
 </main>
 <dialog id="checkout" aria-labelledby="checkout-title">
-<button type="button" class="close" id="checkout-close" aria-label="Close payment instructions">×</button>
-<h2 id="checkout-title">Order your album</h2>
-<p class="subtitle">Your album will be created after your payment has been received and verified.</p>
-<div class="checkout-summary"><span>20 photos · Album <code id="checkout-code">—</code></span><strong>$5</strong></div>
-<ol class="steps">
-<li class="step"><span class="step-num" aria-hidden="true">1</span><div class="step-content"><strong>Pay $5 with Stripe</strong><p>Complete the one-time payment using your email address.</p><a id="stripe-pay" class="button primary" target="_blank" rel="noopener noreferrer" href="https://buy.stripe.com/6oU14f0VqaXQelrb7xbAs0c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pay $5 securely</a></div></li>
-<li class="step"><span class="step-num" aria-hidden="true">2</span><div class="step-content"><strong>Send email after payment</strong><p>Your album code is already included. Use the same email address you paid with.</p><a id="email-modal" class="button blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Send Email</a></div></li>
-<li class="step"><span class="step-num" aria-hidden="true">3</span><div class="step-content"><strong>Receive your album by email</strong><p>We'll verify your payment and create the 20-photo album, then email it to you.</p></div></li>
-</ol>
-<div class="delivery-note">We create your album after the payment is verified.</div>
+<button type="button" class="close" id="checkout-close" aria-label="Close payment">×</button>
+<h2 id="checkout-title">Buy Full Album</h2>
+<div class="checkout-summary"><span>20 high-quality photos</span><strong>$5</strong></div>
+<p class="subtitle">After payment verification, the full album URL will be sent to your provided email address.</p>
+<a id="stripe-pay" class="button primary checkout-pay" target="_blank" rel="noopener noreferrer" href="https://buy.stripe.com/6oU14f0VqaXQelrb7xbAs0c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pay $5 securely</a>
 </dialog>
 <script>
-const supportEmail="vbluia@outlook.com";
 const params=new URLSearchParams(location.search);
 const code=(params.get("code")||"").trim().toUpperCase();
 const valid=/^[A-Z]{4}$/.test(code);
 const el=id=>document.getElementById(id);
-const dialog=el("checkout"),buy=el("buy"),emailModal=el("email-modal"),stripePay=el("stripe-pay");
+const dialog=el("checkout"),buy=el("buy"),stripePay=el("stripe-pay");
 const icon='<span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>';
 const requestedCover=params.get("cover")||"";
 function safeCoverUrl(value){
@@ -85,14 +79,8 @@ for(let i=0;i<20;i++){
  fragment.append(tile);
 }
 el("photo-grid").append(fragment);
-function albumMailto(value){
- const subject="Paid album request — "+value;
- const body="Hello Bluia Sisters,\n\nI have paid. Please upload the album: "+value+".\n\nThank you.";
- return "mailto:"+supportEmail+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-}
 if(valid){
- el("checkout-code").textContent=code;document.title="Album "+code+" | Bluia Sisters";
- emailModal.href=albumMailto(code);
+ document.title="Album "+code+" | Bluia Sisters";
  // Stripe records the selected album code in the Checkout Session for reconciliation.
  const checkoutUrl=new URL(stripePay.href);const postKey=params.get("post")||"";const reference=/^(?:vee|pro)-[A-Za-z0-9_-]{1,120}$/.test(postKey)?code+"__"+postKey:code;checkoutUrl.searchParams.set("client_reference_id",reference);stripePay.href=checkoutUrl.href;
  buy.disabled=false;
