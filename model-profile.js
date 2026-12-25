@@ -16,18 +16,13 @@ const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.te
 const isModelTag=value=>/^models?(?: photos?)?$/i.test(normalizeTag(value));
 const newest=(a,b)=>b.time-a.time||b.key.localeCompare(a.key);
 const oldest=(a,b)=>a.time-b.time||a.key.localeCompare(b.key);
-const feed=document.getElementById("feed"),avatar=document.getElementById("avatar"),avatarImg=document.getElementById("avatar-img"),cover=document.getElementById("cover-img"),placeholder=document.getElementById("placeholder"),viewer=document.getElementById("viewer"),fullPhoto=document.getElementById("full-photo"),subscription=document.getElementById("subscribe-dialog");
+const feed=document.getElementById("feed"),cover=document.getElementById("cover-img");
 let dp=null,posts=[],loaded=false;
 const sources={vee:null,pro:null};
 const failed={vee:false,pro:false};
 const coverStatus=document.getElementById("cover-status");
 const coverFrame=cover.parentElement;
 let coverUrl="",lastRender="";
-function openStory(){const story=posts[0];if(!story)return;fullPhoto.src=story.url;fullPhoto.alt=name+" latest story";if(!viewer.open)viewer.showModal();}
-avatar.addEventListener("click",openStory);
-document.getElementById("close").addEventListener("click",()=>viewer.close());
-viewer.addEventListener("click",e=>{if(e.target===viewer)viewer.close();});
-viewer.addEventListener("close",()=>fullPhoto.removeAttribute("src"));
 function lockIcon(){
  const lock=document.createElement("span");lock.className="lock-symbol";lock.setAttribute("aria-hidden","true");
  lock.innerHTML='<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';return lock;
@@ -54,19 +49,15 @@ function refresh(){
  // Wait for both sources before assigning the oldest portrait to avoid showing the wrong model.
  if(loaded){
   dp=modelKey?(all.find(p=>p.key===modelKey&&isModelTag(p.tag))||null):(all.filter(p=>isModelTag(p.tag)&&p.time<=cutoff).sort(oldest)[index]||null);
-  if(dp&&dp.url!==coverUrl){coverUrl=dp.url;coverFrame.classList.remove("is-unavailable");coverStatus.textContent="Loading cover…";coverStatus.hidden=false;cover.src=dp.url;cover.hidden=false;avatarImg.src=dp.url;avatarImg.hidden=false;placeholder.hidden=true;}
-  else if(!dp){coverUrl="";cover.hidden=true;cover.removeAttribute("src");avatarImg.hidden=true;avatarImg.removeAttribute("src");placeholder.hidden=false;coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");}
+  if(dp&&dp.url!==coverUrl){coverUrl=dp.url;coverFrame.classList.remove("is-unavailable");coverStatus.textContent="Loading cover…";coverStatus.hidden=false;cover.src=dp.url;cover.hidden=false;}
+  else if(!dp){coverUrl="";cover.hidden=true;cover.removeAttribute("src");coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");}
  }
  const seen=new Set(dp?[dp.url]:[]);
  posts=all.filter(p=>normalizeTag(p.tag)===tag).sort(newest).filter(p=>{if(seen.has(p.url))return false;seen.add(p.url);return true;});
- avatar.disabled=!posts.length;avatar.classList.toggle("has-story",posts.length>0);
- avatar.setAttribute("aria-label",posts.length?"View "+name+" latest story":name+" display photo — no story yet");
- avatar.title=posts.length?"View latest story":"No story yet";
  render();
 }
 cover.addEventListener("load",()=>{coverStatus.hidden=true;coverFrame.classList.remove("is-unavailable");});
 cover.addEventListener("error",()=>{cover.hidden=true;coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");});
-avatarImg.addEventListener("error",()=>{avatarImg.hidden=true;placeholder.hidden=false;});
 function receive(kind,snapshot){failed[kind]=false;const items=[];snapshot.forEach(child=>{const val=child.val();if(!val||typeof val!=="object")return;
  const postTag=normalizeTag(val.photoTag);if(!isModelTag(postTag)&&postTag!==tag)return;
  const url=val.photoUrl||val.imageUrl;if(!photoIsValid(url))return;

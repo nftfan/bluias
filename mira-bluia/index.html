@@ -167,22 +167,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .chat-recent-thread .fan-bubble p{font-size:12px}
 </style>
 <link rel="stylesheet" href="/subscription-payment.css?v=20261224-2">
-<link rel="stylesheet" href="/model-subscription.css?v=20261225-2">
+<link rel="stylesheet" href="/model-subscription.css?v=20261225-3">
 </head>
 <body>
 <main class="app" data-model-name="Mira Bluia" data-model-tag="Mira" data-model-index="0" data-model-cutoff="2026-12-13T06:07:59.999Z">
 <section class="creator-profile" aria-label="Mira Bluia profile">
-<div class="creator-cover"><img id="cover-img" alt="Mira Bluia cover photo" hidden><p id="cover-status" class="cover-status" role="status">Loading cover…</p><a class="back" href="/" aria-label="Back to homepage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a></div>
-<div class="creator-details">
-<button class="creator-avatar" id="avatar" type="button" aria-label="View Mira Bluia latest story" disabled><span class="avatar-placeholder" id="placeholder" aria-hidden="true">MB</span><img id="avatar-img" alt="Mira Bluia" hidden></button>
-<div class="creator-name-row"><h1>Mira Bluia</h1></div>
-</div>
+<div class="creator-cover"><img id="cover-img" alt="Mira Bluia cover photo" hidden><p id="cover-status" class="cover-status" role="status">Loading cover…</p><a class="back" href="/" aria-label="Back to homepage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><h1 class="cover-model-name">Mira Bluia</h1></div>
 </section>
 <div class="model-subscription-action" id="model-subscription-action" hidden><button type="button" class="model-subscribe-btn" id="subscribe" aria-haspopup="dialog" aria-controls="subscribe-dialog"><span id="model-subscribe-label">Subscribe to Mira Bluia</span><span class="model-price">· $4.99/mo</span></button></div>
 <section id="feed" class="feed" aria-label="Locked photo previews"><div class="preview-grid"><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 1 — subscribe"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 2 — subscribe"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 3 — subscribe"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 4 — subscribe"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 5 — subscribe"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 6 — subscribe"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button></div></section>
 <footer class="site-footer">© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
-<dialog id="viewer" aria-label="Mira Bluia photo"><button class="close" type="button" id="close" aria-label="Close photo">×</button><img id="full-photo" alt="Mira Bluia"></dialog>
 <dialog id="subscribe-dialog" class="pro-payment-dialog" aria-labelledby="subscribe-title">
 <div class="pro-payment-content">
 <button type="button" class="pro-close" id="subscribe-close" aria-label="Close subscription">×</button>
@@ -201,7 +196,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <script type="module">
 const modelName=document.querySelector("main[data-model-name]").dataset.modelName;
 window.initModelSubscription?.(modelName);
-import("/model-profile.js?v=20261225-2").catch(()=>{
+import("/model-profile.js?v=20261225-3").catch(()=>{
  const feed=document.getElementById("feed"),status=document.getElementById("cover-status"),dialog=document.getElementById("subscribe-dialog");
  // Keep the six locked preview slots available if the photo feed cannot load.
  status.textContent="Cover unavailable";status.hidden=false;status.parentElement.classList.add("is-unavailable");

@@ -22,3 +22,8 @@
 .model-subscription-action{position:static;display:block;margin:0;padding:0 10px 10px;transform:none}
 .model-subscription-action[hidden]{display:none!important}
 @media(min-width:480px){.creator-details{padding:10px 14px 12px}.model-subscription-action{padding:0 14px 12px}}
+
+/* Model name over the lower-right cover fade; no separate portrait row. */
+.creator-cover .cover-model-name{position:absolute;z-index:3;right:12px;bottom:8px;max-width:90%;margin:0;color:#17365e;font-size:clamp(20px,5.8vw,30px);line-height:1.15;font-weight:850;letter-spacing:-.6px;text-align:right;text-shadow:0 1px 6px #fff,0 1px 2px #fff;overflow-wrap:anywhere;pointer-events:none}
+.model-subscription-action{padding:7px 10px 10px}
+@media(min-width:480px){.creator-cover .cover-model-name{right:16px;bottom:10px}.model-subscription-action{padding:8px 14px 12px}}
