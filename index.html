@@ -439,32 +439,8 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 .subscribe-bar .subscribe svg{width:16px;height:16px;stroke:currentColor}
 .subscribe-bar .subscribe:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
 
-/* Equal-width subscription and newsletter actions below the tabs. */
-.subscribe-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.subscribe-bar .subscribe,.subscribe-bar .newsletter-button{min-width:0;width:100%;min-height:39px;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 7px;border:0;border-radius:5px;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
-.subscribe-bar .newsletter-button{background:linear-gradient(110deg,#1459c3,#2378e0);box-shadow:0 2px 6px #1459c326}
-.subscribe-bar .newsletter-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
-.subscribe-bar .newsletter-button:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
-#newsletter-dialog{position:fixed;inset:0;width:min(365px,calc(100vw - 24px));max-width:100%;max-height:calc(100dvh - 24px);margin:auto;padding:17px 15px 14px;border:1px solid #d6e3f4;border-radius:16px;background:#fff;color:#17365e;box-shadow:0 24px 80px #102e5a36;overflow:auto;color-scheme:light}
-#newsletter-dialog[open]{animation:newsletter-enter .25s cubic-bezier(.16,1,.3,1) both}
-#newsletter-dialog::backdrop{background:#102e5a99;backdrop-filter:blur(5px)}
-@keyframes newsletter-enter{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-#newsletter-dialog .newsletter-close{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:#eef4fc;color:#17365e;font-size:22px;line-height:1;cursor:pointer}
-.newsletter-heading{display:flex;align-items:center;gap:10px;padding-right:25px;margin-bottom:12px}
-.newsletter-mark{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid #cfe0f8;border-radius:11px;background:#eaf3ff;color:#1558bc}
-.newsletter-mark svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
-#newsletter-dialog h2{color:#123a73;font-size:19px;line-height:1.2;font-weight:850;margin:0 0 3px}
-#newsletter-dialog .newsletter-heading p{color:#526984;font-size:11px;line-height:1.45;margin:0}
-#newsletter-email-label{display:block;color:#17365e;font-size:11px;font-weight:750;margin:0 0 5px}
-#newsletter-email{display:block;width:100%;min-height:42px;padding:9px 10px;border:1px solid #ccdcf0;border-radius:8px;background:#f8fbff;color:#17365e;font-size:16px;outline:none}
-#newsletter-email:focus{border-color:#1760c7;outline:2px solid #1760c720}
-#newsletter-submit{display:flex;width:100%;align-items:center;justify-content:center;gap:7px;min-height:40px;margin-top:9px;border:0;border-radius:8px;background:linear-gradient(110deg,#1459c3,#2378e0);color:#fff;font-size:12px;font-weight:800;cursor:pointer}
-#newsletter-submit:disabled{opacity:.6;cursor:wait}
-#newsletter-status{margin:8px 0 0;color:#1558bc;font-size:11px;line-height:1.45}
-#newsletter-status:empty{display:none}
-#newsletter-status.error{color:#bd2443}
-#newsletter-dialog .newsletter-consent{color:#526984;font-size:10px;line-height:1.45;margin:8px 0 0;text-align:center}
-@media(prefers-reduced-motion:reduce){#newsletter-dialog[open]{animation:none}}
+.subscribe-bar{display:block}
+.subscribe-bar .subscribe{justify-content:center;align-items:center}
 </style></head>
 <body><main class="app">
 <header class="site-masthead"><h1>BLUIA <span>SISTERS</span></h1></header>
@@ -481,7 +457,7 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 </section>
 
 <nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-albums">Photos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-videos">Videos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-pro">Pro</button></nav>
-<div class="subscribe-bar"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button><button class="newsletter-button" type="button" id="newsletter-open" aria-haspopup="dialog" aria-controls="newsletter-dialog"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg> Newsletter</button></div>
+<div class="subscribe-bar"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button></div>
 <section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters channel posts and photo previews">
 <div class="preview-loading" id="preview-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Loading photos…</span></div>
 </section>
@@ -516,17 +492,6 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 <p class="pro-help">Questions? <a href="mailto:vbluia@outlook.com">Contact support</a></p>
 </div></dialog>
 <script src="/subscription-payment.js?v=20261224-2"></script>
-<dialog id="newsletter-dialog" aria-labelledby="newsletter-title">
-<button type="button" class="newsletter-close" id="newsletter-close" aria-label="Close newsletter">×</button>
-<div class="newsletter-heading"><span class="newsletter-mark"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><div><h2 id="newsletter-title">Bluia Sisters Newsletter</h2><p>Get the latest Bluia Sisters newsletter in your email.</p></div></div>
-<form id="newsletter-form">
-<label id="newsletter-email-label" for="newsletter-email">Email address</label>
-<input id="newsletter-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required>
-<button type="submit" id="newsletter-submit">Join Newsletter</button>
-<p class="newsletter-consent">By joining, you agree to receive Bluia Sisters newsletters by email.</p>
-<p id="newsletter-status" role="status" aria-live="polite"></p>
-</form>
-</dialog>
 <dialog id="close-friends-dialog" class="dialog friends-dialog" aria-labelledby="friends-heading"><div class="dialog-line"></div><div class="dialog-content">
 <button type="button" class="dialog-close" id="friends-close" aria-label="Close">×</button>
 <h2 id="friends-heading">Instagram Close Friends ♡</h2>
@@ -599,31 +564,6 @@ document.getElementById("videos-dialog-close").addEventListener("click",()=>vide
 videosDialog.addEventListener("close",()=>previewVideo.pause());
 videosDialog.addEventListener("click",event=>{if(event.target===videosDialog)videosDialog.close();});
 document.getElementById("videos-subscribe").addEventListener("click",()=>{videosDialog.close();modal.showModal();});
-
-const newsletterDialog=document.getElementById("newsletter-dialog"),newsletterForm=document.getElementById("newsletter-form"),newsletterEmail=document.getElementById("newsletter-email"),newsletterStatus=document.getElementById("newsletter-status"),newsletterSubmit=document.getElementById("newsletter-submit");
-const NEWSLETTER_COLLECTION="bluiaNewsletterSignupsV1";
-document.getElementById("newsletter-open").addEventListener("click",()=>{
- newsletterStatus.textContent="";newsletterStatus.classList.remove("error");
- if(!newsletterDialog.open)newsletterDialog.showModal();
-});
-document.getElementById("newsletter-close").addEventListener("click",()=>newsletterDialog.close());
-newsletterDialog.addEventListener("click",event=>{if(event.target===newsletterDialog)newsletterDialog.close();});
-newsletterForm.addEventListener("submit",async event=>{
- event.preventDefault();
- const email=newsletterEmail.value.trim().toLowerCase();
- if(!email||email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  newsletterStatus.classList.add("error");newsletterStatus.textContent="Please enter a valid email address.";return;
- }
- if(newsletterSubmit.disabled)return;
- newsletterSubmit.disabled=true;newsletterStatus.classList.remove("error");newsletterStatus.textContent="Signing up…";
- try{
-  await push(ref(db,NEWSLETTER_COLLECTION),{email,consent:true,submittedAt:serverTimestamp(),source:"bluias.com"});
-  newsletterEmail.value="";newsletterStatus.textContent="You're subscribed! Look out for the next Bluia Sisters newsletter.";
- }catch(error){
-  newsletterStatus.classList.add("error");newsletterStatus.textContent="Could not join the newsletter right now. Please try again later.";
-  console.warn("Newsletter signup unavailable",error?.code||error?.message||"database error");
- }finally{newsletterSubmit.disabled=false;}
-});
 
 const friendsDialog=document.getElementById("close-friends-dialog"),friendsForm=document.getElementById("friends-form"),friendsInput=document.getElementById("instagram-username"),friendsStatus=document.getElementById("friends-status"),friendsSend=document.getElementById("friends-submit");
 document.getElementById("close-friends-trigger")?.addEventListener("click",()=>{friendsStatus.textContent="";friendsDialog.showModal();});
