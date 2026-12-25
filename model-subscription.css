@@ -13,3 +13,12 @@
 .feed .lock-symbol svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #subscribe-dialog .model-delivery{margin:0 0 11px;font-size:11px;line-height:1.45;color:#526781}
 @media(min-width:480px){.model-subscription-action{padding:0 14px 12px}.feed .preview-grid{padding:0 14px 12px;gap:7px}}
+
+/* The cover, identity, subscribe action and previews are separate normal-flow rows. */
+.creator-details{padding:9px 10px 10px;min-height:0;gap:8px;align-items:center}
+.creator-avatar{margin-top:0;align-self:center;z-index:auto}
+.creator-name-row{transform:none;align-self:center}
+.creator-name-row h1{white-space:normal;overflow:visible;text-overflow:clip}
+.model-subscription-action{position:static;display:block;margin:0;padding:0 10px 10px;transform:none}
+.model-subscription-action[hidden]{display:none!important}
+@media(min-width:480px){.creator-details{padding:10px 14px 12px}.model-subscription-action{padding:0 14px 12px}}
