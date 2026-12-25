@@ -731,12 +731,75 @@ function modelProfiles(chosen){
  if(original[0])publishedByKey.set(original[0].key,{name:"Mira Bluia",url:"/mira-bluia/"});
  if(original[1])publishedByKey.set(original[1].key,{name:"Luna Bluia",url:"/luna-bluia/"});
  const firstNames=["Aria","Nora","Sofia","Elena","Iris","Vera","Clara","Maya","Zara","Nina","Lila","Ava","Eva","Alina","Sienna","Ruby","Isla","Freya","Talia","Nadia","Rhea","Bella","Kiara","Amara","Layla","Dalia","Serena","Celina","Ariana","Aurora","Selena","Jade","Elara","Ayla","Naomi","Mila","Chloe","Celia","Kira","Amelia","Violet","Rosie","Sasha","Livia","Diana","Mina","Leona","Adele","Sana","Alba","Esme","Tessa","Yara","Dara","Rosa","Liana","Nola","Ines","Lola","Ada","Zoya","Veda","Amina","Lara","Cora","Tara","Zina","Naya","Rina","Faye","Lena","Anya","Mara","Raya","Suri","Enya","Thea","Kaya","Nessa","Aylaine","Ariel","Aisha","Sonia","Demi","Estelle","Kaia","Malia","Noelle","Alora","Nerina","Valeria","Daria","Evelina","Safira","Sarina","Ilana","Marina","Elisa","Adina","Nelia"];
- function extraName(i){let letters="";do{letters=String.fromCharCode(97+i%26)+letters;i=Math.floor(i/26)-1;}while(i>=0);return "Avelia"+letters;}
+ // Retain every existing profile's legacy name; only newly posted portraits use the new system.
+ const shortNameCutover=Date.parse("2026-12-25T14:55:34Z");
+ function legacyExtraName(i){let letters="";do{letters=String.fromCharCode(97+i%26)+letters;i=Math.floor(i/26)-1;}while(i>=0);return "Avelia"+letters;}
+ const initials="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+ const preferredNames=(
+  "Aida Aila Aira Alia Anika Anisa Ayra Asha Ayla "+
+  "Bela Bibi Bria Bruna Bina Beya Brea Bex "+
+  "Caya Cara Cami Ciela Cleo Cora Cerys Cia "+
+  "Daya Dina Dena Dori Della Daria Dasha Demi "+
+  "Eira Eila Elin Elya Elva Evie Etta Evi "+
+  "Fia Fina Fara Farae Feya Feli Fara Freya "+
+  "Gia Gaya Gina Gila Galia Giana Gita Greer "+
+  "Hana Haya Hika Hira Hina Hali Helo Heda "+
+  "Iona Ilya Iza Isha Ilia Iva Iola Iana "+
+  "Jia Jaya Juna Jada Jena Jessa Jovie Jiya "+
+  "Kali Kimi Kora Kena Kiana Kaira Kova Kiya "+
+  "Lumi Leya Lyra Liva Leia Lova Lani Lora "+
+  "Mavi Meya Malia Misa Miri Mavi Misha Myla "+
+  "Nila Nomi Nara Nuri Nia Neva Nola Nyla "+
+  "Ona Olya Olia Oona Ovia Ora Orla Orel "+
+  "Pia Pina Paya Pera Pura Pella Pina Pippa "+
+  "Qira Qiana Qara Quin Quia Quina Qila Qina "+
+  "Rumi Riva Rona Rima Rika Riya Risa Ryla "+
+  "Sia Saya Sela Suki Sola Selin Sia Suvi "+
+  "Tova Tia Teya Tali Tyra Tori Tula Tiva "+
+  "Ula Uma Ulia Uria Uly Uvia Ulya Una "+
+  "Vaya Vina Vela Vika Viona Vanya Vida Vika "+
+  "Willa Wina Wera Waya Wela Wren Wyn Wyla "+
+  "Xena Xyla Xia Xara Xina Xavia Xelia Xora "+
+  "Yuna Yumi Yuki Ylva Yena Yana Ysia Yola "+
+  "Zia Ziva Zoya Zela Zuri Ziya Zaya Zeli"
+ ).split(" ");
+ const vowelEndings=["ia","ya","ai","ara","aya","ela","ena","eva","ila","ina","ira","isa","iva","iya","ora","ova","una","yra","ella","elle","essa","etta","alia","elia","iana","iara","oria","ulia"];
+ const consonantEndings=["lia","lina","lena","lira","lisa","lva","mira","mina","mya","nara","naya","nira","nna","nora","nva","raya","rina","risa","rla","sara","sela","shia","tala","tina","vaya","vina","yana","zara"];
+ const used=new Set(["Mira","Luna",...firstNames]);
+ const shortNames=[...new Set(preferredNames.filter(name=>/^[A-Z][a-z]{2,4}$/.test(name)))];
+ const generatedNames=Array.from(initials,initial=>("AEIOU".includes(initial)?consonantEndings:vowelEndings).map(ending=>initial+ending)).flat();
+ function nameSeed(key){
+  let hash=2166136261;
+  for(const char of key)hash=Math.imul(hash^char.charCodeAt(0),16777619)>>>0;
+  return hash;
+ }
+ function shortName(key){
+  const seed=nameSeed(key);
+  // Probe a deterministic pool of short names spread across the entire alphabet.
+  for(const pool of [shortNames,generatedNames]){
+   for(let i=0;i<pool.length;i++){
+    const candidate=pool[(seed+i)%pool.length];
+    if(!used.has(candidate))return candidate;
+   }
+  }
+  // An additional five-letter space keeps the name length capped even for large galleries.
+  const space=26**5;
+  for(let i=0;i<space;i++){
+   let n=(seed+i)%space,letters="";
+   for(let j=0;j<5;j++){letters=initials[n%26]+letters;n=Math.floor(n/26);}
+   const candidate=letters[0]+letters.slice(1).toLowerCase();
+   if(!used.has(candidate))return candidate;
+  }
+  throw new Error("Model name space exhausted");
+ }
  let modelIndex=0;
  for(const item of ordered){
   if(publishedByKey.has(item.key))continue;
-  const first=firstNames[modelIndex]||extraName(modelIndex-firstNames.length);
-  modelIndex++;
+  const first=item.time<shortNameCutover
+   ?(firstNames[modelIndex]||legacyExtraName(modelIndex-firstNames.length))
+   :shortName(item.key);
+  if(item.time<shortNameCutover)modelIndex++;
+  used.add(first);
   const name=first+" Bluia";
   const params=new URLSearchParams({name:first,key:item.key});
   publishedByKey.set(item.key,{name,url:"/model/?"+params.toString()});
