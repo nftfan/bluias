@@ -379,18 +379,10 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 
 /* Square cover and integrated model metadata. */
 .model-cover-slideshow{border-radius:0}
-.cover-model-name{right:12px;bottom:49px;max-width:calc(100% - 24px)}
-.cover-meta{position:absolute;z-index:5;right:12px;bottom:15px;display:flex;align-items:center;justify-content:flex-end;gap:5px}
-.cover-meta .profile-online,.cover-meta .watch-videos-capsule{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 8px;min-height:27px;border:1px solid #d6e3f4;border-radius:999px;background:#ffffffeb;font-size:10px;font-weight:750;line-height:1;white-space:nowrap;box-shadow:0 2px 6px #163c6b0d}
-.cover-meta .profile-online{color:#596a7d}
-.cover-meta .profile-online.is-online{color:#14783d;background:#f0fff4;border-color:#cfead8}
-.cover-meta .profile-online.is-online .presence-dot{background:#22c55e;box-shadow:0 0 0 2px #22c55e24}
-.cover-meta .profile-online.is-away{color:#687589}
-.cover-meta .profile-online.is-away .presence-dot{background:#9aa8b8;box-shadow:none}
-.cover-meta .watch-videos-capsule{color:var(--blue)}
+.cover-model-name{left:12px;right:auto;bottom:14px;max-width:calc(100% - 24px);font-size:clamp(22px,6vw,36px);text-align:left}
 .site-masthead h1,.site-masthead h1 span{color:#c72e75}
 .site-masthead h1{font-family:"Bodoni 72",Didot,"Baskerville",Georgia,serif;font-size:clamp(23px,6.1vw,30px);font-weight:700;letter-spacing:.07em;line-height:1.04}
-@media(max-width:350px){.cover-meta{right:8px;gap:3px}.cover-meta .profile-online,.cover-meta .watch-videos-capsule{padding:4px 6px;font-size:9px}.cover-actions .subscribe{left:8px}}
+@media(max-width:350px){.cover-actions .subscribe{left:8px}}
 
 /* Date groups span all three album columns without affecting lazy pagination. */
 .album-date-divider{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-width:0;margin:9px 2px 3px;color:var(--blue-dark);font-size:12px;font-weight:750;line-height:1.35;text-align:left}
@@ -455,7 +447,6 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 <a class="cover-slide" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" draggable="false"><span class="cover-model-name"></span></a>
 <p class="cover-status" id="cover-slideshow-status">Loading models…</p>
 <div class="creator-profile-actions cover-actions"><button type="button" class="cover-playback" id="cover-playback" aria-label="Pause slideshow" hidden><span aria-hidden="true" id="cover-playback-icon">Ⅱ</span></button></div>
-<div class="cover-meta"><span class="channel-presence profile-online is-away" id="channel-presence" role="status"><span class="presence-dot" aria-hidden="true"></span><span id="presence-text">Away</span></span><button class="watch-videos-capsule" type="button" id="watch-videos" aria-label="Watch videos" aria-haspopup="dialog" aria-controls="videos-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>Videos</button></div>
 </div>
 
 </section>
@@ -528,18 +519,6 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
-const presence=document.getElementById("channel-presence"),presenceText=document.getElementById("presence-text");
-let presenceReady=false,channelConnected=false;
-function renderPresence(){
- const online=presenceReady&&channelConnected;
- presence.classList.toggle("is-online",online);
- presence.classList.toggle("is-away",!online);
- presenceText.textContent=online?"Online":"Away";
-}
-onValue(ref(db,".info/connected"),snapshot=>{
- channelConnected=snapshot.val()===true;renderPresence();
-},()=>{channelConnected=false;renderPresence();});
-setTimeout(()=>{presenceReady=true;renderPresence();},2500);
 const feed=document.getElementById("feed"),empty=document.getElementById("empty"),modal=document.getElementById("subscribe-dialog"),loading=document.getElementById("today-loading");
 document.getElementById("subscribe").addEventListener("click",()=>modal.showModal());
 const sampleVideoDialog=document.getElementById("sample-video-dialog"),sampleVideoPlayer=document.getElementById("sample-video-player");
@@ -559,11 +538,6 @@ const videosDialog=document.getElementById("videos-dialog");
 const previewVideo=document.getElementById("video-preview"),previewEmpty=document.getElementById("video-empty");
 previewVideo.addEventListener("error",()=>{previewVideo.hidden=true;previewEmpty.hidden=false;});
 previewVideo.addEventListener("loadeddata",()=>{previewVideo.hidden=false;previewEmpty.hidden=true;});
-document.getElementById("watch-videos").addEventListener("click",()=>{
- videosDialog.showModal();
- previewVideo.muted=true;
- previewVideo.play().catch(()=>{});
-});
 document.getElementById("videos-dialog-close").addEventListener("click",()=>videosDialog.close());
 videosDialog.addEventListener("close",()=>previewVideo.pause());
 videosDialog.addEventListener("click",event=>{if(event.target===videosDialog)videosDialog.close();});
