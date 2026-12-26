@@ -14,7 +14,45 @@ export function debitAlbum(data,code,post,when){
  if(!/^[A-Z]{4}$/.test(code)||!data||data.albums?.[code]||balanceOf(data)<500)return;
  return {...data,credits:data.credits-500,albums:{...data.albums,[code]:{code,post,paidCredits:500,unlockedAt:when}}};
 }
-export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimestamp,album=null}){
+export function albumTag(value){
+ const tag=typeof value==="string"?value.trim().replace(/^#+\s*/,"").toUpperCase():"";
+ return /^[A-Z]{4}$/.test(tag)?tag:"";
+}
+export function albumPhotoUrl(value){
+ if(typeof value!=="string"||value.length>=2048)return "";
+ try{
+  const u=new URL(value);
+  if(u.protocol!=="https:"||u.username||u.password)return "";
+  return u.hostname==="pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev"||/\.(?:png|jpe?g|webp|gif)$/i.test(u.pathname)?u.href:"";
+ }catch{return "";}
+}
+export function unlockedPhotos(pictures,account,codeIndex){
+ const result=[],seen=new Set(),albums=account?.albums||{};
+ function add(item){
+  const url=albumPhotoUrl(item.url);
+  if(!url||seen.has(url))return;
+  seen.add(url);result.push({...item,url});
+ }
+ for(const item of pictures){
+  if(item.videoUrl)continue;
+  const code=codeIndex.get(item.key);
+  const album=code&&albums[code];
+  if(account?.unlocked?.[item.key]===true||albums[albumTag(item.tag)]||
+    (album&&(!album.post||album.post===item.key)))add(item);
+ }
+ for(const [code,order] of Object.entries(albums)){
+  if(!/^[A-Z]{4}$/.test(code)||!order)continue;
+  if(order.post){
+   const cover=pictures.find(p=>p.key===order.post&&!p.videoUrl);
+   if(cover)add(cover);
+  }
+  for(const [index,url] of Object.entries(order.photos||{})){
+   add({key:"album-"+code+"-"+index,url,time:order.unlockedAt||0,tag:code});
+  }
+ }
+ return result.sort((a,b)=>b.time-a.time);
+}
+export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimestamp,album=null,onAccountChange=null}){
  const el=id=>document.getElementById("credit-"+id);
  const panel=el("panel"),viewer=el("viewer"),form=el("login"),emailInput=el("email");
  const sessionKey="bluia.credit.email.v1";
@@ -25,9 +63,9 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   busy=value;
   for(const id of ["submit","switch","unlock","buy","logout","close"])el(id).disabled=value;
  }
- function owns(key){return data?.unlocked?.[key]===true;}
+ function owns(key,tag){return data?.unlocked?.[key]===true||!!data?.albums?.[albumTag(tag)];}
  function paint(button){
-  const unlocked=owns(button.dataset.creditKey);
+  const unlocked=owns(button.dataset.creditKey,button.dataset.creditTag);
   button.classList.toggle("preview-clear",unlocked);
   if(!unlocked)button.classList.remove("revealing");
   button.setAttribute("aria-label",unlocked?"View full photo":price);
@@ -42,11 +80,12 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   el("count").textContent=balanceOf(data).toLocaleString("en-US")+" credits";
   document.querySelectorAll(".credit-photo").forEach(paint);
   if(panel.open&&mode!=="login"&&user)renderPanel();
+  onAccountChange?.(user?data:null);
  }
  function renderPanel(){
   const signup=mode==="signup",login=mode==="login"||signup,unlock=mode==="unlock",pack=mode==="buy",accountMode=mode==="account";
   const isAlbum=pending?.kind==="album",cost=isAlbum?500:10;
-  const credits=balanceOf(data),already=isAlbum?!!data?.albums?.[pending.code]:pending&&owns(pending.key);
+  const credits=balanceOf(data),already=isAlbum?!!data?.albums?.[pending.code]:pending&&owns(pending.key,pending.tag);
   el("title").textContent=login?(signup?"Sign up with email":"Log in with email"):unlock?(isAlbum?"Unlock full Album":"Unlock photo"):pack?"Buy credits":"Your account";
   form.hidden=!login;el("details").hidden=login;
   if(login){
@@ -60,7 +99,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   const subject=isAlbum?"Album "+pending.code:"This photo";
   el("prompt").textContent=already?(isAlbum?"Album already unlocked.":"You already own this photo."):
    credits<cost?subject+" costs "+cost+" credits. You need "+(cost-credits)+" more.":
-   isAlbum?subject+" costs 500 credits. Photos take 5 minutes to 24 hours to appear.":"Unlock this photo for 10 credits. You can reopen it for free.";
+   isAlbum?subject+" costs 500 credits. Add this album and future photos to your Unlocked tab.":"Unlock this photo for 10 credits. You can reopen it for free.";
   el("unlock").hidden=!unlock||(!already&&credits<cost);
   el("unlock").textContent=already?(isAlbum?"Done":"View full photo"):"Unlock for "+cost+" credits";
   el("buy").hidden=pack;el("buy").classList.toggle("secondary",unlock&&(credits>=cost||!!already));
@@ -120,7 +159,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   }finally{setBusy(false);}
  }
  function view(item){
-  if(!owns(item.key))return;
+  if(!owns(item.key,item.tag))return;
   el("image-error").hidden=true;el("full").hidden=false;
   el("full").src=item.url;viewer.showModal();
  }
@@ -147,11 +186,11 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   if(!pending||!account||busy)return;
   const item=pending,token=generation;
   if(item.kind==="album"&&data?.albums?.[item.code]){panel.close();return;}
-  if(item.kind!=="album"&&owns(item.key)){panel.close();view(item);return;}
+  if(item.kind!=="album"&&owns(item.key,item.tag)){panel.close();view(item);return;}
   setBusy(true);error();
   try{
    const isAlbum=item.kind==="album";
-   const update=isAlbum?old=>debitAlbum(old,item.code,item.post,serverTimestamp()):old=>debitPhoto(old,item.key);
+   const update=isAlbum?old=>debitAlbum(old,item.code,item.post,serverTimestamp()):old=>old?.albums?.[albumTag(item.tag)]?undefined:debitPhoto(old,item.key);
    const result=await runTransaction(account,update,{applyLocally:false});
    if(token!==generation)return;
    data=result.snapshot.val();refresh();
@@ -160,7 +199,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
     else error("Could not unlock this album. Check your balance and try again.");
     return;
    }
-   if(!owns(item.key)){error("Unable to unlock. Check your balance and try again.");return;}
+   if(!owns(item.key,item.tag)){error("Unable to unlock. Check your balance and try again.");return;}
    panel.close();
    if(result.committed){
     for(const button of document.querySelectorAll(".credit-photo")){
@@ -177,11 +216,11 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
  if(saved&&saved.length<=254&&/^[^\s@]+@[^\s@]+$/.test(saved))signIn(saved,true);
  return function createCreditPhoto(post){
   const button=document.createElement("button");button.type="button";button.className="preview-tile credit-photo";
-  button.dataset.creditKey=post.key;button.setAttribute("aria-haspopup","dialog");
+  button.dataset.creditKey=post.key;button.dataset.creditTag=post.tag||"";button.setAttribute("aria-haspopup","dialog");
   const img=document.createElement("img");img.alt="";img.loading="lazy";img.decoding="async";img.src=post.url;
   const label=document.createElement("span");label.className="locked-preview-label";label.textContent=price;
   button.append(img,label);paint(button);
-  button.onclick=()=>owns(post.key)?view(post):show("unlock",post);
+  button.onclick=()=>owns(post.key,post.tag)?view(post):show("unlock",post);
   return button;
  };
 }

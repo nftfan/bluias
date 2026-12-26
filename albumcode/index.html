@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Bluia Sisters | Album Pack</title>
-<meta name="description" content="Unlock your Bluia Sisters album pack: 20 high-quality photos for 500 credits.">
+<meta name="description" content="Unlock your Bluia Sisters album pack: photos and future updates for 500 credits.">
 <meta name="robots" content="noindex,follow">
 <style>
 :root{color-scheme:light;--ink:#172d4d;--blue:#1c5bbe;--blue-dark:#123c79;--red:#d51c42;--pink:#e84c86;--muted:#60748c;--line:#dce7f4;--surface:#fff}
@@ -35,6 +35,7 @@ h1{font-size:clamp(23px,6.6vw,29px);line-height:1.12;letter-spacing:-.8px;margin
 .site-masthead .brand{white-space:nowrap}
 .shell .site-masthead{background:transparent;padding-inline:0}
 @media(max-width:440px){.shell .site-masthead{flex-wrap:wrap}}
+button.photo-slot{width:100%;padding:0;cursor:zoom-in}button.photo-slot:focus-visible{outline:2px solid #1859c0;outline-offset:2px}
 </style>
 <link rel="stylesheet" href="/photo-credits.css?v=2">
 </head>
@@ -72,104 +73,95 @@ h1{font-size:clamp(23px,6.6vw,29px);line-height:1.12;letter-spacing:-.8px;margin
 </dialog>
 <section class="order" aria-labelledby="album-title">
 <h1 id="album-title">Bluia Sisters Album Pack</h1>
-<p class="subtitle">20 high-quality photos · 500 credits</p>
+<p class="subtitle" id="album-note">Posted photos are free to view here. Add the album and future photos to Unlocked for 500 credits.</p>
 <button type="button" id="buy" class="button primary full-album-buy" disabled>Unlock full Album</button>
 <div class="success" id="album-success" role="status" hidden>✓ Unlocked<p>Please wait 5 minutes to 24 hours for your photos to appear.</p></div>
 <p id="error" role="status" hidden></p>
 </section>
-<div class="grid-head"><h2>20 photos</h2><div class="album-details"><span class="code-caption" id="album-code"></span><span id="preview-count">20 locked</span></div></div>
+<div class="grid-head"><h2 id="album-size">20 photos</h2><div class="album-details"><span class="code-caption" id="album-code"></span><span id="preview-count">Locked</span></div></div>
 <div class="album-grid" id="photo-grid" aria-label="Album preview and locked photo placeholders"></div>
 </main>
 <dialog class="photo-viewer" id="credit-viewer" aria-label="Full photo"><img id="credit-full" alt="Unlocked photo"><p id="credit-image-error" hidden>Photo unavailable</p><button class="credit-close" id="credit-viewer-close" type="button" aria-label="Close photo">×</button></dialog>
-<script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getDatabase,ref,onValue,runTransaction,get,serverTimestamp,query,limitToLast} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {initPhotoCredits,albumTag,albumPhotoUrl} from "/photo-credits.js?v=3";
+const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
+const icon='<span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>';
+const db=getDatabase(initializeApp(config));
 const params=new URLSearchParams(location.search);
 const code=(params.get("code")||"").trim().toUpperCase();
 const valid=/^[A-Z]{4}$/.test(code);
 const el=id=>document.getElementById(id);
-const buy=el("buy");
-let albumOwned=false;
-const icon='<span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>';
-const requestedCover=params.get("cover")||"";
-function safeCoverUrl(value){
- if(typeof value!=="string"||value.length>=2048)return "";
- try{const u=new URL(value);if(u.protocol!=="https:"||u.username||u.password)return "";if(u.hostname==="pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev"||/\.(?:png|jpe?g|webp|gif)$/i.test(u.pathname))return u.href;}catch{}
- return "";
+const buy=el("buy"),viewer=el("credit-viewer"),grid=el("photo-grid");
+const post=params.get("post")||"";
+const cover=valid?albumPhotoUrl(params.get("cover")):"";
+const sources={vee:[],pro:[]};
+let owned=false,order=null,signature="";
+function view(url){
+ el("credit-image-error").hidden=true;el("credit-full").hidden=false;
+ el("credit-full").src=url;viewer.showModal();
 }
-const coverUrl=valid?safeCoverUrl(requestedCover):"";
-const fragment=document.createDocumentFragment();
-for(let i=0;i<20;i++){
- const tile=document.createElement("div");tile.className="photo-slot";
- tile.setAttribute("aria-label","Photo "+(i+1)+" — locked placeholder");tile.innerHTML=icon;
- if(i===0&&coverUrl){
-  const img=document.createElement("img");img.alt="Album preview — photo 1 of 20";img.referrerPolicy="no-referrer";img.decoding="async";img.hidden=true;
-  const label=document.createElement("span");label.className="preview-label";label.textContent="Preview";label.hidden=true;
-  img.addEventListener("load",()=>{tile.classList.remove("pending");tile.classList.add("is-preview");tile.setAttribute("aria-label","Photo 1 — visible preview");tile.querySelector(".lock-icon").hidden=true;img.hidden=false;label.hidden=false;if(!albumOwned)el("preview-count").textContent="1 preview · 19 locked";});
-  img.addEventListener("error",()=>{img.remove();label.remove();});
-  tile.append(img,label);img.src=coverUrl;
+function render(){
+ const tagged=[...sources.vee,...sources.pro].sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
+ const delivered=owned?Object.values(order?.photos||{}).map(albumPhotoUrl):[];
+ const urls=[...new Set([cover,...tagged.map(p=>p.url),...delivered].filter(Boolean))];
+ const next=JSON.stringify([owned,urls]);
+ if(signature===next)return;
+ signature=next;
+ if(viewer.open&&!urls.includes(el("credit-full").src))viewer.close();
+ const size=Math.max(20,urls.length);
+ buy.hidden=owned;buy.disabled=!valid||owned;
+ el("album-note").hidden=owned;
+ el("album-success").hidden=!owned;
+ el("album-success").querySelector("p").hidden=urls.length>=20;
+ el("album-size").textContent=size+" photos";
+ el("preview-count").textContent=owned?"Unlocked":"Locked";
+ el("preview-count").classList.toggle("unlocked",owned);
+ grid.setAttribute("aria-label","Album "+code+" photos");
+ const fragment=document.createDocumentFragment();
+ for(let i=0;i<size;i++){
+  const url=urls[i],tile=document.createElement(url?"button":"div");
+  tile.className="photo-slot";
+  if(url){
+   tile.type="button";tile.classList.add("is-preview");tile.setAttribute("aria-haspopup","dialog");
+   const img=document.createElement("img");img.alt="Album photo "+(i+1);img.loading=i<3?"eager":"lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.src=url;
+   tile.append(img);tile.onclick=()=>view(url);
+  }else{
+   tile.classList.toggle("pending",owned);tile.innerHTML=icon;
+   tile.setAttribute("aria-label","Photo "+(i+1)+(owned?" — preparing":" — locked"));
+  }
+  fragment.append(tile);
  }
- fragment.append(tile);
+ grid.replaceChildren(fragment);
 }
-el("photo-grid").append(fragment);
+function receive(kind,snapshot){
+ const photos=[];
+ snapshot.forEach(child=>{
+  const val=child.val();
+  if(!val||val.videoUrl||albumTag(val.photoTag)!==code)return;
+  const url=albumPhotoUrl(val.photoUrl||val.imageUrl);
+  if(url)photos.push({key:kind+"-"+child.key,url,time:Number(val.createdAt)||0});
+ });
+ sources[kind]=photos;render();
+}
+function listen(kind,path){
+ const source=ref(db,path);
+ onValue(source,snap=>receive(kind,snap),()=>onValue(query(source,limitToLast(300)),snap=>receive(kind,snap),()=>{
+  el("error").hidden=false;el("error").textContent="Some album photos could not load. Refresh to try again.";
+ }));
+}
+initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimestamp,album:valid?{
+ code,post:/^(vee|pro)-[A-Za-z0-9_-]{1,120}$/.test(post)?post:"",button:buy,
+ render(value,record){owned=value;order=record;render();}
+}:null});
 if(valid){
  document.title="Album "+code+" | Bluia Sisters";
  el("album-code").textContent="Album code: "+code;
+ listen("vee","veeChatMessages");listen("pro","proChannelMedia");
 }else{
- const error=el("error");error.hidden=false;error.textContent="Choose an album from the Photos page to continue.";
+ el("error").hidden=false;el("error").textContent="Choose an album from the Photos page to continue.";
 }
-const originalSlots=Array.from(el("photo-grid").children);
-const albumViewer=el("credit-viewer");
-originalSlots[0].addEventListener("click",()=>{
- if(!coverUrl||!originalSlots[0].classList.contains("is-preview"))return;
- el("credit-image-error").hidden=true;el("credit-full").hidden=false;el("credit-full").src=coverUrl;albumViewer.showModal();
-});
-let albumSignature="";
-function displayAlbum(owned,order){
- const photos=owned?Object.values(order?.photos||{}).map(safeCoverUrl).filter(Boolean):[];
- const delivered=[...new Set(photos)].slice(0,20);
- const signature=JSON.stringify([owned,delivered]);
- if(signature===albumSignature)return;
- albumSignature=signature;
- albumViewer.close();
- el("photo-grid").replaceChildren(...originalSlots);
-
- albumOwned=owned;
- buy.hidden=owned;buy.disabled=!valid||owned;
- el("album-success").hidden=!owned;
- const status=el("preview-count");
- status.textContent=owned?"Unlocked":document.querySelector(".photo-slot.is-preview")?"1 preview · 19 locked":"20 locked";
- status.classList.toggle("unlocked",owned);
- document.querySelectorAll(".photo-slot").forEach((tile,index)=>{
-  if(tile.classList.contains("is-preview"))return;
-  tile.classList.toggle("pending",owned);
-  tile.setAttribute("aria-label","Photo "+(index+1)+(owned?" — preparing":" — locked"));
- });
- const complete=delivered.length===20;
- const additional=complete?delivered:delivered.filter(url=>url!==coverUrl).slice(0,19);
- const offset=complete||!coverUrl?0:1;
- additional.forEach((url,i)=>{
-  const tile=document.createElement("button"),img=document.createElement("img");
-  tile.type="button";tile.className="photo-slot is-preview";
-  img.alt="Album photo "+(i+offset+1);img.src=url;img.loading="lazy";img.decoding="async";
-  tile.append(img);tile.onclick=()=>{
-   el("credit-image-error").hidden=true;el("credit-full").hidden=false;
-   el("credit-full").src=url;albumViewer.showModal();
-  };
-  originalSlots[i+offset].replaceWith(tile);
- });
- el("album-success").querySelector("p").hidden=complete||(offset===1&&additional.length===19);
- el("photo-grid").setAttribute("aria-label",owned?"Unlocked album photos":"Album preview and locked photos");
-}
-</script>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,onValue,runTransaction,get,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-import {initPhotoCredits} from "/photo-credits.js?v=2";
-const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
-const db=getDatabase(initializeApp(config));
-const post=params.get("post")||"";
-initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimestamp,album:valid?{
- code,post:/^(vee|pro)-[A-Za-z0-9_-]{1,120}$/.test(post)?post:"",button:buy,render:displayAlbum
-}:null});
 </script>
 </body>
 </html>
