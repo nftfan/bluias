@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Bluia Sisters | Album Pack</title>
-<meta name="description" content="Unlock your Bluia Sisters album pack: photos and future updates for 500 credits.">
+<meta name="description" content="Unlock your Bluia Sisters album pack: 60 days of access for 500 credits.">
 <meta name="robots" content="noindex,follow">
 <style>
 :root{color-scheme:light;--ink:#172d4d;--blue:#1c5bbe;--blue-dark:#123c79;--red:#d51c42;--pink:#e84c86;--muted:#60748c;--line:#dce7f4;--surface:#fff}
@@ -73,9 +73,9 @@ button.photo-slot{width:100%;padding:0;cursor:zoom-in}button.photo-slot:focus-vi
 </dialog>
 <section class="order" aria-labelledby="album-title">
 <h1 id="album-title">Bluia Sisters Album Pack</h1>
-<p class="subtitle" id="album-note">Posted photos are free to view here. Unlock to save this album and future photos in your Unlocked tab.</p>
+<p class="subtitle" id="album-note">Posted photos are free to view here. Unlock to keep this album and new photos in your Unlocked tab for 60 days.</p>
 <button type="button" id="buy" class="button primary full-album-buy" disabled>Unlock full Album · 500 credits</button>
-<div class="success" id="album-success" role="status" hidden>✓ Unlocked<p>Please wait 5 minutes to 24 hours for your photos to appear.</p></div>
+<div class="success" id="album-success" role="status" hidden>✓ Unlocked for 60 days<p>Please wait 5 minutes to 24 hours for your photos to appear.</p></div>
 <p id="error" role="status" hidden></p>
 </section>
 <div class="grid-head"><h2 id="album-size">20 photos</h2><div class="album-details"><span class="code-caption" id="album-code"></span><span id="preview-count">Locked</span></div></div>
@@ -85,7 +85,7 @@ button.photo-slot{width:100%;padding:0;cursor:zoom-in}button.photo-slot:focus-vi
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,runTransaction,get,serverTimestamp,query,limitToLast} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-import {initPhotoCredits,albumTag,albumPhotoUrl} from "/photo-credits.js?v=3";
+import {initPhotoCredits,albumTag,albumPhotoUrl} from "/photo-credits.js?v=6";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const icon='<span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>';
 const db=getDatabase(initializeApp(config));

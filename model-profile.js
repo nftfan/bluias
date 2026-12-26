@@ -1,4 +1,4 @@
-import {initPhotoCredits} from "/photo-credits.js?v=5";
+import {initPhotoCredits} from "/photo-credits.js?v=6";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast,get,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 // Shared model profile logic. Set data-model-name, data-model-tag, data-model-index
@@ -76,7 +76,7 @@ initPhotoCredits({db,ref,onValue,get,runTransaction,serverTimestamp,model:{
   if(owned&&!unlocked)viewer.close();
   owned=unlocked;account=current;button.disabled=owned;
   label.textContent=owned?"✓ Unlocked":"Unlock · 1,000 credits";
-  description.textContent=owned?"You’ve unlocked all current and future photos of "+name+".":"Unlock all current and future photos of "+name+" with one payment of 1,000 credits.";
+  description.textContent=owned?"Your 60-day access includes new photos of "+name+".":"Unlock current and new photos of "+name+" for 60 days · 1,000 credits.";
   document.getElementById("model-subscription-action").hidden=false;
   render();
  }
