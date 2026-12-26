@@ -48,3 +48,7 @@
 .social-button.social-x{background:#111}
 .social-button.social-instagram{background:linear-gradient(112deg,#9c32bc,#d92e7f 55%,#e45c38)}
 .social-button:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
+
+#subscribe-dialog .model-sample-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:39px;width:100%;margin-top:8px;padding:8px 10px;border:1px solid #d5e0ed;border-radius:8px;background:#f7faff;color:#245a9c;font-size:12px;font-weight:750;line-height:1.25;text-decoration:none;text-align:center}
+#subscribe-dialog .model-sample-link svg{width:17px;height:17px;flex:none}
+#subscribe-dialog .model-sample-link:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
