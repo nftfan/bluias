@@ -1,14 +1,62 @@
-.site-masthead{justify-content:space-between;gap:8px;padding:8px 10px;min-height:50px;border-bottom:1px solid #e8edf5}
-.site-masthead h1{font-size:clamp(14px,4.2vw,21px);letter-spacing:.025em;flex:none}
-.credit-tools{min-width:0;display:flex;align-items:center;gap:6px}
+.site-masthead.bluia-bar{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:12px;
+ box-sizing:border-box;min-height:62px;padding:10px 16px;
+ background:linear-gradient(105deg,#fff7fb,#fff 35%,#f8fbff);
+ border-bottom:1px solid #e3e9f2;
+}
+.shell .site-masthead.bluia-bar{padding-inline:6px;border-radius:12px 12px 0 0}
+.bluia-bar.site-masthead>:first-child{
+ flex:none;display:grid;justify-items:center;gap:3px;margin:0;
+ font:700 26px/.94 "Bodoni 72",Didot,Georgia,serif;letter-spacing:-.035em;
+ color:#b82165;text-decoration:none;white-space:nowrap;
+}
+.bluia-bar.site-masthead>:first-child span{
+ display:flex;align-items:center;gap:5px;width:100%;color:#ad245d;
+ font:750 9px/1 system-ui,sans-serif;letter-spacing:.23em;
+}
+.bluia-bar>:first-child span::before,.bluia-bar>:first-child span::after{content:"";flex:1;height:1px;background:#d884a7}
+.credit-tools{min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:7px}
 .credit-tools button,.credit-action,.credit-close{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
-.credit-tools button{border-radius:24px;padding:7px 10px;font-size:12px;min-height:34px;white-space:nowrap;line-height:1.2}
-.credit-tools svg{width:16px;height:16px;flex:none}
-#credit-account{min-width:0;color:#163a6a;background:#eff5ff}
+.credit-tools button{box-sizing:border-box;flex:none;border-radius:11px;padding:0 12px;min-height:37px;font:650 13px/1.2 system-ui,sans-serif;white-space:nowrap;color:#193452;background:transparent}
+.credit-tools svg{width:17px;height:17px;flex:none}
+.credit-tools [hidden]{display:none!important}
+.credit-tools #credit-account{min-width:0;flex:0 1 auto;padding-inline:8px}
 #credit-email-label{overflow:hidden;text-overflow:ellipsis;max-width:15ch}
-#credit-balance{flex:none;color:#783c09;background:#fff5dd;border:1px solid #f6dfaa}
+#credit-signup{color:white;background:linear-gradient(145deg,#2666d8,#124ab0);box-shadow:0 2px 5px #1348a421}
+#credit-balance{color:#724206;background:#fff7e6;border:1px solid #f5dfac;font-variant-numeric:tabular-nums}
+.credit-tools .support-trigger{border:1px solid #dfe6f0;background:white;color:#314d72}
+.credit-tools .support-trigger svg{width:18px;height:18px}
+@media(hover:hover){
+ .credit-tools button:hover{filter:brightness(.95)}
+ .credit-tools #credit-account:hover{background:#edf3ff}
+}
+.credit-tools button:active{transform:translateY(1px)}
+@media(max-width:550px){
+ .site-masthead.bluia-bar{padding:9px 10px;min-height:56px;gap:6px}
+ .bluia-bar.site-masthead>:first-child{font-size:23px}
+ .bluia-bar.site-masthead>:first-child span{font-size:8px}
+ .credit-tools{gap:5px}
+ .credit-tools button{font-size:12px;min-height:35px;padding-inline:9px;gap:4px}
+ .credit-tools svg{width:15px;height:15px}
+ .credit-tools .support-trigger{width:35px;padding:0}
+ .support-trigger span{display:none}
+}
+@media(max-width:410px){
+ .credit-tools:has(#credit-signup:not([hidden])) #credit-account svg{display:none}
+ .credit-tools #credit-account{padding-inline:4px}
+ .credit-tools button{padding-inline:7px}
+}
+@media(max-width:365px){
+ .site-masthead.bluia-bar{padding-inline:6px}
+ .bluia-bar.site-masthead>:first-child{font-size:20px}
+ .bluia-bar.site-masthead>:first-child span{font-size:7px}
+ .credit-tools{gap:3px}
+ .credit-tools button{font-size:11px;padding-inline:5px}
+}
+@media(max-width:329px){
+ .site-masthead.bluia-bar{flex-wrap:wrap;justify-content:center}
+}
 .credit-tools button:focus-visible,.credit-panel :focus-visible,.photo-viewer :focus-visible{outline:2px solid #2369d5;outline-offset:2px}
-@media(max-width:380px){.site-masthead{gap:4px;padding-inline:6px}.credit-tools{gap:4px}.credit-tools button{font-size:11px;padding-inline:6px;gap:3px}.credit-tools svg{width:14px;height:14px}}
 .credit-panel,.photo-viewer{padding:0;border:0;margin:auto;box-shadow:0 20px 70px #001c4830}
 .credit-panel{width:min(360px,calc(100% - 28px));background:white;color:#162f51;border-radius:20px;padding:22px 18px 18px;max-height:90dvh;overflow:auto}
 .credit-panel::backdrop{background:#09173080;backdrop-filter:blur(4px)}
@@ -41,35 +89,6 @@
 .photo-viewer .credit-close{top:calc(12px + env(safe-area-inset-top,0px));width:42px;height:42px;font-size:28px;background:#0d193bc9;color:white;border:1px solid #ffffff73}
 html:has(.photo-viewer[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.credit-panel[open],.credit-photo.revealing img,.credit-photo.revealing::after{animation:none}.credit-photo.revealing::after{display:none}}
-.credit-tools [hidden]{display:none!important}
-#credit-signup{flex:none;color:white;background:#165bc0}
-.credit-tools #credit-account{flex:none}
-.credit-tools #credit-signup[hidden]~#credit-balance{flex:none}
-.credit-tools:has(#credit-signup[hidden]) #credit-account{flex:0 1 auto}
-@media(max-width:440px){
- .site-masthead{gap:4px;padding-inline:6px}
- .site-masthead h1,.site-masthead .brand{font-size:clamp(12px,3.8vw,16px);letter-spacing:0}
- .credit-tools{gap:4px}
- .credit-tools button{font-size:11px;padding:6px;gap:3px}
- .credit-tools svg{width:14px;height:14px}
- .credit-tools:has(#credit-signup:not([hidden])) #credit-account svg{display:none}
-}
-@media(max-width:350px){
- .site-masthead{flex-wrap:wrap;justify-content:center;row-gap:6px}
- .credit-tools{justify-content:center}
-}
-
-.credit-tools .support-trigger{flex:none;background:#eef4ff;color:#1857a9}
-.credit-tools .support-trigger svg{width:18px;height:18px}
 .support-address{display:block;color:#1556ad;font-size:16px;font-weight:650;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .support-actions{display:flex;gap:8px;margin-top:8px}
 .support-actions .credit-action{flex:1;box-sizing:border-box}
-@media(max-width:540px){
- .credit-tools .support-trigger{width:34px;padding:0}
- .support-trigger span{display:none}
-}
-@media(max-width:460px){
- .site-masthead{flex-wrap:wrap;row-gap:6px}
- .site-masthead .model-brand{font-size:14px}
- .credit-tools{max-width:100%;margin-inline:auto}
-}
