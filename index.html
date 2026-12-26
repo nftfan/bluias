@@ -265,8 +265,8 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 
 /* Albums stay in the fixed tab order and remain reachable while browsing tags. */
 .preview-tabs{position:sticky;top:0;z-index:5}
-#preview-albums{position:sticky;left:0;z-index:1;background:#1a1520}
-#preview-albums[aria-selected="true"]{background:var(--gradient)}
+#preview-photos{position:sticky;left:0;z-index:1;background:#1a1520}
+#preview-photos[aria-selected="true"]{background:var(--gradient)}
 .albums-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%;align-items:start}
 .album-tile{position:relative;display:block;width:100%;min-width:0;aspect-ratio:9/16;padding:0;border:1px solid #554052;border-radius:8px;overflow:hidden;background:#241a2b;color:#fff;cursor:pointer;text-align:center}
 .album-tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
@@ -279,8 +279,8 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 /* Permanent tabs and progressively loaded grids. */
 .preview-tabs{justify-content:space-between}
 .preview-tab{flex:1 1 0;min-height:32px;font-size:12px;padding:5px 8px}
-#preview-albums{position:static;background:transparent}
-#preview-albums[aria-selected="true"]{background:var(--gradient)}
+#preview-photos{position:static;background:transparent}
+#preview-photos[aria-selected="true"]{background:var(--gradient)}
 .gallery-load-more{align-self:center;display:flex;align-items:center;justify-content:center;min-height:38px;min-width:120px;padding:7px 15px;border:1px solid #5b4058;border-radius:9px;background:#231b29;color:#f4dce9;font-size:12px;font-weight:700;cursor:pointer}
 .gallery-load-more:focus-visible{outline:2px solid #e48cba;outline-offset:2px}
 #subscribe-dialog .pro-unlock-note{margin:0 0 12px;padding:9px 10px;border:1px solid #765469;border-radius:9px;background:#30222e;color:#ffe4ef;font-size:12px;font-weight:700;line-height:1.4}
@@ -337,8 +337,8 @@ a{color:var(--blue)}
 .watch-videos-capsule svg{color:var(--blue)}
 .watch-videos-capsule:focus-visible{outline-color:var(--blue)}
 .preview-tabs{background:#fff;border-bottom:1px solid #dbe7f6;gap:6px;padding:5px 8px;box-shadow:0 3px 9px #163c6b0d}
-.preview-tab,#preview-albums{color:var(--blue-dark);background:#f1f6fc;border:1px solid #e5edf8;border-radius:8px}
-.preview-tab[aria-selected="true"],#preview-albums[aria-selected="true"]{background:var(--gradient);border-color:#1760c7;color:#fff}
+.preview-tab,#preview-photos{color:var(--blue-dark);background:#f1f6fc;border:1px solid #e5edf8;border-radius:8px}
+.preview-tab[aria-selected="true"],#preview-photos[aria-selected="true"]{background:var(--gradient);border-color:#1760c7;color:#fff}
 .preview-tab:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
 .preview-feed{background:#fff;scrollbar-color:#b1cef3 transparent}
 .preview-loading,.preview-empty,.empty{color:var(--muted)}
@@ -440,7 +440,8 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 .unlocked-grid{width:100%;gap:5px}
 .unlocked-grid .preview-tile{aspect-ratio:3/4;display:block}
 .unlocked-grid .preview-tile img{position:absolute;inset:0;object-fit:cover}
-@media(max-width:390px){.preview-tabs .preview-tab{padding-inline:3px;font-size:11px}}
+@media(max-width:460px){.preview-tabs{gap:4px;padding-inline:6px}.preview-tabs .preview-tab{padding-inline:3px;font-size:11px;flex:1 0 auto}}
+@media(max-width:350px){.preview-tabs{gap:3px;padding-inline:4px}.preview-tabs .preview-tab{padding-inline:2px;font-size:10px}}
 </style><link rel="stylesheet" href="/photo-credits.css?v=2"></head>
 <body><main class="app">
 <header class="site-masthead"><h1>BLUIA <span>SISTERS</span></h1>
@@ -486,7 +487,7 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 </section>
 
 <div class="subscribe-bar"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button><div class="social-buttons" aria-label="Social media"><a class="social-button social-telegram" href="https://t.me/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Join Free Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.8 3.6 2.7 11c-1.3.5-1.2 1.2-.2 1.5l4.9 1.5 11.4-7.2c.5-.3 1-.1.6.3l-9.2 8.3-.4 4.7c.5 0 .7-.2 1-.5l2.4-2.3 5.1 3.8c.9.5 1.6.3 1.8-.9l3.2-15.1c.3-1.1-.4-1.8-1.5-1.5Z"/></svg></a><a class="social-button social-x" href="https://x.com/vbluia?s=11" target="_blank" rel="noopener noreferrer" aria-label="Follow on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3L10.5 12.6 1 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.5 3.9H4.7L17.8 20Z"/></svg></a><a class="social-button social-instagram" href="https://www.instagram.com/bluia_sisters/" target="_blank" rel="noopener noreferrer" aria-label="Follow bluia_sisters on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div></div>
-<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-albums">Photos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-videos">Videos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-unlocked">Unlocked</button></nav>
+<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-photos">Photos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-albums">Albums</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-videos">Videos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-unlocked">Unlocked</button></nav>
 <section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters channel posts and photo previews">
 <div class="preview-loading" id="preview-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Loading photos…</span></div>
 </section>
@@ -636,8 +637,8 @@ const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.te
 );
 const videoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&(url.startsWith(R2_PUBLIC)||/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url));
 const previewTabs=document.getElementById("preview-tabs");
-const MODELS="models",ALBUMS="albums",VIDEOS="videos",UNLOCKED="unlocked";
-let veeGallery=new Map(),proGallery=new Map(),veeLoaded=false,proLoaded=false,activeGallery=ALBUMS;
+const MODELS="models",PHOTOS="photos",ALBUMS="albums",VIDEOS="videos",UNLOCKED="unlocked";
+let veeGallery=new Map(),proGallery=new Map(),veeLoaded=false,proLoaded=false,activeGallery=PHOTOS;
 let veeToday=new Map(),proToday=new Map(),statsDay=channelDay(Date.now());
 const GRID_PAGE_SIZE=18;
 const galleryLimits=new Map();
@@ -650,6 +651,7 @@ function openProSubscription(){
 modal.addEventListener("close",()=>{proUnlockNote.hidden=true;});
 const fixedTabs=[
  [MODELS,document.getElementById("preview-models")],
+ [PHOTOS,document.getElementById("preview-photos")],
  [ALBUMS,document.getElementById("preview-albums")],
  [VIDEOS,document.getElementById("preview-videos")],
  [UNLOCKED,document.getElementById("preview-unlocked")]
@@ -670,7 +672,8 @@ function channelDay(value){
  return new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value));
 }
 function isModelTag(tag){return /^models?(?: photos?)?$/i.test(normalizeTag(tag));}
-function isAlbumTag(tag){return normalizeTag(tag).toLowerCase()===ALBUMS;}
+function isAlbumTag(tag){return /^albums?$/i.test(normalizeTag(tag));}
+function isFreePreview(tag){return /^free preview$/i.test(normalizeTag(tag));}
 // Stable, random-looking four-letter codes derived from source-qualified post IDs.
 // Allocate oldest first and resolve collisions so newer albums do not change existing codes.
 const ALBUM_CODE_SPACE=26**4;
@@ -1012,9 +1015,10 @@ function makeVideoFeedPost(post){
  fragment.append(makeFeedVideoCard(post));return fragment;
 }
 function makeLibraryTile(item){
+ const free=isFreePreview(item.tag);
  const button=document.createElement("button"),img=document.createElement("img");
- button.type="button";button.className="preview-tile preview-clear";button.setAttribute("aria-label","View unlocked photo");button.setAttribute("aria-haspopup","dialog");
- img.alt="Unlocked photo";img.loading="lazy";img.decoding="async";img.src=item.url;
+ button.type="button";button.className="preview-tile preview-clear";button.setAttribute("aria-label",free?"View free preview":"View unlocked photo");button.setAttribute("aria-haspopup","dialog");
+ img.alt=free?"Free preview":"Unlocked photo";img.loading="lazy";img.decoding="async";img.src=item.url;
  button.append(img);
  button.onclick=()=>{
   const full=document.getElementById("credit-full");
@@ -1028,7 +1032,7 @@ function makeUnifiedGalleryTile(post){
  if(post.text)fragment.append(makeFeedMessage(post));
  if(!post.url)return fragment;
  if(isAlbumTag(post.tag)){fragment.append(makeAlbumTile(post));return fragment;}
- fragment.append(createCreditPhoto(post));return fragment;
+ fragment.append(isFreePreview(post.tag)?makeLibraryTile(post):createCreditPhoto(post));return fragment;
 }
 function appendGalleryPage(page,limit){
  if(gridPage!==page)return;
@@ -1036,7 +1040,7 @@ function appendGalleryPage(page,limit){
  const fragment=document.createDocumentFragment();
  for(let i=page.loaded;i<target;i++){
   const item=page.items[i];
-  if(page.key===ALBUMS||page.key===VIDEOS){
+  if(page.key===PHOTOS||page.key===VIDEOS){
    const date=albumPostingDate(item);
    if(i===0||albumGroupKey(item)!==albumGroupKey(page.items[i-1]))fragment.append(makeAlbumDateDivider(date,galleryPostTag(item)));
   }
@@ -1095,9 +1099,14 @@ function renderGallery(){
   mountPagedGallery(VIDEOS,videos,makeVideoFeedPost,"videos-grid");return;
  }
  if(activeGallery===ALBUMS){
+  const covers=pictures.filter(post=>isAlbumTag(post.tag));
+  if(!covers.length){showGalleryMessage("No albums yet.");return;}
+  mountPagedGallery(ALBUMS,covers,makeAlbumTile,"albums-grid");return;
+ }
+ if(activeGallery===PHOTOS){
   const posts=groupAlbumFeed(currentGalleryPosts().filter(post=>!post.videoUrl&&!isModelTag(post.tag)));
   if(!posts.length){showGalleryMessage("No posts yet.");return;}
-  mountPagedGallery(ALBUMS,posts,makeUnifiedGalleryTile,"albums-grid");return;
+  mountPagedGallery(PHOTOS,posts,makeUnifiedGalleryTile,"albums-grid");return;
  }
  if(!models.length){showGalleryMessage("No models yet.");return;}
  mountPagedGallery(MODELS,models,item=>makeModelTile(item,profiles),"preview-grid models-grid");
@@ -1159,7 +1168,7 @@ setInterval(()=>{
   veeToday=new Map([...veeToday].filter(([,item])=>channelDay(item.time)===channelDay(Date.now())));
   proToday=new Map([...proToday].filter(([,item])=>channelDay(item.time)===channelDay(Date.now())));
   refreshAlbumCodes();
-  if(activeGallery===ALBUMS||activeGallery===VIDEOS)renderGallery();
+  if(activeGallery===PHOTOS||activeGallery===VIDEOS)renderGallery();
  }
 },60000);
 </script>  
