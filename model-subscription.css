@@ -1,7 +1,7 @@
 /* Personalized subscription and six locked preview slots. */
 .model-subscription-action{padding:0 10px 10px}
 .model-action-row{display:flex;align-items:center;gap:7px;width:100%}
-.model-subscribe-btn{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;width:auto;gap:5px;min-height:40px;padding:7px 8px;border:0;border-radius:7px;background:linear-gradient(110deg,#c81c38,#e52b50);color:#fff;font-size:clamp(12px,3.3vw,14px);font-weight:800;line-height:1.15;text-align:center;box-shadow:0 2px 6px #d8264825;cursor:pointer}
+.model-subscribe-btn{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;width:auto;gap:5px;min-height:40px;padding:7px 8px;border:0;border-radius:999px;background:linear-gradient(110deg,#c81c38,#e52b50);color:#fff;font-size:clamp(12px,3.3vw,14px);font-weight:800;line-height:1.15;text-align:center;box-shadow:0 2px 6px #d8264825;cursor:pointer}
 .model-subscribe-btn svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9}
 .model-subscribe-btn #model-subscribe-label{min-width:0;overflow-wrap:anywhere}
 .model-subscribe-btn .model-price{font-size:10px;font-weight:750;opacity:1;white-space:nowrap;flex:none}
