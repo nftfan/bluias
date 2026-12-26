@@ -6,9 +6,9 @@ export function emailKey(email){
 export function balanceOf(data){
  return Number.isSafeInteger(data?.credits)&&data.credits>=0?data.credits:0;
 }
-export function debitPhoto(data,key){
+export function debitPhoto(data,key,when){
  if(!data||data.unlocked?.[key]===true||balanceOf(data)<10)return;
- return {...data,credits:data.credits-10,unlocked:{...data.unlocked,[key]:true}};
+ return {...data,credits:data.credits-10,unlocked:{...data.unlocked,[key]:true},photoUnlockedAt:{...data.photoUnlockedAt,[key]:when}};
 }
 export function debitAlbum(data,code,post,when){
  if(!/^[A-Z]{4}$/.test(code)||!data||data.albums?.[code]||balanceOf(data)<500)return;
@@ -27,30 +27,34 @@ export function albumPhotoUrl(value){
  }catch{return "";}
 }
 export function unlockedPhotos(pictures,account,codeIndex){
- const result=[],seen=new Set(),albums=account?.albums||{};
- function add(item){
+ const byUrl=new Map(),albums=account?.albums||{};
+ const stamp=value=>Number.isFinite(value)&&value>0?value:0;
+ function add(item,when){
   const url=albumPhotoUrl(item.url);
-  if(!url||seen.has(url))return;
-  seen.add(url);result.push({...item,url});
+  if(!url)return;
+  const unlockedAt=stamp(when)||stamp(item.time);
+  const old=byUrl.get(url);
+  if(!old||unlockedAt>old.unlockedAt)byUrl.set(url,{...item,url,unlockedAt});
  }
  for(const item of pictures){
   if(item.videoUrl)continue;
-  const code=codeIndex.get(item.key);
-  const album=code&&albums[code];
-  if(account?.unlocked?.[item.key]===true||albums[albumTag(item.tag)]||
-    (album&&(!album.post||album.post===item.key)))add(item);
+  if(account?.unlocked?.[item.key]===true)add(item,account.photoUnlockedAt?.[item.key]);
+  const tagged=albums[albumTag(item.tag)];
+  if(tagged)add(item,tagged.unlockedAt);
+  const code=codeIndex.get(item.key),album=code&&albums[code];
+  if(album&&(!album.post||album.post===item.key))add(item,album.unlockedAt);
  }
  for(const [code,order] of Object.entries(albums)){
   if(!/^[A-Z]{4}$/.test(code)||!order)continue;
   if(order.post){
    const cover=pictures.find(p=>p.key===order.post&&!p.videoUrl);
-   if(cover)add(cover);
+   if(cover)add(cover,order.unlockedAt);
   }
   for(const [index,url] of Object.entries(order.photos||{})){
-   add({key:"album-"+code+"-"+index,url,time:order.unlockedAt||0,tag:code});
+   add({key:"album-"+code+"-"+index,url,time:0,tag:code},order.unlockedAt);
   }
  }
- return result.sort((a,b)=>b.time-a.time);
+ return [...byUrl.values()].sort((a,b)=>b.unlockedAt-a.unlockedAt||b.time-a.time);
 }
 export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimestamp,album=null,onAccountChange=null}){
  const el=id=>document.getElementById("credit-"+id);
@@ -190,7 +194,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   setBusy(true);error();
   try{
    const isAlbum=item.kind==="album";
-   const update=isAlbum?old=>debitAlbum(old,item.code,item.post,serverTimestamp()):old=>old?.albums?.[albumTag(item.tag)]?undefined:debitPhoto(old,item.key);
+   const update=isAlbum?old=>debitAlbum(old,item.code,item.post,serverTimestamp()):old=>old?.albums?.[albumTag(item.tag)]?undefined:debitPhoto(old,item.key,serverTimestamp());
    const result=await runTransaction(account,update,{applyLocally:false});
    if(token!==generation)return;
    data=result.snapshot.val();refresh();
