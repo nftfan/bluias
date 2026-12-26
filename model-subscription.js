@@ -10,6 +10,8 @@
   action.dataset.ready="true";
   const label="Subscribe to "+name;
   document.getElementById("model-subscribe-label").textContent=label;
+  const description=document.getElementById("model-subscribe-description");
+  if(description)description.textContent="Unlock exclusive updates from "+name+". Subscribe to her Bluia Pro for just $4.99/month.";
   document.getElementById("subscribe-title").textContent=label;
   document.getElementById("model-daily-detail").textContent="Get daily new photos of "+name+".";
   document.getElementById("model-gallery-detail").textContent="Enjoy the full collection of "+name+" in high quality.";
