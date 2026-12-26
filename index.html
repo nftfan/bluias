@@ -339,8 +339,6 @@ a{color:var(--blue)}
 .preview-tabs{background:#fff;border-bottom:1px solid #dbe7f6;gap:6px;padding:5px 8px;box-shadow:0 3px 9px #163c6b0d}
 .preview-tab,#preview-albums{color:var(--blue-dark);background:#f1f6fc;border:1px solid #e5edf8;border-radius:8px}
 .preview-tab[aria-selected="true"],#preview-albums[aria-selected="true"]{background:var(--gradient);border-color:#1760c7;color:#fff}
-#preview-pro{color:var(--red);background:#fff3f5;border-color:#f8d8df}
-#preview-pro[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
 .preview-tab:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
 .preview-feed{background:#fff;scrollbar-color:#b1cef3 transparent}
 .preview-loading,.preview-empty,.empty{color:var(--muted)}
@@ -464,7 +462,7 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 </section>
 
 <div class="subscribe-bar"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button><div class="social-buttons" aria-label="Social media"><a class="social-button social-telegram" href="https://t.me/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Join Free Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.8 3.6 2.7 11c-1.3.5-1.2 1.2-.2 1.5l4.9 1.5 11.4-7.2c.5-.3 1-.1.6.3l-9.2 8.3-.4 4.7c.5 0 .7-.2 1-.5l2.4-2.3 5.1 3.8c.9.5 1.6.3 1.8-.9l3.2-15.1c.3-1.1-.4-1.8-1.5-1.5Z"/></svg><span>Telegram</span></a><a class="social-button social-x" href="https://x.com/vbluia?s=11" target="_blank" rel="noopener noreferrer" aria-label="Follow on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3L10.5 12.6 1 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.5 3.9H4.7L17.8 20Z"/></svg><span>X</span></a><a class="social-button social-instagram" href="https://www.instagram.com/bluia_sisters/" target="_blank" rel="noopener noreferrer" aria-label="Follow bluia_sisters on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></div></div>
-<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-albums">Photos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-videos">Videos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-pro">Pro</button></nav>
+<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-albums">Photos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-videos">Videos</button></nav>
 <section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters channel posts and photo previews">
 <div class="preview-loading" id="preview-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Loading photos…</span></div>
 </section>
@@ -625,7 +623,7 @@ const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.te
 );
 const videoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&(url.startsWith(R2_PUBLIC)||/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url));
 const previewTabs=document.getElementById("preview-tabs");
-const MODELS="models",ALBUMS="albums",VIDEOS="videos",PRO="pro";
+const MODELS="models",ALBUMS="albums",VIDEOS="videos";
 let veeGallery=new Map(),proGallery=new Map(),veeLoaded=false,proLoaded=false,activeGallery=ALBUMS;
 let veeToday=new Map(),proToday=new Map(),statsDay=channelDay(Date.now());
 const GRID_PAGE_SIZE=18;
@@ -640,8 +638,7 @@ modal.addEventListener("close",()=>{proUnlockNote.hidden=true;});
 const fixedTabs=[
  [MODELS,document.getElementById("preview-models")],
  [ALBUMS,document.getElementById("preview-albums")],
- [VIDEOS,document.getElementById("preview-videos")],
- [PRO,document.getElementById("preview-pro")]
+ [VIDEOS,document.getElementById("preview-videos")]
 ];
 function selectGallery(key){
  const changed=activeGallery!==key;
@@ -651,7 +648,6 @@ function selectGallery(key){
   const top=feed.getBoundingClientRect().top+window.scrollY-previewTabs.offsetHeight;
   if(window.scrollY>top)window.scrollTo(0,Math.max(0,top));
  }
- if(key===PRO)openProSubscription();
 }
 for(const [key,tab] of fixedTabs)tab.addEventListener("click",()=>selectGallery(key));
 
@@ -706,15 +702,6 @@ function currentGalleryPosts(){
  return [...veeGallery.values(),...proGallery.values()].sort((a,b)=>b.time-a.time||b.key.localeCompare(a.key));
 }
 function currentPictures(){return currentGalleryPosts().filter(post=>post.url&&!post.videoUrl);}
-function makeSubscribeCard(){
- const card=document.createElement("div");card.className="gallery-subscribe";
- const icon=document.createElement("span");icon.textContent="♛";icon.className="gallery-crown";
- const title=document.createElement("strong");title.textContent="Unlock Pro content";
- const copy=document.createElement("p");copy.textContent="Subscribe to access exclusive photos, videos and Bluia Sisters updates.";
- const button=document.createElement("button");button.type="button";button.textContent="Subscribe to Pro";
- button.addEventListener("click",openProSubscription);
- card.append(icon,title,copy,button);return card;
-}
 function todaysPosts(){
  const today=channelDay(Date.now());
  return [...veeToday.values(),...proToday.values()].filter(item=>item.time&&channelDay(item.time)===today)
@@ -1010,12 +997,11 @@ function makeVideoFeedPost(post){
  const fragment=document.createDocumentFragment();if(post.text)fragment.append(makeFeedMessage(post));
  fragment.append(makeFeedVideoCard(post));return fragment;
 }
-function makeUnifiedGalleryTile(post,profiles){
+function makeUnifiedGalleryTile(post){
  const fragment=document.createDocumentFragment();
  if(post.text)fragment.append(makeFeedMessage(post));
  if(!post.url)return fragment;
  if(isAlbumTag(post.tag)){fragment.append(makeAlbumTile(post));return fragment;}
- if(isModelTag(post.tag)){fragment.append(makeModelTile(post,profiles));return fragment;}
  const button=document.createElement("button");button.type="button";button.className="preview-tile";button.setAttribute("aria-label","Subscribe to unlock "+galleryPostTag(post)+" photo");button.setAttribute("aria-haspopup","dialog");
  const img=document.createElement("img");img.src=post.url;img.alt=galleryPostTag(post)+" photo preview";img.loading="lazy";img.decoding="async";
  const label=document.createElement("span");label.className="locked-preview-label";label.textContent="Subscribe to unlock";
@@ -1068,7 +1054,6 @@ function renderGallery(){
   refreshAlbumCodes(pictures);syncModelCover(models,profiles);
  }
  stopGalleryPaging();
- if(activeGallery===PRO){feed.replaceChildren(makeSubscribeCard());return;}
  if(!ready){showGalleryMessage(activeGallery===ALBUMS?"Loading photos…":activeGallery===VIDEOS?"Loading videos…":"Loading models…");return;}
  if(activeGallery===VIDEOS){
   const videos=groupAlbumFeed(currentGalleryPosts().filter(post=>post.videoUrl),true);
@@ -1076,9 +1061,9 @@ function renderGallery(){
   mountPagedGallery(VIDEOS,videos,makeVideoFeedPost,"videos-grid");return;
  }
  if(activeGallery===ALBUMS){
-  const posts=groupAlbumFeed(currentGalleryPosts().filter(post=>!post.videoUrl));
+  const posts=groupAlbumFeed(currentGalleryPosts().filter(post=>!post.videoUrl&&!isModelTag(post.tag)));
   if(!posts.length){showGalleryMessage("No posts yet.");return;}
-  mountPagedGallery(ALBUMS,posts,item=>makeUnifiedGalleryTile(item,profiles),"albums-grid");return;
+  mountPagedGallery(ALBUMS,posts,makeUnifiedGalleryTile,"albums-grid");return;
  }
  if(!models.length){showGalleryMessage("No models yet.");return;}
  mountPagedGallery(MODELS,models,item=>makeModelTile(item,profiles),"preview-grid models-grid");
