@@ -385,14 +385,19 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 @media(max-width:350px){.cover-actions .subscribe{left:8px}}
 
 /* Date groups span all three album columns without affecting lazy pagination. */
-.album-date-divider{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-width:0;margin:9px 2px 3px;color:var(--blue-dark);font-size:12px;font-weight:750;line-height:1.35;text-align:left}
-.album-date-divider::after{content:"";flex:1;min-width:20px;height:1px;background:#ccdbee}
-.album-date-divider:first-child{margin-top:3px}
+.album-date-divider{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-width:0;margin:10px 0 4px;padding:7px 3px 7px 10px;border-radius:8px;background:linear-gradient(100deg,#eaf2ff 0%,#f3f6ff 34%,rgba(244,247,255,0) 78%);line-height:1.3;text-align:left}
+.album-date-divider:first-child{margin-top:2px}
+.album-date-divider .album-tag-label{flex:0 1 auto;min-width:0;overflow-wrap:anywhere;color:#163f83;font-size:clamp(15px,4vw,18px);font-weight:850;letter-spacing:-.3px}
+.album-date-divider::after{content:"";order:1;flex:1 1 32px;min-width:6px;height:1px;background:linear-gradient(90deg,#97b8eb88,#cbd6e14a,transparent)}
+.album-date-divider .album-date-label{order:2;flex:none;margin-left:auto;white-space:nowrap;color:#727983;font-size:clamp(10px,2.7vw,12px);font-weight:300;letter-spacing:.01em;text-align:right}
+@media(max-width:360px){.album-date-divider{gap:6px;padding-left:7px}.album-date-divider::after{flex-basis:10px}}
+
+
 
 /* Unified album feed: date on the left, category on the right. */
-.album-date-divider::after{order:1}
-.album-date-divider .album-date-label{flex:none;white-space:nowrap}
-.album-date-divider .album-tag-label{order:2;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--blue);font-size:11px;font-weight:800}
+
+
+
 .albums-grid .preview-tile{aspect-ratio:9/16;border:1px solid #dce7f4;border-radius:8px;display:block;background:#eef4fc;cursor:pointer}
 .albums-grid .preview-tile.preview-clear img{filter:none;transform:none}
 .albums-grid .model-profile-name{position:absolute;inset:auto 0 0;padding:16px 3px 7px;background:linear-gradient(transparent,#103b77e8);color:#fff;font-size:11px;font-weight:800;line-height:1.2;text-align:center;text-shadow:0 1px 5px #000;pointer-events:none}
@@ -959,7 +964,7 @@ function makeAlbumDateDivider(label,tag){
  const heading=document.createElement("h2");heading.className="album-date-divider";
  const date=document.createElement("span");date.className="album-date-label";date.textContent=label;
  const category=document.createElement("span");category.className="album-tag-label";category.textContent=tag;category.title=tag;
- heading.append(date,category);return heading;
+ heading.append(category,date);return heading;
 }
 function makeFeedMessage(post){
  const row=document.createElement("div");row.className="feed-message-row";
