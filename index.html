@@ -287,20 +287,26 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 #subscribe-dialog .pro-unlock-note[hidden]{display:none}
 /* Random model cover, preloaded crossfades and gentle portrait motion. */
 .model-cover-slideshow{isolation:isolate;background:radial-gradient(ellipse at 70% 20%,#3a253c,#171419 65%);overflow:hidden;border-radius:20px 20px 0 0}
-.cover-slide{position:absolute;inset:0;display:block;opacity:0;z-index:0;overflow:hidden;pointer-events:none;color:#fff;text-decoration:none;transition:opacity 1s ease-in-out}
-.cover-slide.is-active{opacity:1;z-index:1;pointer-events:auto}
-.cover-slide.is-outgoing{opacity:0;z-index:2;pointer-events:none}
+.cover-slide{position:absolute;inset:0;display:block;opacity:0;z-index:0;overflow:hidden;pointer-events:none;color:#fff;text-decoration:none;transition:opacity .38s ease-out}
+.cover-slide.is-active{opacity:1;z-index:2;pointer-events:auto}
+.cover-slide.is-outgoing{opacity:0;z-index:1;pointer-events:none;transition-delay:.32s}
 .cover-slide img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .cover-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 48%,rgba(23,20,25,.16) 65%,rgba(23,20,25,.62) 84%,#171419 100%);pointer-events:none}
-.cover-model-name{position:absolute;z-index:1;right:15px;bottom:15px;max-width:70%;color:#fff;font-size:clamp(17px,4.7vw,32px);font-weight:850;line-height:1.13;letter-spacing:-.7px;text-align:right;text-shadow:0 2px 12px #000b;overflow-wrap:anywhere;transform:translateY(9px);opacity:0;transition:transform .65s ease,opacity .7s ease}
-.cover-slide.is-active .cover-model-name,.cover-slide.is-outgoing .cover-model-name{transform:translateY(0);opacity:1}
+.cover-model-name{position:absolute;z-index:1;right:15px;bottom:15px;max-width:70%;color:#fff;font-size:clamp(17px,4.7vw,32px);font-weight:850;line-height:1.13;letter-spacing:-.7px;text-align:right;text-shadow:0 2px 12px #000b;overflow-wrap:anywhere;transform:translateY(9px);opacity:0;transition:transform .18s ease,opacity .15s ease}
+.cover-slide.is-active .cover-model-name{transform:translateY(0);opacity:1;transition:none}
+@media(prefers-reduced-motion:no-preference){
+ .cover-slide.is-active img{animation:credit-reveal .72s cubic-bezier(.2,.7,.25,1)}
+ .cover-slide.is-active::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(110deg,transparent 30%,#ffffff91,transparent 70%);animation:credit-shine .7s both;pointer-events:none}
+ .cover-slide.is-active .cover-model-name{z-index:2;transform-origin:left center;animation:cover-name-reveal .54s .23s cubic-bezier(.2,.7,.25,1) backwards}
+}
+@keyframes cover-name-reveal{from{opacity:0;filter:blur(6px);transform:translateY(10px) scale(.96)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
 .cover-status{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#cbb6cc;font-size:11px;pointer-events:none}
 .cover-status[hidden],.cover-playback[hidden]{display:none}
 .cover-actions{position:absolute;inset:0;z-index:4;pointer-events:none}
 .cover-actions .subscribe{position:absolute;left:12px;bottom:15px;min-height:32px;padding:6px 10px;font-size:11px;pointer-events:auto}
 .cover-playback{position:absolute;top:10px;right:10px;pointer-events:auto;flex:none;width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid #ffffff50;border-radius:50%;background:#15101985;backdrop-filter:blur(8px);color:#fff;font-size:16px;font-weight:800;line-height:1;cursor:pointer}
 .cover-playback:focus-visible,.cover-slide:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-@media(prefers-reduced-motion:reduce){.cover-slide,.cover-model-name{transition:none}.cover-slide.is-active img,.cover-slide.is-outgoing img{animation:none}}
+@media(prefers-reduced-motion:reduce){.cover-slide,.cover-slide.is-outgoing,.cover-model-name{transition:none}.cover-slide.is-active img,.cover-slide.is-outgoing img{animation:none}}
 .creator-details{padding:4px 12px 7px}
 .social-buttons{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin:0}
 .social-button{display:flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;padding:0;border:0;border-radius:50%;color:#fff;text-decoration:none}
