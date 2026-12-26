@@ -437,9 +437,37 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 .subscribe-bar .subscribe:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
 
 .subscribe-bar .subscribe{justify-content:center;align-items:center}
-</style></head>
+</style><link rel="stylesheet" href="/photo-credits.css?v=1"></head>
 <body><main class="app">
-<header class="site-masthead"><h1>BLUIA <span>SISTERS</span></h1></header>
+<header class="site-masthead"><h1>BLUIA <span>SISTERS</span></h1>
+<div class="credit-tools">
+<button type="button" id="credit-account" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg><span id="credit-email-label">Log in</span></button>
+<button type="button" id="credit-balance" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="#ffcf60" stroke="#ad690b" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 6 1.8 3.9 4.2.5-3 3 .7 4.3-3.7-2-3.7 2 .7-4.3-3-3 4.2-.5Z" fill="#fff5c9"/></svg><span id="credit-count" aria-live="polite">0 credits</span></button>
+</div></header>
+<dialog class="credit-panel" id="credit-panel" aria-labelledby="credit-title">
+<button type="button" class="credit-close" id="credit-close" aria-label="Close">×</button>
+<h2 id="credit-title">Log in</h2>
+<form id="credit-login" hidden>
+<label for="credit-email">Email address</label>
+<input id="credit-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>
+<button class="credit-action" id="credit-submit">Log in</button>
+</form>
+<section id="credit-details" hidden>
+<p id="credit-identity"></p>
+<p class="credit-summary" id="credit-summary"></p>
+<p id="credit-prompt" hidden></p>
+<button type="button" class="credit-action" id="credit-unlock" hidden>Unblur for 10 credits</button>
+<button type="button" class="credit-action secondary" id="credit-buy">Buy credits</button>
+<div id="credit-pack" hidden>
+<p class="credit-offer"><span>1,000 credits</span><span>$5</span></p>
+<p class="credit-note">Use the same email at checkout. Your credits may take 5 minutes to 24 hours to appear in your account.</p>
+<a class="credit-action" id="credit-checkout" target="_blank" rel="noopener noreferrer">Buy 1,000 credits for $5</a>
+</div>
+<button type="button" class="credit-action secondary" id="credit-logout" hidden>Log out</button>
+</section>
+<p id="credit-error" class="credit-error" role="alert" hidden></p>
+</dialog>
+<dialog class="photo-viewer" id="credit-viewer" aria-label="Full photo"><img id="credit-full" alt="Unlocked photo"><p id="credit-image-error" hidden>Photo unavailable</p><button class="credit-close" id="credit-viewer-close" type="button" aria-label="Close photo">×</button></dialog>
 
 <section class="creator-profile" aria-label="Bluia Sisters profile">
 <div class="creator-cover model-cover-slideshow" id="model-cover" aria-label="Featured Bluia Sisters">
@@ -516,9 +544,11 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 <dialog id="sample-video-dialog" class="sample-video-dialog" aria-label="Full-screen sample video"><button type="button" id="sample-video-close" class="sample-video-close" aria-label="Close video">×</button><video id="sample-video-player" controls playsinline preload="none"></video></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {initPhotoCredits} from "/photo-credits.js?v=1";
+import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
+const createCreditPhoto=initPhotoCredits({db,ref,onValue,runTransaction});
 const feed=document.getElementById("feed"),empty=document.getElementById("empty"),modal=document.getElementById("subscribe-dialog"),loading=document.getElementById("today-loading");
 document.getElementById("subscribe").addEventListener("click",()=>modal.showModal());
 const sampleVideoDialog=document.getElementById("sample-video-dialog"),sampleVideoPlayer=document.getElementById("sample-video-player");
@@ -975,10 +1005,7 @@ function makeUnifiedGalleryTile(post){
  if(post.text)fragment.append(makeFeedMessage(post));
  if(!post.url)return fragment;
  if(isAlbumTag(post.tag)){fragment.append(makeAlbumTile(post));return fragment;}
- const button=document.createElement("button");button.type="button";button.className="preview-tile";button.setAttribute("aria-label","Subscribe to unlock "+galleryPostTag(post)+" photo");button.setAttribute("aria-haspopup","dialog");
- const img=document.createElement("img");img.src=post.url;img.alt=galleryPostTag(post)+" photo preview";img.loading="lazy";img.decoding="async";
- const label=document.createElement("span");label.className="locked-preview-label";label.textContent="Subscribe to unlock";
- button.append(img,label);button.addEventListener("click",openProSubscription);fragment.append(button);return fragment;
+ fragment.append(createCreditPhoto(post));return fragment;
 }
 function appendGalleryPage(page,limit){
  if(gridPage!==page)return;
@@ -1159,3 +1186,4 @@ setInterval(()=>{
 
 
 </body></html>
+

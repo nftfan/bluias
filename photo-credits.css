@@ -1,0 +1,43 @@
+.site-masthead{justify-content:space-between;gap:8px;padding:8px 10px;min-height:50px;border-bottom:1px solid #e8edf5}
+.site-masthead h1{font-size:clamp(14px,4.2vw,21px);letter-spacing:.025em;flex:none}
+.credit-tools{min-width:0;display:flex;align-items:center;gap:6px}
+.credit-tools button,.credit-action,.credit-close{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
+.credit-tools button{border-radius:24px;padding:7px 10px;font-size:12px;min-height:34px;white-space:nowrap;line-height:1.2}
+.credit-tools svg{width:16px;height:16px;flex:none}
+#credit-account{min-width:0;color:#163a6a;background:#eff5ff}
+#credit-email-label{overflow:hidden;text-overflow:ellipsis;max-width:15ch}
+#credit-balance{flex:none;color:#783c09;background:#fff5dd;border:1px solid #f6dfaa}
+.credit-tools button:focus-visible,.credit-panel :focus-visible,.photo-viewer :focus-visible{outline:2px solid #2369d5;outline-offset:2px}
+@media(max-width:380px){.site-masthead{gap:4px;padding-inline:6px}.credit-tools{gap:4px}.credit-tools button{font-size:11px;padding-inline:6px;gap:3px}.credit-tools svg{width:14px;height:14px}}
+.credit-panel,.photo-viewer{padding:0;border:0;margin:auto;box-shadow:0 20px 70px #001c4830}
+.credit-panel{width:min(360px,calc(100% - 28px));background:white;color:#162f51;border-radius:20px;padding:22px 18px 18px;max-height:90dvh;overflow:auto}
+.credit-panel::backdrop{background:#09173080;backdrop-filter:blur(4px)}
+.credit-panel[open]{animation:credit-pop .2s ease-out}
+@keyframes credit-pop{from{opacity:0;transform:translateY(9px) scale(.97)}}
+.credit-panel [hidden],.photo-viewer [hidden]{display:none!important}
+.credit-panel h2{margin:0 34px 14px 0;font-size:20px;letter-spacing:-.4px;line-height:1.25;color:#132f54}
+.credit-panel p{margin:9px 0;color:#485d79;font-size:13px;overflow-wrap:anywhere}
+.credit-panel label{display:block;font-weight:650;margin-bottom:6px}
+.credit-panel input{padding:12px;width:100%;font-size:16px;background:white;color:#162f51;border:1px solid #cdd9e7;border-radius:10px}
+.credit-close{position:absolute;top:12px;right:12px;width:32px;height:32px;color:#18365d;background:#edf3fb;border-radius:50%;font-size:22px;line-height:1}
+.credit-action{min-height:42px;width:100%;border-radius:11px;background:#ca2042;color:white;margin-top:10px;padding:9px;font-size:14px}
+.credit-action.secondary{background:#edf4ff;color:#1556ad}
+.credit-panel .credit-action:disabled{opacity:.55;cursor:wait}
+.credit-panel .credit-offer{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff7e6;color:#783c09;padding:13px;border:1px solid #f5dfb1;border-radius:12px;font-size:16px;font-weight:800}
+.credit-panel .credit-error{color:#b0203c;font-size:12px}
+.credit-panel .credit-note{font-size:12px}
+.credit-panel .credit-summary{font-weight:750;color:#183d6e}
+.albums-grid .credit-photo img{position:absolute;inset:0}
+.albums-grid .credit-photo .locked-preview-label{font-size:clamp(10px,2.7vw,12px);padding:22px 2px 9px;line-height:1.3;background:linear-gradient(transparent,#07172ada)}
+.credit-photo.preview-clear .locked-preview-label{display:none}
+.credit-photo.revealing img{animation:credit-reveal .72s cubic-bezier(.2,.7,.25,1) both}
+.credit-photo.revealing::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff91,transparent 70%);animation:credit-shine .7s both;pointer-events:none}
+@keyframes credit-reveal{from{filter:blur(13px);transform:scale(1.13)}to{filter:blur(0);transform:scale(1)}}
+@keyframes credit-shine{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+.photo-viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;background:#090e18;color:white}
+.photo-viewer::backdrop{background:#090e18}
+.photo-viewer[open]{display:grid;place-items:center}
+.photo-viewer img{width:100%;height:100%;min-height:0;object-fit:contain}
+.photo-viewer .credit-close{top:calc(12px + env(safe-area-inset-top,0px));width:42px;height:42px;font-size:28px;background:#0d193bc9;color:white;border:1px solid #ffffff73}
+html:has(.photo-viewer[open]){overflow:hidden}
+@media(prefers-reduced-motion:reduce){.credit-panel[open],.credit-photo.revealing img,.credit-photo.revealing::after{animation:none}.credit-photo.revealing::after{display:none}}
