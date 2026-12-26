@@ -9,7 +9,7 @@
 main,.bar{width:min(1040px,100%);margin:auto;padding:20px}.bar,.row,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar,.row{justify-content:space-between}.bar{padding-block:14px}
 .brand{font:700 21px Georgia,serif;color:#bc2867;letter-spacing:.04em}
 section,dialog{background:white;border:1px solid #dfe5ef;border-radius:16px;padding:22px;box-shadow:0 4px 14px #18305206}
-section{margin-bottom:18px}#gate{max-width:410px;margin:9vh auto;text-align:center;padding:32px 22px}
+section{margin-bottom:18px}
 h1,h2,p{margin:0}h1,h2{font-size:21px;letter-spacing:-.6px}p,small,#identity{color:#576983}p{margin:8px 0 16px}
 button,input,select{font:inherit;border:1px solid #ced8e7;border-radius:9px;color:inherit;background:white;padding:10px 12px;min-width:0}
 button{cursor:pointer;font-weight:650;color:#214c8a}button:hover{background:#f1f6ff}button:disabled{opacity:.55;cursor:default}
@@ -24,18 +24,17 @@ td,th{padding:12px 10px;white-space:nowrap;border-bottom:1px solid #e8edf4}td bu
 #identity{max-width:50vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 @media(max-width:680px){main,.bar{padding:12px}section{padding:15px}form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}.tools{width:100%;gap:6px}#search{flex:1;max-width:none}button,select{padding:10px}h1,h2{font-size:19px}.brand{font-size:18px}#identity{font-size:12px;max-width:36vw}}
 </style></head>
-<body><header><div class="bar"><span class="brand">BLUIA ADMIN</span><div class="row"><span id="identity"></span><button hidden id="exit">Sign out</button></div></div></header>
+<body><header><div class="bar"><span class="brand">BLUIA ADMIN</span></div></header>
 <main>
-<section id="gate"><h1>Admin sign-in</h1><p>Use your Firebase project’s Google administrator account.</p><button id="login" class="primary" disabled>Sign in with Google</button><div id="authError" role="alert"></div></section>
-<div id="workspace" hidden>
+<div id="workspace">
 <section><h1>Load credits</h1>
 <form id="loadForm"><label>Customer email<input type="email" placeholder="customer@example.com" id="email" autocomplete="off" maxlength="254" required></label>
 <label>Credits to add<input id="amount" type="number" min="1" max="9007199254740991" step="1" value="1000" required></label><button class="primary" id="review">Review</button></form>
 <div id="hint"></div><div id="feedback" role="status"></div></section>
-<section><div class="row"><h2>Album requests <small id="count"></small></h2>
+<section><div class="row"><h2>Unlocked albums <small id="count"></small></h2>
 <div class="tools"><input type="search" id="search" aria-label="Search album requests" placeholder="Email or album code"><select id="filter" aria-label="Delivery status"><option value="">All</option><option>Pending</option><option>Partial</option><option>Delivered</option></select><button id="refresh">Refresh</button></div></div>
-<div id="problem" role="alert"></div><div class="scroll"><table><thead><tr><th>Requested</th><th>Email</th><th>Album code</th><th>Credits paid</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="problem" role="alert"></div><div class="scroll"><table><thead><tr><th>Unlocked</th><th>Account</th><th>Album code</th><th>Credits paid</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p id="empty">Loading requests…</p><small id="updated"></small></section></div>
 </main>
 <dialog id="confirm"><h2>Confirm credit load</h2><p id="reviewText"></p><div class="row"><button id="cancel">Cancel</button><button class="primary" id="add">Add credits</button></div></dialog>
-<script type="module" src="./admin.js?v=1"></script></body></html>
+<script type="module" src="./admin.js?v=2"></script></body></html>
