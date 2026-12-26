@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Bluia Sisters | Album Pack</title>
-<meta name="description" content="Order your Bluia Sisters album pack: 20 high-quality photos for $5.">
+<meta name="description" content="Unlock your Bluia Sisters album pack: 20 high-quality photos for 500 credits.">
 <meta name="robots" content="noindex,follow">
 <style>
 :root{color-scheme:light;--ink:#172d4d;--blue:#1c5bbe;--blue-dark:#123c79;--red:#d51c42;--pink:#e84c86;--muted:#60748c;--line:#dce7f4;--surface:#fff}
@@ -21,42 +21,73 @@ h1{font-size:clamp(23px,6.6vw,29px);line-height:1.12;letter-spacing:-.8px;margin
 .notice{color:var(--muted);font-size:11px;line-height:1.45;margin:10px 0 0;text-align:center}
 .grid-head{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:17px 2px 8px}.grid-head h2{color:var(--blue-dark);font-size:14px;margin:0;font-weight:800}.grid-head span{font-size:10px;color:var(--muted)}
 .album-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.photo-slot{position:relative;display:grid;place-items:center;aspect-ratio:9/16;border:1px solid #d6e3f4;border-radius:8px;overflow:hidden;background:#dce6f6}.photo-slot::before{content:"";position:absolute;inset:-15%;background:radial-gradient(ellipse at 32% 26%,#efd2df 0 12%,transparent 42%),radial-gradient(ellipse at 62% 65%,#8ca9d6 0 16%,transparent 47%),linear-gradient(145deg,#e1e9fa,#c7d7e9 45%,#eac9d9);filter:blur(15px);transform:scale(1.05);opacity:.85}.photo-slot.is-preview::before{display:none}.photo-slot.is-preview img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.photo-slot.is-preview img[hidden]{display:none!important}.photo-slot .preview-label{position:absolute;z-index:2;inset:auto 0 0;padding:14px 5px 6px;background:linear-gradient(transparent,#183561bb);color:#fff;font-size:10px;font-weight:800;text-align:center}.photo-slot:nth-child(3n+2)::before{background:radial-gradient(ellipse at 70% 22%,#eed9cd 0 12%,transparent 44%),radial-gradient(ellipse at 37% 70%,#94abc5 0 14%,transparent 48%),linear-gradient(155deg,#d9e7fa,#c9d4e5,#f1d2e0)}.photo-slot:nth-child(3n+3)::before{background:radial-gradient(ellipse at 35% 20%,#c0d0e9 0 17%,transparent 46%),radial-gradient(ellipse at 65% 70%,#d1aebe 0 15%,transparent 50%),linear-gradient(145deg,#ead8e6,#dbe5f6,#d6c3d6)}.lock-icon{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #ffffffdb;background:#ffffffa8;color:#496584;box-shadow:0 2px 10px #26395713}.lock-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#checkout{position:fixed;inset:0;width:min(410px,calc(100vw - 24px));max-width:100%;margin:auto;max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #d6e2f2;padding:17px;border-radius:17px;background:#fff;color:var(--ink);box-shadow:0 24px 80px #102e5a44}
-#checkout[open]{animation:arrive .24s cubic-bezier(.16,1,.3,1) both}#checkout::backdrop{background:#102e5a99;backdrop-filter:blur(5px)}@keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-.close{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:#eef4fc;color:#17365e;font-size:22px;line-height:1;cursor:pointer}
-#checkout h2{font-size:21px;line-height:1.18;color:var(--blue-dark);margin:0 32px 5px 0;letter-spacing:-.5px}
-.checkout-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:#f5f9ff;border-radius:9px;padding:10px 11px;margin:10px 0 12px;font-size:12px;color:var(--blue-dark);font-weight:750}.checkout-summary strong{font-size:19px;color:var(--red)}.checkout-summary code{font-size:13px;letter-spacing:.04em}
-.checkout-pay{width:100%;margin-top:12px;min-height:43px}
 #error{color:var(--red);font-size:12px;margin:8px 0 0}[hidden]{display:none!important}
 @media(max-width:520px){.shell{padding:9px 10px 24px}.order{padding:13px}.album-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.lock-icon{width:29px;height:29px}.actions .button{padding:9px 6px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){#checkout[open]{animation:none}}
+.album-details{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;justify-content:flex-end}
+.grid-head .code-caption{font-size:11px;font-weight:350;color:#737b88;letter-spacing:.02em}
+.grid-head #preview-count{font-size:11px}
+.grid-head #preview-count.unlocked,.order .success{color:#137343;font-weight:750}
+.order .success{margin:12px 0 0;background:#effbf4;border:1px solid #ccebd8;border-radius:9px;padding:10px 12px;font-size:13px}
+.success p{margin:3px 0 0;color:#315d48;font-weight:400;font-size:12px}
+.photo-slot.pending .lock-icon{display:none}
+.photo-slot.pending::after{content:"Preparing";position:relative;font-size:11px;color:#234669;background:#ffffffdb;border-radius:12px;padding:4px 7px}
+.site-masthead .brand{white-space:nowrap}
+.shell .site-masthead{background:transparent;padding-inline:0}
+@media(max-width:440px){.shell .site-masthead{flex-wrap:wrap}}
 </style>
+<link rel="stylesheet" href="/photo-credits.css?v=2">
 </head>
 <body>
 <main class="shell">
-<header><a class="brand" href="/">BLUIA SISTERS</a><a href="/" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Photos</a></header>
+<header class="site-masthead"><a class="brand" href="/" aria-label="Back to Photos">BLUIA SISTERS</a>
+<div class="credit-tools">
+<button type="button" id="credit-account" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg><span id="credit-email-label">Login</span></button>
+<button type="button" id="credit-signup" aria-haspopup="dialog">Sign up</button>
+<button type="button" id="credit-balance" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="#ffcf60" stroke="#ad690b" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 6 1.8 3.9 4.2.5-3 3 .7 4.3-3.7-2-3.7 2 .7-4.3-3-3 4.2-.5Z" fill="#fff5c9"/></svg><span id="credit-count" aria-live="polite">0 credits</span></button>
+</div></header>
+<dialog class="credit-panel" id="credit-panel" aria-labelledby="credit-title">
+<button type="button" class="credit-close" id="credit-close" aria-label="Close">×</button>
+<h2 id="credit-title">Log in</h2>
+<form id="credit-login" hidden>
+<label for="credit-email">Email address</label>
+<input id="credit-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>
+<button class="credit-action" id="credit-submit">Login</button>
+<button type="button" class="credit-action secondary" id="credit-switch">Sign up</button>
+</form>
+<section id="credit-details" hidden>
+<p id="credit-identity"></p>
+<p class="credit-summary" id="credit-summary"></p>
+<p id="credit-prompt" hidden></p>
+<button type="button" class="credit-action" id="credit-unlock" hidden>Unlock for 500 credits</button>
+<button type="button" class="credit-action secondary" id="credit-buy">Buy credits</button>
+<div id="credit-pack" hidden>
+<p class="credit-offer"><span>1,000 credits</span><span>$5</span></p>
+<p class="credit-note">Use the same email at checkout. Your credits may take 5 minutes to 24 hours to appear in your account.</p>
+<a class="credit-action" id="credit-checkout" target="_blank" rel="noopener noreferrer">Buy 1,000 credits for $5</a>
+</div>
+<button type="button" class="credit-action secondary" id="credit-logout" hidden>Log out</button>
+</section>
+<p id="credit-error" class="credit-error" role="alert" hidden></p>
+</dialog>
 <section class="order" aria-labelledby="album-title">
 <h1 id="album-title">Bluia Sisters Album Pack</h1>
-<p class="subtitle">20 high-quality photos · $5</p>
-<button type="button" id="buy" class="button primary full-album-buy" disabled>Buy Full Album</button>
+<p class="subtitle">20 high-quality photos · 500 credits</p>
+<button type="button" id="buy" class="button primary full-album-buy" disabled>Unlock full Album</button>
+<div class="success" id="album-success" role="status" hidden>✓ Unlocked<p>Please wait 5 minutes to 24 hours for your photos to appear.</p></div>
 <p id="error" role="status" hidden></p>
 </section>
-<div class="grid-head"><h2>20 photos</h2><span id="preview-count">20 locked</span></div>
+<div class="grid-head"><h2>20 photos</h2><div class="album-details"><span class="code-caption" id="album-code"></span><span id="preview-count">20 locked</span></div></div>
 <div class="album-grid" id="photo-grid" aria-label="Album preview and locked photo placeholders"></div>
 </main>
-<dialog id="checkout" aria-labelledby="checkout-title">
-<button type="button" class="close" id="checkout-close" aria-label="Close payment">×</button>
-<h2 id="checkout-title">Buy Full Album</h2>
-<div class="checkout-summary"><span>20 high-quality photos</span><strong>$5</strong></div>
-<p class="subtitle">After payment verification, the full album URL will be sent to your provided email address.</p>
-<a id="stripe-pay" class="button primary checkout-pay" target="_blank" rel="noopener noreferrer" href="https://buy.stripe.com/6oU14f0VqaXQelrb7xbAs0c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pay $5 securely</a>
-</dialog>
+<dialog class="photo-viewer" id="credit-viewer" aria-label="Full photo"><img id="credit-full" alt="Unlocked photo"><p id="credit-image-error" hidden>Photo unavailable</p><button class="credit-close" id="credit-viewer-close" type="button" aria-label="Close photo">×</button></dialog>
 <script>
 const params=new URLSearchParams(location.search);
 const code=(params.get("code")||"").trim().toUpperCase();
 const valid=/^[A-Z]{4}$/.test(code);
 const el=id=>document.getElementById(id);
-const dialog=el("checkout"),buy=el("buy"),stripePay=el("stripe-pay");
+const buy=el("buy");
+let albumOwned=false;
 const icon='<span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>';
 const requestedCover=params.get("cover")||"";
 function safeCoverUrl(value){
@@ -72,7 +103,7 @@ for(let i=0;i<20;i++){
  if(i===0&&coverUrl){
   const img=document.createElement("img");img.alt="Album preview — photo 1 of 20";img.referrerPolicy="no-referrer";img.decoding="async";img.hidden=true;
   const label=document.createElement("span");label.className="preview-label";label.textContent="Preview";label.hidden=true;
-  img.addEventListener("load",()=>{tile.classList.add("is-preview");tile.setAttribute("aria-label","Photo 1 — visible preview");tile.querySelector(".lock-icon").hidden=true;img.hidden=false;label.hidden=false;el("preview-count").textContent="1 preview · 19 locked";});
+  img.addEventListener("load",()=>{tile.classList.remove("pending");tile.classList.add("is-preview");tile.setAttribute("aria-label","Photo 1 — visible preview");tile.querySelector(".lock-icon").hidden=true;img.hidden=false;label.hidden=false;if(!albumOwned)el("preview-count").textContent="1 preview · 19 locked";});
   img.addEventListener("error",()=>{img.remove();label.remove();});
   tile.append(img,label);img.src=coverUrl;
  }
@@ -81,15 +112,64 @@ for(let i=0;i<20;i++){
 el("photo-grid").append(fragment);
 if(valid){
  document.title="Album "+code+" | Bluia Sisters";
- // Stripe records the selected album code in the Checkout Session for reconciliation.
- const checkoutUrl=new URL(stripePay.href);const postKey=params.get("post")||"";const reference=/^(?:vee|pro)-[A-Za-z0-9_-]{1,120}$/.test(postKey)?code+"__"+postKey:code;checkoutUrl.searchParams.set("client_reference_id",reference);stripePay.href=checkoutUrl.href;
- buy.disabled=false;
- buy.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();});
+ el("album-code").textContent="Album code: "+code;
 }else{
  const error=el("error");error.hidden=false;error.textContent="Choose an album from the Photos page to continue.";
 }
-el("checkout-close").addEventListener("click",()=>dialog.close());
-dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+const originalSlots=Array.from(el("photo-grid").children);
+const albumViewer=el("credit-viewer");
+originalSlots[0].addEventListener("click",()=>{
+ if(!coverUrl||!originalSlots[0].classList.contains("is-preview"))return;
+ el("credit-image-error").hidden=true;el("credit-full").hidden=false;el("credit-full").src=coverUrl;albumViewer.showModal();
+});
+let albumSignature="";
+function displayAlbum(owned,order){
+ const photos=owned?Object.values(order?.photos||{}).map(safeCoverUrl).filter(Boolean):[];
+ const delivered=[...new Set(photos)].slice(0,20);
+ const signature=JSON.stringify([owned,delivered]);
+ if(signature===albumSignature)return;
+ albumSignature=signature;
+ albumViewer.close();
+ el("photo-grid").replaceChildren(...originalSlots);
+
+ albumOwned=owned;
+ buy.hidden=owned;buy.disabled=!valid||owned;
+ el("album-success").hidden=!owned;
+ const status=el("preview-count");
+ status.textContent=owned?"Unlocked":document.querySelector(".photo-slot.is-preview")?"1 preview · 19 locked":"20 locked";
+ status.classList.toggle("unlocked",owned);
+ document.querySelectorAll(".photo-slot").forEach((tile,index)=>{
+  if(tile.classList.contains("is-preview"))return;
+  tile.classList.toggle("pending",owned);
+  tile.setAttribute("aria-label","Photo "+(index+1)+(owned?" — preparing":" — locked"));
+ });
+ const complete=delivered.length===20;
+ const additional=complete?delivered:delivered.filter(url=>url!==coverUrl).slice(0,19);
+ const offset=complete||!coverUrl?0:1;
+ additional.forEach((url,i)=>{
+  const tile=document.createElement("button"),img=document.createElement("img");
+  tile.type="button";tile.className="photo-slot is-preview";
+  img.alt="Album photo "+(i+offset+1);img.src=url;img.loading="lazy";img.decoding="async";
+  tile.append(img);tile.onclick=()=>{
+   el("credit-image-error").hidden=true;el("credit-full").hidden=false;
+   el("credit-full").src=url;albumViewer.showModal();
+  };
+  originalSlots[i+offset].replaceWith(tile);
+ });
+ el("album-success").querySelector("p").hidden=complete||(offset===1&&additional.length===19);
+ el("photo-grid").setAttribute("aria-label",owned?"Unlocked album photos":"Album preview and locked photos");
+}
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getDatabase,ref,onValue,runTransaction,get,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {initPhotoCredits} from "/photo-credits.js?v=2";
+const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
+const db=getDatabase(initializeApp(config));
+const post=params.get("post")||"";
+initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimestamp,album:valid?{
+ code,post:/^(vee|pro)-[A-Za-z0-9_-]{1,120}$/.test(post)?post:"",button:buy,render:displayAlbum
+}:null});
 </script>
 </body>
 </html>

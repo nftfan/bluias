@@ -41,3 +41,20 @@
 .photo-viewer .credit-close{top:calc(12px + env(safe-area-inset-top,0px));width:42px;height:42px;font-size:28px;background:#0d193bc9;color:white;border:1px solid #ffffff73}
 html:has(.photo-viewer[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.credit-panel[open],.credit-photo.revealing img,.credit-photo.revealing::after{animation:none}.credit-photo.revealing::after{display:none}}
+.credit-tools [hidden]{display:none!important}
+#credit-signup{flex:none;color:white;background:#165bc0}
+.credit-tools #credit-account{flex:none}
+.credit-tools #credit-signup[hidden]~#credit-balance{flex:none}
+.credit-tools:has(#credit-signup[hidden]) #credit-account{flex:0 1 auto}
+@media(max-width:440px){
+ .site-masthead{gap:4px;padding-inline:6px}
+ .site-masthead h1,.site-masthead .brand{font-size:clamp(12px,3.8vw,16px);letter-spacing:0}
+ .credit-tools{gap:4px}
+ .credit-tools button{font-size:11px;padding:6px;gap:3px}
+ .credit-tools svg{width:14px;height:14px}
+ .credit-tools:has(#credit-signup:not([hidden])) #credit-account svg{display:none}
+}
+@media(max-width:350px){
+ .site-masthead{flex-wrap:wrap;justify-content:center;row-gap:6px}
+ .credit-tools{justify-content:center}
+}
