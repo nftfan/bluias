@@ -384,6 +384,12 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 .site-masthead h1{font-family:"Bodoni 72",Didot,"Baskerville",Georgia,serif;font-size:clamp(23px,6.1vw,30px);font-weight:700;letter-spacing:.07em;line-height:1.04}
 @media(max-width:350px){.cover-actions .subscribe{left:8px}}
 
+/* Top is a dedicated three-column portrait gallery. */
+#preview-top .top-star{width:15px;height:15px;flex:none;color:#ed2948}
+#preview-top[aria-selected="true"] .top-star{color:#ed2948;filter:drop-shadow(0 0 1px #fff)}
+.top-grid{width:100%;gap:5px}
+.top-grid .preview-tile{aspect-ratio:3/4;border:1px solid #dce7f4;border-radius:8px;display:block;background:#eef4fc;cursor:pointer}
+
 /* Date groups span all three album columns without affecting lazy pagination. */
 .album-date-divider{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-width:0;margin:9px 2px 3px;color:var(--blue-dark);font-size:12px;font-weight:750;line-height:1.35;text-align:left}
 .album-date-divider::after{content:"";flex:1;min-width:20px;height:1px;background:#ccdbee}
@@ -396,7 +402,7 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 .albums-grid .preview-tile{aspect-ratio:9/16;border:1px solid #dce7f4;border-radius:8px;display:block;background:#eef4fc;cursor:pointer}
 .albums-grid .preview-tile.preview-clear img{filter:none;transform:none}
 .albums-grid .model-profile-name{position:absolute;inset:auto 0 0;padding:16px 3px 7px;background:linear-gradient(transparent,#103b77e8);color:#fff;font-size:11px;font-weight:800;line-height:1.2;text-align:center;text-shadow:0 1px 5px #000;pointer-events:none}
-.albums-grid .locked-preview-label{position:absolute;inset:auto 0 0;padding:16px 3px 7px;background:linear-gradient(transparent,#102e5adc);color:#fff;font-size:10px;font-weight:800;text-align:center;pointer-events:none}
+.albums-grid .locked-preview-label,.top-grid .locked-preview-label{position:absolute;inset:auto 0 0;padding:16px 3px 7px;background:linear-gradient(transparent,#102e5adc);color:#fff;font-size:10px;font-weight:800;text-align:center;pointer-events:none}
 .albums-grid .preview-tile:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
 
 /* Text posts use a full-width row with a compact, soft chat bubble. */
@@ -452,7 +458,7 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 </section>
 
 <div class="subscribe-bar"><button class="subscribe" type="button" id="subscribe"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg> Subscribe · $5/mo</button><div class="social-buttons" aria-label="Social media"><a class="social-button social-telegram" href="https://t.me/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Join Free Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.8 3.6 2.7 11c-1.3.5-1.2 1.2-.2 1.5l4.9 1.5 11.4-7.2c.5-.3 1-.1.6.3l-9.2 8.3-.4 4.7c.5 0 .7-.2 1-.5l2.4-2.3 5.1 3.8c.9.5 1.6.3 1.8-.9l3.2-15.1c.3-1.1-.4-1.8-1.5-1.5Z"/></svg></a><a class="social-button social-x" href="https://x.com/vbluia?s=11" target="_blank" rel="noopener noreferrer" aria-label="Follow on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3L10.5 12.6 1 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.5 3.9H4.7L17.8 20Z"/></svg></a><a class="social-button social-instagram" href="https://www.instagram.com/bluia_sisters/" target="_blank" rel="noopener noreferrer" aria-label="Follow bluia_sisters on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div></div>
-<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-albums">Photos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-videos">Videos</button></nav>
+<nav class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Gallery sections"><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-top"><svg class="top-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.56L12 17.52l-5.88 3.1 1.12-6.56-4.76-4.64 6.58-.96L12 2.5Z"/></svg>Top</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-models">Models</button><button type="button" class="preview-tab" role="tab" aria-selected="true" id="preview-albums">Photos</button><button type="button" class="preview-tab" role="tab" aria-selected="false" id="preview-videos">Videos</button></nav>
 <section class="feed preview-feed" id="feed" role="tabpanel" aria-label="Bluia Sisters channel posts and photo previews">
 <div class="preview-loading" id="preview-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Loading photos…</span></div>
 </section>
@@ -596,7 +602,7 @@ const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.te
 );
 const videoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&(url.startsWith(R2_PUBLIC)||/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url));
 const previewTabs=document.getElementById("preview-tabs");
-const MODELS="models",ALBUMS="albums",VIDEOS="videos";
+const TOP="top",MODELS="models",ALBUMS="albums",VIDEOS="videos";
 let veeGallery=new Map(),proGallery=new Map(),veeLoaded=false,proLoaded=false,activeGallery=ALBUMS;
 let veeToday=new Map(),proToday=new Map(),statsDay=channelDay(Date.now());
 const GRID_PAGE_SIZE=18;
@@ -609,6 +615,7 @@ function openProSubscription(){
 }
 modal.addEventListener("close",()=>{proUnlockNote.hidden=true;});
 const fixedTabs=[
+ [TOP,document.getElementById("preview-top")],
  [MODELS,document.getElementById("preview-models")],
  [ALBUMS,document.getElementById("preview-albums")],
  [VIDEOS,document.getElementById("preview-videos")]
@@ -630,6 +637,7 @@ function channelDay(value){
 }
 function isModelTag(tag){return /^models?(?: photos?)?$/i.test(normalizeTag(tag));}
 function isAlbumTag(tag){return normalizeTag(tag).toLowerCase()===ALBUMS;}
+function isTopTag(tag){return normalizeTag(tag).replace(/^#+\s*/,"").toLowerCase()===TOP;}
 // Stable, random-looking four-letter codes derived from source-qualified post IDs.
 // Allocate oldest first and resolve collisions so newer albums do not change existing codes.
 const ALBUM_CODE_SPACE=26**4;
@@ -1027,7 +1035,12 @@ function renderGallery(){
   refreshAlbumCodes(pictures);syncModelCover(models,profiles);
  }
  stopGalleryPaging();
- if(!ready){showGalleryMessage(activeGallery===ALBUMS?"Loading photos…":activeGallery===VIDEOS?"Loading videos…":"Loading models…");return;}
+ if(!ready){showGalleryMessage(activeGallery===VIDEOS?"Loading videos…":activeGallery===MODELS?"Loading models…":"Loading photos…");return;}
+ if(activeGallery===TOP){
+  const topPhotos=pictures.filter(post=>isTopTag(post.tag));
+  if(!topPhotos.length){showGalleryMessage("No Top photos yet.");return;}
+  mountPagedGallery(TOP,topPhotos,item=>makeUnifiedGalleryTile({...item,text:""}),"preview-grid top-grid");return;
+ }
  if(activeGallery===VIDEOS){
   const videos=groupAlbumFeed(currentGalleryPosts().filter(post=>post.videoUrl),true);
   if(!videos.length){showGalleryMessage("No videos yet.");return;}
