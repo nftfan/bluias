@@ -1,8 +1,8 @@
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,get,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-import {emailKey} from "/photo-credits.js?v=2";
-import {albumRows,applyLoad} from "./ledger.js?v=1";
+import {emailKey} from "/photo-credits.js?v=7";
+import {albumRows,applyLoad} from "./ledger.js?v=2";
 const db=getDatabase(initializeApp(config));
 const $=id=>document.getElementById(id);
 let requests=[],pending=null,loading=false,lastRetry=null,sequence=0;
@@ -45,7 +45,7 @@ function draw(){
   const tr=document.createElement("tr");
   const cell=(value)=>{const td=document.createElement("td");td.textContent=value;tr.append(td);return td;};
   cell(r.time?new Date(r.time).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}):"—");
-  cell(masked(r.email));const code=document.createElement("code");code.textContent=r.code;cell("").append(code);cell(r.paid);
+  cell(masked(r.email));const code=document.createElement("code");code.textContent=r.code;cell("").append(code);cell(r.count);cell(r.paid);
   const pill=document.createElement("span");pill.className="pill"+(r.status==="Delivered"?" done":"");pill.textContent=r.status==="Partial"?r.photos+" photos":r.status;cell("").append(pill);
   const copy=document.createElement("button");copy.textContent="Copy code";copy.onclick=async()=>{try{await navigator.clipboard.writeText(r.code);copy.textContent="Copied";setTimeout(()=>copy.textContent="Copy code",1400);}catch{copy.textContent="Select code to copy";}};
   cell("").append(copy);fragment.append(tr);

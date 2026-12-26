@@ -25,9 +25,14 @@ function activeAccount(raw,now){
  for(const [key,value] of Object.entries(raw.unlocked||{})){
   if(value===true&&include(raw.photoUnlockedAt?.[key]))active.unlocked[key]=true;
  }
- for(const kind of ["albums","models"]){
-  for(const [key,order] of Object.entries(raw[kind]||{})){
-   if(order&&include(order.unlockedAt))active[kind][key]=order;
+ for(const [key,order] of Object.entries(raw.models||{})){
+  if(order&&include(order.unlockedAt))active.models[key]=order;
+ }
+ for(const [code,order] of Object.entries(raw.albums||{})){
+  const current=activeAlbum(order,now);
+  if(current){
+   active.albums[code]=current;
+   include(current.firstActiveAt);
   }
  }
  return {active,next};
@@ -45,9 +50,29 @@ export function debitModel(data,name,post,when,now=Date.now()){
  if(!key||!data||(data.models?.[key]&&expiresAt(data.models[key].unlockedAt)>now)||balanceOf(data)<1000)return;
  return {...data,credits:data.credits-1000,models:{...data.models,[key]:{name,post,paidCredits:1000,unlockedAt:when}}};
 }
-export function debitAlbum(data,code,post,when,now=Date.now()){
- if(!/^[A-Z]{4}$/.test(code)||!data||(data.albums?.[code]&&expiresAt(data.albums[code].unlockedAt)>now)||balanceOf(data)<500)return;
- return {...data,credits:data.credits-500,albums:{...data.albums,[code]:{...data.albums?.[code],code,post,paidCredits:500,unlockedAt:when}}};
+const BATCH_SIZE=20;
+function albumBatches(order){
+ return order?Array.from(order.batches||[order.unlockedAt||LEGACY_START]):[];
+}
+export function activeAlbum(order,now=Date.now()){
+ const batches=albumBatches(order);
+ const live=batches.map(time=>expiresAt(time)>now);
+ const times=batches.filter((_,i)=>live[i]);
+ if(!times.length)return null;
+ // Each group of 20 private delivery slots follows its own purchase date.
+ const photos=Object.values(order.photos||{}).filter((_,i)=>live[Math.floor(i/BATCH_SIZE)]);
+ return {...order,photos,photoCount:times.length*BATCH_SIZE,firstActiveAt:Math.min(...times)};
+}
+export function debitAlbum(data,code,post,when,now=Date.now(),expectedCount=0){
+ if(!/^[A-Z]{4}$/.test(code)||balanceOf(data)<500)return;
+ const old=data.albums?.[code],batches=albumBatches(old);
+ const count=batches.filter(time=>expiresAt(time)>now).length*BATCH_SIZE;
+ // Reject stale confirmations, including a retry after another tab paid.
+ if(count!==expectedCount)return;
+ const slot=batches.findIndex(time=>expiresAt(time)<=now);
+ batches[slot<0?batches.length:slot]=when;
+ const order={...old,code,post:old?.post||post,paidCredits:(old?.paidCredits??(old?500:0))+500,unlockedAt:when,batches};
+ return {...data,credits:data.credits-500,albums:{...data.albums,[code]:order}};
 }
 export function albumTag(value){
  const tag=typeof value==="string"?value.trim().replace(/^#+\s*/,"").toUpperCase():"";
@@ -151,8 +176,10 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
  function renderPanel(){
   const signup=mode==="signup",login=mode==="login"||signup,unlock=mode==="unlock",pack=mode==="buy",accountMode=mode==="account";
   const isModel=pending?.kind==="model",isAlbum=pending?.kind==="album",cost=isModel?1000:isAlbum?500:10;
-  const credits=balanceOf(data),already=isModel?!!data?.models?.[modelTag(pending.name)]:isAlbum?!!data?.albums?.[pending.code]:pending&&owns(pending.key,pending.tag);
-  el("title").textContent=login?(signup?"Sign up with email":"Log in with email"):unlock?(isModel?"Unlock "+pending.name:isAlbum?"Unlock full Album":"Unlock photo"):pack?"Buy credits":"Your account";
+  if(isAlbum&&unlock&&pending.count===undefined)pending.count=data?.albums?.[pending.code]?.photoCount||0;
+  const quantity=pending?.count?"20 more photos":"20 photos";
+  const credits=balanceOf(data),already=isModel?!!data?.models?.[modelTag(pending.name)]:isAlbum?false:pending&&owns(pending.key,pending.tag);
+  el("title").textContent=login?(signup?"Sign up with email":"Log in with email"):unlock?(isModel?"Unlock "+pending.name:isAlbum?"Unlock "+quantity:"Unlock photo"):pack?"Buy credits":"Your account";
   form.hidden=!login;el("details").hidden=login;
   if(login){
    el("submit").textContent=signup?"Sign up":"Login";
@@ -162,10 +189,10 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   el("identity").textContent=user;
   el("summary").textContent="Your balance · "+credits.toLocaleString("en-US")+" credits";
   el("prompt").hidden=!unlock;
-  const subject=isModel?pending.name:isAlbum?"Album "+pending.code:"This photo";
-  el("prompt").textContent=already?(isModel?"Model already unlocked.":isAlbum?"Album already unlocked.":"This photo is already unlocked."):
+  const subject=isModel?pending.name:isAlbum?"Album "+pending.code+" · "+quantity:"This photo";
+  el("prompt").textContent=already?(isModel?"Model already unlocked.":"This photo is already unlocked."):
    credits<cost?subject+" costs "+cost.toLocaleString("en-US")+" credits for 60 days. You need "+(cost-credits).toLocaleString("en-US")+" more.":
-   isModel?"Unlock current and new photos of "+subject+" for 60 days for 1,000 credits.":isAlbum?subject+" costs 500 credits for 60 days, including new photos.":"Unlock this photo for 60 days for 10 credits.";
+   isModel?"Unlock current and new photos of "+subject+" for 60 days for 1,000 credits.":isAlbum?subject+" · 500 credits for 60 days.":"Unlock this photo for 60 days for 10 credits.";
   el("unlock").hidden=!unlock||(!already&&credits<cost);
   el("unlock").textContent=already?(isAlbum||isModel?"Done":"View full photo"):"Unlock for "+cost.toLocaleString("en-US")+" credits";
   el("buy").hidden=pack;el("buy").classList.toggle("secondary",unlock&&(credits>=cost||!!already));
@@ -256,7 +283,6 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   if(!pending||!account||busy)return;
   const item=pending,token=generation;
   if(item.kind==="model"&&data?.models?.[modelTag(item.name)]){panel.close();return;}
-  if(item.kind==="album"&&data?.albums?.[item.code]){panel.close();return;}
   if(!item.kind&&owns(item.key,item.tag)){panel.close();view(item);return;}
   setBusy(true);error();
   try{
@@ -264,7 +290,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
    const update=old=>{
     const time=now();
     if(item.kind==="model")return debitModel(old,item.name,item.post,serverTimestamp(),time);
-    if(isAlbum)return debitAlbum(old,item.code,item.post,serverTimestamp(),time);
+    if(isAlbum)return debitAlbum(old,item.code,item.post,serverTimestamp(),time,item.count);
     const albumOrder=old?.albums?.[albumTag(item.tag)],modelOrder=old?.models?.[modelTag(item.tag)];
     if((albumOrder&&expiresAt(albumOrder.unlockedAt)>time)||(modelOrder&&expiresAt(modelOrder.unlockedAt)>time))return;
     return debitPhoto(old,item.key,serverTimestamp(),time);
@@ -278,8 +304,8 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
     return;
    }
    if(isAlbum){
-    if(data?.albums?.[item.code])panel.close();
-    else error("Could not unlock this album. Check your balance and try again.");
+    if(result.committed)panel.close();
+    else {show("unlock",{kind:"album",code:item.code,post:item.post});error("Your balance or album changed. Review the new total before confirming.");}
     return;
    }
    if(!owns(item.key,item.tag)){error("Unable to unlock. Check your balance and try again.");return;}
