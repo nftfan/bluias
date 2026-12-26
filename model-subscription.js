@@ -9,7 +9,8 @@
   if(!action||!button||!dialog||!pay||action.dataset.ready==="true")return;
   action.dataset.ready="true";
   const label="Subscribe to "+name;
-  document.getElementById("model-subscribe-label").textContent=label;
+  document.getElementById("model-subscribe-label").textContent="Subscribe her";
+  button.setAttribute("aria-label",label);
   const description=document.getElementById("model-subscribe-description");
   if(description)description.textContent="Unlock exclusive updates from "+name+". Subscribe to her Bluia Pro for just $4.99/month.";
   document.getElementById("subscribe-title").textContent=label;
