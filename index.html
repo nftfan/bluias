@@ -285,6 +285,9 @@ body{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .gallery-load-more:focus-visible{outline:2px solid #e48cba;outline-offset:2px}
 #subscribe-dialog .pro-unlock-note{margin:0 0 12px;padding:9px 10px;border:1px solid #765469;border-radius:9px;background:#30222e;color:#ffe4ef;font-size:12px;font-weight:700;line-height:1.4}
 #subscribe-dialog .pro-unlock-note[hidden]{display:none}
+#subscribe-dialog #pro-credits-buy{margin-top:8px;background:#fff6e2;color:#784307;border:1px solid #efd49c}
+#subscribe-dialog #pro-credits-buy:hover{background:#ffedc5}
+#subscribe-dialog #pro-credits-buy svg{fill:#ffd361;stroke:#915709;stroke-width:1.55;stroke-linejoin:round}
 /* Random model cover, preloaded crossfades and gentle portrait motion. */
 .model-cover-slideshow{isolation:isolate;background:radial-gradient(ellipse at 70% 20%,#3a253c,#171419 65%);overflow:hidden;border-radius:20px 20px 0 0}
 .cover-slide{position:absolute;inset:0;display:block;opacity:0;z-index:0;overflow:hidden;pointer-events:none;color:#fff;text-decoration:none;transition:opacity .38s ease-out}
@@ -527,12 +530,14 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 <div class="pro-heading"><span class="pro-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg></span><div><h2 id="modal-heading">Bluia Pro</h2><p>Unlock the entire Pro gallery with one subscription.</p></div></div>
 <p class="pro-unlock-note" id="pro-unlock-note" hidden>Your Pro link gives you access to all photos and videos.</p>
 <ul class="pro-benefits" aria-label="Pro benefits">
+<li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>250 free credits every month</strong><small>Use them to unlock photos, albums or models.</small></div></li>
 <li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>No individual unlocks</strong><small>View every photo in full size without spending credits.</small></div></li>
 <li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>All Pro videos included</strong><small>Watch every video in full screen.</small></div></li>
 <li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Past and future posts</strong><small>Explore the archive and see new uploads throughout your membership.</small></div></li>
 </ul>
 <div class="pro-price-card"><div class="pro-price-label"><strong>Monthly Pro membership</strong><small>Recurring subscription · USD</small></div><div class="pro-price-value">$5 <small>/ month</small></div></div>
 <button type="button" class="pro-primary" id="pro-buy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Subscribe Bluia Pro</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<button type="button" class="pro-primary" id="pro-credits-buy" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 6 1.8 3.9 4.2.5-3 3 .7 4.3-3.7-2-3.7 2 .7-4.3-3-3 4.2-.5Z"/></svg><span>Buy 1,000 credits · $5 one-time</span></button>
 <p class="pro-checkout-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure payment with Stripe</p>
 <p class="pro-help">Need help? <a href="mailto:vbluia@outlook.com">Contact support</a></p>
 </div></dialog>
@@ -658,6 +663,10 @@ visitorForm.addEventListener("submit",async event=>{
 });
 
 document.getElementById("dialog-close").addEventListener("click",()=>modal.close());
+document.getElementById("pro-credits-buy").addEventListener("click",()=>{
+ modal.close();
+ document.getElementById("credit-balance").click();
+});
 modal.addEventListener("click",event=>{if(event.target===modal)modal.close();});
 const R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
 const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&(
