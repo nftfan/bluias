@@ -31,10 +31,14 @@ td,th{padding:12px 10px;white-space:nowrap;border-bottom:1px solid #e8edf4}td bu
 <form id="loadForm"><label>Customer email<input type="email" placeholder="customer@example.com" id="email" autocomplete="off" maxlength="254" required></label>
 <label>Credits to add<input id="amount" type="number" min="1" max="9007199254740991" step="1" value="1000" required></label><button class="primary" id="review">Review</button></form>
 <div id="hint"></div><div id="feedback" role="status"></div></section>
+<section><div class="row"><h2>Unlocked models <small id="modelCount"></small></h2>
+<input type="search" id="modelSearch" aria-label="Search model unlocks" placeholder="Email or model name" style="width:min(100%,245px)"></div>
+<div class="scroll"><table><thead><tr><th>Unlocked</th><th>Account</th><th>Model name</th><th>Credits paid</th></tr></thead><tbody id="modelRows"></tbody></table></div>
+<p id="modelEmpty">Loading model unlocks…</p></section>
 <section><div class="row"><h2>Unlocked albums <small id="count"></small></h2>
 <div class="tools"><input type="search" id="search" aria-label="Search album requests" placeholder="Email or album code"><select id="filter" aria-label="Delivery status"><option value="">All</option><option>Pending</option><option>Partial</option><option>Delivered</option></select><button id="refresh">Refresh</button></div></div>
 <div id="problem" role="alert"></div><div class="scroll"><table><thead><tr><th>Unlocked</th><th>Account</th><th>Album code</th><th>Credits paid</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p id="empty">Loading requests…</p><small id="updated"></small></section></div>
 </main>
 <dialog id="confirm"><h2>Confirm credit load</h2><p id="reviewText"></p><div class="row"><button id="cancel">Cancel</button><button class="primary" id="add">Add credits</button></div></dialog>
-<script type="module" src="./admin.js?v=2"></script></body></html>
+<script type="module" src="./admin.js?v=3"></script></body></html>

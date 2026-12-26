@@ -167,40 +167,57 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .chat-recent-thread .fan-bubble p{font-size:12px}
 </style>
 <link rel="stylesheet" href="/subscription-payment.css?v=20261224-2">
-<link rel="stylesheet" href="/model-subscription.css?v=20261226-5">
+<link rel="stylesheet" href="/photo-credits.css?v=2">
+<link rel="stylesheet" href="/model-subscription.css?v=20261226-6">
 </head>
 <body>
 <main class="app" data-model-name="Mira Bluia" data-model-tag="Mira" data-model-index="0" data-model-cutoff="2026-12-13T06:07:59.999Z">
+<header class="site-masthead"><a class="model-brand" href="/">BLUIA SISTERS</a>
+<div class="credit-tools">
+<button type="button" id="credit-account" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg><span id="credit-email-label">Login</span></button>
+<button type="button" id="credit-signup" aria-haspopup="dialog">Sign up</button>
+<button type="button" id="credit-balance" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="#ffcf60" stroke="#ad690b" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 6 1.8 3.9 4.2.5-3 3 .7 4.3-3.7-2-3.7 2 .7-4.3-3-3 4.2-.5Z" fill="#fff5c9"/></svg><span id="credit-count" aria-live="polite">0 credits</span></button>
+</div></header>
 <section class="creator-profile" aria-label="Mira Bluia profile">
 <div class="creator-cover"><img id="cover-img" alt="Mira Bluia cover photo" hidden><p id="cover-status" class="cover-status" role="status">Loading cover…</p><a class="back" href="/" aria-label="Back to homepage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a></div>
 <h1 class="model-profile-name">Mira Bluia</h1>
 </section>
-<div class="model-subscription-action" id="model-subscription-action" hidden><div class="model-action-row"><button type="button" class="model-subscribe-btn" id="subscribe" aria-haspopup="dialog" aria-controls="subscribe-dialog" aria-describedby="model-subscribe-description"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg><span id="model-subscribe-label">Subscribe this model</span></button><div class="social-buttons" aria-label="Social media"><a class="social-button social-telegram" href="https://t.me/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Join Free Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.8 3.6 2.7 11c-1.3.5-1.2 1.2-.2 1.5l4.9 1.5 11.4-7.2c.5-.3 1-.1.6.3l-9.2 8.3-.4 4.7c.5 0 .7-.2 1-.5l2.4-2.3 5.1 3.8c.9.5 1.6.3 1.8-.9l3.2-15.1c.3-1.1-.4-1.8-1.5-1.5Z"/></svg></a><a class="social-button social-x" href="https://x.com/vbluia?s=11" target="_blank" rel="noopener noreferrer" aria-label="Follow on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3L10.5 12.6 1 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.5 3.9H4.7L17.8 20Z"/></svg></a><a class="social-button social-instagram" href="https://www.instagram.com/bluia_sisters/" target="_blank" rel="noopener noreferrer" aria-label="Follow bluia_sisters on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div></div>
-<p class="model-subscribe-description" id="model-subscribe-description">Unlock exclusive updates from Mira Bluia. Subscribe to her Bluia Pro for just $4.99/month.</p></div>
-<section id="feed" class="feed" aria-label="Locked photo previews"><div class="preview-grid"><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 1 — subscribe"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 2 — subscribe"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 3 — subscribe"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 4 — subscribe"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 5 — subscribe"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 6 — subscribe"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button></div></section>
+<div class="model-subscription-action" id="model-subscription-action" hidden><div class="model-action-row"><button type="button" class="model-subscribe-btn" id="subscribe" aria-haspopup="dialog" aria-controls="credit-panel" aria-describedby="model-subscribe-description"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg><span id="model-subscribe-label">Unlock · 1,000 credits</span></button><div class="social-buttons" aria-label="Social media"><a class="social-button social-telegram" href="https://t.me/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Join Free Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.8 3.6 2.7 11c-1.3.5-1.2 1.2-.2 1.5l4.9 1.5 11.4-7.2c.5-.3 1-.1.6.3l-9.2 8.3-.4 4.7c.5 0 .7-.2 1-.5l2.4-2.3 5.1 3.8c.9.5 1.6.3 1.8-.9l3.2-15.1c.3-1.1-.4-1.8-1.5-1.5Z"/></svg></a><a class="social-button social-x" href="https://x.com/vbluia?s=11" target="_blank" rel="noopener noreferrer" aria-label="Follow on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3L10.5 12.6 1 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.5 3.9H4.7L17.8 20Z"/></svg></a><a class="social-button social-instagram" href="https://www.instagram.com/bluia_sisters/" target="_blank" rel="noopener noreferrer" aria-label="Follow bluia_sisters on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div></div>
+<p class="model-subscribe-description" id="model-subscribe-description">One unlock includes all current and future photos.</p></div>
+<section id="feed" class="feed" aria-label="Locked photo previews"><div class="preview-grid"><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 1 — unlock"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 2 — unlock"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 3 — unlock"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 4 — unlock"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 5 — unlock"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 6 — unlock"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button></div></section>
 <footer class="site-footer">© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
-<dialog id="subscribe-dialog" class="pro-payment-dialog" aria-labelledby="subscribe-title">
-<div class="pro-payment-content">
-<button type="button" class="pro-close" id="subscribe-close" aria-label="Close subscription">×</button>
-<div class="pro-heading"><span class="pro-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 3.8-8.8 9.5-8.8 9.5S3.2 12.4 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg></span><div><h2 id="subscribe-title">Subscribe to Mira Bluia</h2><p>Your favorite Bluia sister, every day.</p></div></div>
-<ul class="pro-benefits" aria-label="Subscription benefits">
-<li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Daily new photos</strong><small id="model-daily-detail">Get daily new photos of your Bluia sister.</small></div></li>
-<li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Full photo collection</strong><small id="model-gallery-detail">Enjoy her photos in high quality, without blurring.</small></div></li>
-<li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Subscriber-only updates</strong><small>Get access to new exclusive photos throughout your membership.</small></div></li>
-</ul>
-<div class="pro-price-card"><div class="pro-price-label"><strong>Monthly subscription</strong><small>Automatically renews monthly · USD</small></div><div class="pro-price-value">$4.99 <small>/ month</small></div></div>
-<p class="model-delivery">After payment verification, your private subscription URL will be sent to your provided email address.</p>
-<a class="pro-primary" id="model-stripe-pay" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Subscribe securely</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-<p class="pro-checkout-note">Secure payment with Stripe</p>
+<dialog class="credit-panel" id="credit-panel" aria-labelledby="credit-title">
+<button type="button" class="credit-close" id="credit-close" aria-label="Close">×</button>
+<h2 id="credit-title">Log in</h2>
+<form id="credit-login" hidden>
+<label for="credit-email">Email address</label>
+<input id="credit-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>
+<button class="credit-action" id="credit-submit">Login</button>
+<button type="button" class="credit-action secondary" id="credit-switch">Sign up</button>
+</form>
+<section id="credit-details" hidden>
+<p id="credit-identity"></p>
+<p class="credit-summary" id="credit-summary"></p>
+<p id="credit-prompt" hidden></p>
+<button type="button" class="credit-action" id="credit-unlock" hidden>Unlock for 10 credits</button>
+<button type="button" class="credit-action secondary" id="credit-buy">Buy credits</button>
+<div id="credit-pack" hidden>
+<p class="credit-offer"><span>1,000 credits</span><span>$5</span></p>
+<p class="credit-note">Use the same email at checkout. Your credits may take 5 minutes to 24 hours to appear in your account.</p>
+<a class="credit-action" id="credit-checkout" target="_blank" rel="noopener noreferrer">Buy 1,000 credits for $5</a>
+</div>
+<button type="button" class="credit-action secondary" id="credit-logout" hidden>Log out</button>
+</section>
 <a class="model-sample-link" href="/pro/aveliau/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg><span>See a Sample Bluia Pro profile</span></a>
-</div></dialog>
-<script src="/model-subscription.js?v=20261226-3"></script>
+<p id="credit-error" class="credit-error" role="alert" hidden></p>
+</dialog>
+<dialog class="photo-viewer" id="credit-viewer" aria-label="Full photo"><img id="credit-full" alt="Unlocked photo"><p id="credit-image-error" hidden>Photo unavailable</p><button class="credit-close" id="credit-viewer-close" type="button" aria-label="Close photo">×</button></dialog>
 <script type="module">
 const modelName=document.querySelector("main[data-model-name]").dataset.modelName;
-window.initModelSubscription?.(modelName);
-import("/model-profile.js?v=20261225-5").catch(()=>{
- const feed=document.getElementById("feed"),status=document.getElementById("cover-status"),dialog=document.getElementById("subscribe-dialog");
+
+import("/model-profile.js?v=20261226-6").catch(()=>{
+ const feed=document.getElementById("feed"),status=document.getElementById("cover-status");
  // Keep the six locked preview slots available if the photo feed cannot load.
  status.textContent="Cover unavailable";status.hidden=false;status.parentElement.classList.add("is-unavailable");
 });

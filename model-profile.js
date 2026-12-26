@@ -1,5 +1,6 @@
+import {initPhotoCredits} from "/photo-credits.js?v=5";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,onValue,query,limitToLast} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {getDatabase,ref,onValue,query,limitToLast,get,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 // Shared model profile logic. Set data-model-name, data-model-tag, data-model-index
 // and data-model-cutoff on the page's main element. The tag is the first name.
 const profile=document.querySelector("main[data-model-name]");
@@ -28,28 +29,58 @@ function lockIcon(){
  const lock=document.createElement("span");lock.className="lock-symbol";lock.setAttribute("aria-hidden","true");
  lock.innerHTML='<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';return lock;
 }
-function lockedTile(post,index){
- const b=document.createElement("button");b.type="button";b.className="preview-tile locked-tile older-blurred";b.setAttribute("aria-label",name+" photo slot "+(index+1)+" — subscribe");
- const lock=lockIcon();b.append(lock);
- if(post){
-  const img=document.createElement("img");img.className="model-preview-image";img.alt=name+" latest preview photo";img.loading="eager";img.decoding="async";
-  const reveal=()=>{b.classList.add("model-clear-preview");lock.hidden=true;b.setAttribute("aria-label",name+" preview photo — subscribe for more");};
-  img.addEventListener("load",reveal);
-  img.addEventListener("error",()=>{b.classList.remove("model-clear-preview");img.hidden=true;lock.hidden=false;});
-  b.append(img);img.src=post.url;
-  if(img.complete&&img.naturalWidth>0)reveal();
+const button=document.getElementById("subscribe");
+const label=document.getElementById("model-subscribe-label");
+const description=document.getElementById("model-subscribe-description");
+const viewer=document.getElementById("credit-viewer");
+let owned=false,account=null;
+function tile(post,i,clear){
+ const b=document.createElement("button");b.type="button";
+ b.className="preview-tile "+(clear?"model-open":"locked-tile older-blurred");
+ b.setAttribute("aria-haspopup","dialog");
+ if(!clear){
+  b.append(lockIcon());
+  b.setAttribute("aria-label","Unlock "+name+" photos for 1,000 credits");
+  b.onclick=()=>button.click();
+ }else{
+  const img=document.createElement("img");img.alt=name+" photo "+(i+1);
+  img.loading=i<3?"eager":"lazy";img.decoding="async";img.src=post.url;
+  b.append(img);
+  b.onclick=()=>{
+   document.getElementById("credit-image-error").hidden=true;
+   const full=document.getElementById("credit-full");full.hidden=false;full.alt=img.alt;full.src=post.url;
+   viewer.showModal();
+  };
  }
  return b;
 }
 function render(){
- const first=posts[0]||null;
- const signature=JSON.stringify(first?[first.key,first.url]:[]);
+ const visible=owned?posts:posts.filter((p,i)=>i===0||account?.unlocked?.[p.key]===true);
+ const signature=JSON.stringify([owned,loaded,visible.map(p=>[p.key,p.url])]);
  if(signature===lastRender)return;
  lastRender=signature;feed.replaceChildren();
+ feed.setAttribute("aria-label",name+(owned?" photos":" photo previews"));
+ if(owned&&!visible.length){
+  const message=document.createElement("p");message.className="model-empty";
+  message.textContent=!loaded?"Loading photos…":failed.vee||failed.pro?"Could not load all photos. Refresh to try again.":"New photos of "+name+" will appear here.";
+  feed.append(message);return;
+ }
  const grid=document.createElement("div");grid.className="preview-grid";
- for(let i=0;i<6;i++)grid.append(lockedTile(i===0?first:null,i));
+ visible.forEach((post,i)=>grid.append(tile(post,i,true)));
+ if(!owned)for(let i=visible.length;i<6;i++)grid.append(tile(null,i,false));
  feed.append(grid);
 }
+initPhotoCredits({db,ref,onValue,get,runTransaction,serverTimestamp,model:{
+ name,post:modelKey||tag+"-bluia",button,
+ render(unlocked,current){
+  if(owned&&!unlocked)viewer.close();
+  owned=unlocked;account=current;button.disabled=owned;
+  label.textContent=owned?"✓ Unlocked":"Unlock · 1,000 credits";
+  description.textContent=owned?"You’ve unlocked all current and future photos of "+name+".":"Unlock all current and future photos of "+name+" with one payment of 1,000 credits.";
+  document.getElementById("model-subscription-action").hidden=false;
+  render();
+ }
+}});
 function refresh(){
  loaded=sources.vee!==null&&sources.pro!==null;const all=[...(sources.vee||[]),...(sources.pro||[])];
  // Wait for both sources before assigning the oldest portrait to avoid showing the wrong model.
@@ -64,7 +95,7 @@ function refresh(){
 }
 cover.addEventListener("load",()=>{coverStatus.hidden=true;coverFrame.classList.remove("is-unavailable");});
 cover.addEventListener("error",()=>{cover.hidden=true;coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");});
-function receive(kind,snapshot){failed[kind]=false;const items=[];snapshot.forEach(child=>{const val=child.val();if(!val||typeof val!=="object")return;
+function receive(kind,snapshot){failed[kind]=false;const items=[];snapshot.forEach(child=>{const val=child.val();if(!val||typeof val!=="object"||val.videoUrl)return;
  const postTag=normalizeTag(val.photoTag);if(!isModelTag(postTag)&&!ownPhotoTag(postTag))return;
  const url=val.photoUrl||val.imageUrl;if(!photoIsValid(url))return;
  items.push({key:kind+"-"+child.key,url,tag:postTag,time:typeof val.createdAt==="number"?val.createdAt:0,text:typeof val.text==="string"?val.text.trim():""});

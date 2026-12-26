@@ -17,6 +17,24 @@ function masked(email){
  const [name,domain]=email.split("@");
  return name.slice(0,2)+"…@"+(domain||"").slice(0,2)+"…";
 }
+let modelOrders=[];
+function drawModels(){
+ const q=$("modelSearch").value.trim().toLowerCase();
+ const shown=modelOrders.filter(row=>(row.name+" "+row.email).toLowerCase().includes(q));
+ $("modelCount").textContent=shown.length;
+ $("modelEmpty").hidden=shown.length>0;
+ $("modelEmpty").textContent=modelOrders.length?"No matching model unlocks.":"No models unlocked yet.";
+ const fragment=document.createDocumentFragment();
+ for(const row of shown){
+  const tr=document.createElement("tr");
+  for(const value of [row.time?new Date(row.time).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}):"—",masked(row.email),row.name,fmt(row.paid)]){
+   const td=document.createElement("td");td.textContent=value;tr.append(td);
+  }
+  fragment.append(tr);
+ }
+ $("modelRows").replaceChildren(fragment);
+}
+$("modelSearch").oninput=drawModels;
 function draw(){
  const q=$("search").value.trim().toLowerCase(),filter=$("filter").value;
  const shown=requests.filter(r=>(!filter||r.status===filter)&&(r.email+" "+r.code).toLowerCase().includes(q));
@@ -41,12 +59,21 @@ async function refresh(){
  try{
   const snapshot=await get(ref(db,"bluiaCredits"));
   if(seq!==sequence)return;
-  requests=albumRows(snapshot.val());draw();
+  const accounts=snapshot.val()||{};
+  modelOrders=[];
+  for(const account of Object.values(accounts)){
+   if(typeof account?.email!=="string")continue;
+   for(const order of Object.values(account.models||{})){
+    if(typeof order?.name==="string")modelOrders.push({email:account.email,name:order.name,time:Number(order.unlockedAt)||0,paid:Number(order.paidCredits)||1000});
+   }
+  }
+  modelOrders.sort((a,b)=>b.time-a.time);drawModels();
+  requests=albumRows(accounts);draw();
   $("updated").textContent="Updated "+new Date().toLocaleTimeString()+" · Refreshes every minute";
   $("problem").textContent="";
  }catch(e){
-  $("problem").textContent="Could not read album requests. "+failure(e);
-  $("empty").hidden=true;
+  $("problem").textContent="Could not read unlocks. "+failure(e);
+  $("empty").hidden=true;$("modelEmpty").hidden=true;
  }finally{$("refresh").disabled=false;}
 }
 $("refresh").onclick=refresh;$("search").oninput=draw;$("filter").onchange=draw;
