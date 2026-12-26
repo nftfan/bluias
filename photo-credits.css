@@ -58,3 +58,18 @@ html:has(.photo-viewer[open]){overflow:hidden}
  .site-masthead{flex-wrap:wrap;justify-content:center;row-gap:6px}
  .credit-tools{justify-content:center}
 }
+
+.credit-tools .support-trigger{flex:none;background:#eef4ff;color:#1857a9}
+.credit-tools .support-trigger svg{width:18px;height:18px}
+.support-address{display:block;color:#1556ad;font-size:16px;font-weight:650;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.support-actions{display:flex;gap:8px;margin-top:8px}
+.support-actions .credit-action{flex:1;box-sizing:border-box}
+@media(max-width:540px){
+ .credit-tools .support-trigger{width:34px;padding:0}
+ .support-trigger span{display:none}
+}
+@media(max-width:460px){
+ .site-masthead{flex-wrap:wrap;row-gap:6px}
+ .site-masthead .model-brand{font-size:14px}
+ .credit-tools{max-width:100%;margin-inline:auto}
+}
