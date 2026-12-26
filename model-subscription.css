@@ -28,7 +28,7 @@
 /* A normal-flow name row sits below the cover, aligned with the subscription button. */
 .model-profile-name{margin:0;padding:7px 10px 0;color:#17365e;font-size:clamp(22px,6vw,30px);line-height:1.2;font-weight:850;letter-spacing:-.6px;text-align:left;overflow-wrap:anywhere}
 .model-subscription-action{padding:8px 10px 10px}
-.model-subscribe-description{margin:7px 3px 8px;color:#526781;font-size:12px;line-height:1.45;text-align:center;font-weight:500;overflow-wrap:anywhere}
+.model-subscribe-description{margin:7px 0 8px;padding:10px 12px;border:1px solid #d5d9df;border-radius:8px;background:#f8f9fa;color:#4f5968;font-size:12px;line-height:1.45;text-align:center;font-weight:500;overflow-wrap:anywhere}
 @media(min-width:480px){.model-profile-name{padding:9px 14px 0}.model-subscription-action{padding:9px 14px 12px}}
 
 /* Only the most recent matching model photo is a clear preview. */
