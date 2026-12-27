@@ -584,7 +584,7 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 <dialog id="sample-video-dialog" class="sample-video-dialog" aria-label="Full-screen sample video"><button type="button" id="sample-video-close" class="sample-video-close" aria-label="Close video">×</button><video id="sample-video-player" controls playsinline preload="none"></video></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {initPhotoCredits,unlockedPhotos,albumTag,albumPhotoUrl,modelTag} from "/photo-credits.js?v=8";
+import {initPhotoCredits,unlockedPhotos,albumTag,albumPhotoUrl,modelTag} from "/photo-credits.js?v=9";
 import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serverTimestamp,runTransaction,get} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
@@ -800,9 +800,9 @@ function albumCode(post){
 }
 function makeAlbumTile(post){
  const code=albumCode(post),link=document.createElement("a");
- link.className="album-tile";link.href="/albumcode/?"+new URLSearchParams({code,cover:post.url,post:post.key}).toString();link.setAttribute("aria-label","Open album "+code+" — 20 Photos");
+ link.className="album-tile";link.href="/albumcode/?"+new URLSearchParams({code,cover:post.url,post:post.key}).toString();link.setAttribute("aria-label","Open album "+code+" — 10 Photos");
  const img=document.createElement("img");img.src=post.url;img.alt="Album cover";img.loading="lazy";img.decoding="async";
- const label=document.createElement("span");label.className="album-photo-count";label.textContent="20 Photos";
+ const label=document.createElement("span");label.className="album-photo-count";label.textContent="10 Photos";
  link.append(img,label);return link;
 }
 function currentGalleryPosts(){

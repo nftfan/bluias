@@ -1,4 +1,4 @@
-import {purchasedAlbum} from "/photo-credits.js?v=8";
+import {purchasedAlbum} from "/photo-credits.js?v=9";
 export function applyLoad(old,email,amount,id,stamp){
  if(!Number.isSafeInteger(amount)||amount<=0)throw Error("Enter a positive whole number.");
  if(old!==null&&(old.email!==email||!Number.isSafeInteger(old.credits)||old.credits<0))throw Error("Check this account’s email and credit balance in Firebase.");

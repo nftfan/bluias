@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Bluia Sisters | Album Pack</title>
-<meta name="description" content="Unlock your Bluia Sisters album pack: 20 photos for 500 credits.">
+<meta name="description" content="Unlock your Bluia Sisters album pack: 10 photos for 500 credits.">
 <meta name="robots" content="noindex,follow">
 <style>
 :root{color-scheme:light;--ink:#172d4d;--blue:#1c5bbe;--blue-dark:#123c79;--red:#d51c42;--pink:#e84c86;--muted:#60748c;--line:#dce7f4;--surface:#fff}
@@ -75,18 +75,19 @@ button.photo-slot{width:100%;padding:0;cursor:zoom-in}button.photo-slot:focus-vi
 <section class="order" aria-labelledby="album-title">
 <h1 id="album-title">Bluia Sisters Album Pack</h1>
 <p class="subtitle" id="album-note">Posted photos are free to view here.</p>
-<button type="button" id="buy" class="button primary full-album-buy" disabled>Unlock 20 photos · 500 credits</button>
+<button type="button" id="buy" class="button primary full-album-buy" disabled>Unlock 10 photos · 500 credits</button>
+<p class="subtitle">Want to see more photos in this album? <strong>Unlock 10 more photos.</strong></p>
 <div class="success" id="album-success" role="status"><strong id="unlocked-total">0 photos unlocked</strong><p hidden>Please wait 5 minutes to 24 hours for your photos to appear.</p></div>
 <p id="error" role="status" hidden></p>
 </section>
-<div class="grid-head"><h2 id="album-size">20 photos</h2><div class="album-details"><span class="code-caption" id="album-code"></span><span id="preview-count">Locked</span></div></div>
+<div class="grid-head"><h2 id="album-size">10 photos</h2><div class="album-details"><span class="code-caption" id="album-code"></span><span id="preview-count">Locked</span></div></div>
 <div class="album-grid" id="photo-grid" aria-label="Album preview and locked photo placeholders"></div>
 </main>
 <dialog class="photo-viewer" id="credit-viewer" aria-label="Full photo"><img id="credit-full" alt="Unlocked photo"><p id="credit-image-error" hidden>Photo unavailable</p><button class="credit-close" id="credit-viewer-close" type="button" aria-label="Close photo">×</button></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,runTransaction,get,serverTimestamp,query,limitToLast} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-import {initPhotoCredits,albumTag,albumPhotoUrl} from "/photo-credits.js?v=8";
+import {initPhotoCredits,albumTag,albumPhotoUrl} from "/photo-credits.js?v=9";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const icon='<span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>';
 const db=getDatabase(initializeApp(config));
@@ -112,9 +113,9 @@ function render(){
  if(signature===next)return;
  signature=next;
  if(viewer.open&&!urls.includes(el("credit-full").src))viewer.close();
- const size=Math.max(20,count,urls.length);
+ const size=Math.max(10,count,urls.length);
  buy.disabled=!valid;
- buy.textContent=(owned?"Unlock 20 more photos":"Unlock 20 photos")+" · 500 credits";
+ buy.textContent=(owned?"Unlock 10 more photos":"Unlock 10 photos")+" · 500 credits";
  el("unlocked-total").textContent=count+" photos unlocked";
  el("album-note").hidden=owned;
  el("album-success").querySelector("p").hidden=!owned||urls.length>=count;

@@ -19,7 +19,11 @@ export function debitModel(data,name,post,when){
  if(!key||!data||data.models?.[key]||balanceOf(data)<1000)return;
  return {...data,credits:data.credits-1000,models:{...data.models,[key]:{name,post,paidCredits:1000,unlockedAt:when}}};
 }
-const BATCH_SIZE=20;
+const BATCH_SIZE=10;
+function albumTotal(batches){
+ // Timestamp-only entries were sold in sets of 20.
+ return batches.reduce((sum,batch)=>sum+(batch?.photoCount??20),0);
+}
 function albumBatches(order){
  if(!order)return [];
  // Purchases made before repeat unlocks were introduced represent one set.
@@ -28,16 +32,16 @@ function albumBatches(order){
 }
 export function purchasedAlbum(order){
  if(!order)return null;
- const photoCount=albumBatches(order).length*BATCH_SIZE;
+ const photoCount=albumTotal(albumBatches(order));
  return {...order,photoCount,photos:Object.values(order.photos||{}).slice(0,photoCount)};
 }
 export function debitAlbum(data,code,post,when,expectedCount=0){
  if(!/^[A-Z]{4}$/.test(code)||balanceOf(data)<500)return;
  const old=data.albums?.[code],batches=albumBatches(old);
- const count=batches.length*BATCH_SIZE;
+ const count=albumTotal(batches);
  // Reject stale confirmations, including a retry after another tab paid.
  if(count!==expectedCount)return;
- batches.push(when);
+ batches.push({unlockedAt:when,photoCount:BATCH_SIZE});
  const order={...old,code,post:old?.post||post,paidCredits:(old?.paidCredits??(old?500:0))+500,unlockedAt:when,batches};
  return {...data,credits:data.credits-500,albums:{...data.albums,[code]:order}};
 }
@@ -130,7 +134,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   const signup=mode==="signup",login=mode==="login"||signup,unlock=mode==="unlock",pack=mode==="buy",accountMode=mode==="account";
   const isModel=pending?.kind==="model",isAlbum=pending?.kind==="album",cost=isModel?1000:isAlbum?500:10;
   if(isAlbum&&unlock&&pending.count===undefined)pending.count=data?.albums?.[pending.code]?.photoCount||0;
-  const quantity=pending?.count?"20 more photos":"20 photos";
+  const quantity=pending?.count?"10 more photos":"10 photos";
   const credits=balanceOf(data),already=isModel?!!data?.models?.[modelTag(pending.name)]:isAlbum?false:pending&&owns(pending.key,pending.tag);
   el("title").textContent=login?(signup?"Sign up with email":"Log in with email"):unlock?(isModel?"Unlock "+pending.name:isAlbum?"Unlock "+quantity:"Unlock photo"):pack?"Buy credits":"Your account";
   form.hidden=!login;el("details").hidden=login;

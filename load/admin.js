@@ -1,8 +1,8 @@
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,get,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-import {emailKey} from "/photo-credits.js?v=8";
-import {albumRows,applyLoad} from "./ledger.js?v=3";
+import {emailKey} from "/photo-credits.js?v=9";
+import {albumRows,applyLoad} from "./ledger.js?v=4";
 const db=getDatabase(initializeApp(config));
 const $=id=>document.getElementById(id);
 let requests=[],pending=null,loading=false,lastRetry=null,sequence=0;
