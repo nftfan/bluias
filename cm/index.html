@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Account emails · Bluia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fc;color:#122844;font:14px system-ui,sans-serif}
+main{width:min(760px,94%);margin:32px auto}header,.tools,.heading{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header{margin-bottom:28px;color:#596e87;font-size:12px}b{color:#b82165;font:700 19px Georgia,serif}
+section{background:white;border:1px solid #e1e7f2;border-radius:18px;overflow:hidden;box-shadow:0 10px 36px #19345608}
+h1{font-size:clamp(20px,5vw,26px);letter-spacing:-.7px;margin:0}#count{background:#e8f0ff;color:#1855ba;font-size:14px;vertical-align:middle;border-radius:20px;padding:3px 9px}
+.heading{padding:20px 16px 14px}.tools{padding:0 16px 16px}
+input,button{font:inherit;border:1px solid #dfe6f2;border-radius:10px;padding:10px 12px}
+input{width:100%;min-width:0;font-size:16px;background:#f8faff;color:inherit}
+button{color:#1957b7;cursor:pointer;background:white;font-size:13px;font-weight:650;white-space:nowrap;min-height:36px}
+button:hover{background:#edf4ff}button:disabled{opacity:.55;cursor:default}
+#all{background:#1857bd;color:#fff;border-color:#1857bd}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:11px 16px;border-top:1px solid #edf0f7;overflow-wrap:anywhere}
+th{background:#f8faff;font-size:12px;color:#546781}td:first-child{user-select:all;-webkit-user-select:all}
+td:last-child,th:last-child{width:112px;text-align:right}td button{padding:7px 12px;background:#f3f7ff;border-color:transparent}
+#status{color:#526884;text-align:center;min-height:22px}#status.bad{color:#ae2646}#empty{text-align:center;padding:20px;color:#596e87}
+@media(max-width:450px){main{margin:18px auto}header{margin-bottom:16px}th,td{padding:9px 10px}td:last-child,th:last-child{width:90px}.heading,.tools{padding-inline:10px}}
+</style></head>
+<body><main><header><b>BLUIA SISTERS</b>Account directory</header>
+<section id="directory" hidden>
+<div class="heading"><h1>Account emails <span id="count">0</span></h1><button id="refresh">Refresh</button></div>
+<div class="tools"><input type="search" aria-label="Search emails" placeholder="Search emails" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="all" disabled>Copy all</button></div>
+<table><thead><tr><th>Email address</th><th>Action</th></tr></thead><tbody></tbody></table>
+<p id="empty" hidden></p></section>
+<p id="status" role="status">Opening directory…</p></main>
+<script type="module">
+const $=s=>document.querySelector(s),status=$("#status"),search=$("input"),all=$("#all"),refresh=$("#refresh");
+let emails=[],visible=[];
+function message(text,bad=false){status.textContent=text;status.classList.toggle("bad",bad)}
+function addresses(data){
+ const unique=new Set();
+ for(const key of Object.keys(data||{})){
+  try{
+   const email=decodeURIComponent(key).trim().toLowerCase();
+   if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))unique.add(email);
+  }catch{}
+ }
+ return [...unique].sort((a,b)=>a.localeCompare(b));
+}
+async function copy(text,button){
+ try{
+  await navigator.clipboard.writeText(text);
+  message(button===all?"Email list copied.":"Email copied.");
+  if(button!==all){button.textContent="Copied";setTimeout(()=>button.textContent="Copy",1500)}
+ }catch{message("Couldn’t copy automatically. Select an email to copy it manually.",true)}
+}
+function render(){
+ const query=search.value.trim().toLowerCase();
+ visible=emails.filter(email=>email.includes(query));
+ $("#count").textContent=query?visible.length+" / "+emails.length:emails.length;
+ all.disabled=!visible.length;all.textContent=query?"Copy results":"Copy all";
+ const frag=document.createDocumentFragment();
+ for(const email of visible){
+  const row=document.createElement("tr"),button=document.createElement("button");
+  row.insertCell().textContent=email;
+  button.textContent="Copy";button.setAttribute("aria-label","Copy "+email);
+  button.onclick=()=>copy(email,button);row.insertCell().append(button);frag.append(row);
+ }
+ $("tbody").replaceChildren(frag);
+ $("#empty").hidden=!!visible.length;$("#empty").textContent=query?"No matching emails.":"No accounts found.";
+}
+async function load(){
+ refresh.disabled=true;message("Loading emails…");
+ try{
+  // Account keys are emailKey(email). Only read keys, never balances or purchases.
+  const response=await fetch("https://jacobflyer-8c49c-default-rtdb.firebaseio.com/bluiaCredits.json?shallow=true",{cache:"no-store"});
+  if(!response.ok)throw Error();
+  emails=addresses(await response.json());render();message("");
+ }catch{message("Couldn’t refresh emails. Check Firebase access and try again.",true)}
+ finally{refresh.disabled=false}
+}
+async function open(){
+ let key=location.hash.slice(1);
+ if(key)history.replaceState(null,"",location.pathname);
+ try{key=key||sessionStorage.getItem("bluia-cm")||sessionStorage.getItem("bluia-em-preview")||""}catch{}
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(key))),b=>b.toString(16).padStart(2,"0")).join("");
+ if(!["a4e584b14c17956c18b212757a4be13d31cb39feee8caf4555e4585451df1ea7","a99f6cd33605633353c3f38fa984058b4bd61f74c500c6d054e1ddbe8af9cc79"].includes(hash)){
+  message("Open your private directory link to see account emails.");return;
+ }
+ try{sessionStorage.setItem("bluia-cm",key)}catch{}
+ $("#directory").hidden=false;
+ refresh.onclick=load;search.oninput=render;all.onclick=()=>copy(visible.join("\n"),all);
+ await load();
+}
+open();
+</script></body></html>
