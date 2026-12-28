@@ -68,7 +68,7 @@ async function refresh(){
     const email=a.email.trim().toLowerCase();
     if(email)byEmail.set(email,{email,credits:a.credits??0});
    }
-   directory=[...byEmail.values()].sort((a,b)=>a.email.localeCompare(b.email));drawDirectory();
+   $("copyStatus").textContent="";directory=[...byEmail.values()].sort((a,b)=>a.email.localeCompare(b.email));drawDirectory();
   }
   modelOrders=[];
   for(const account of Object.values(accounts)){
@@ -82,6 +82,7 @@ async function refresh(){
   $("updated").textContent="Updated "+new Date().toLocaleTimeString()+" · Refreshes every minute";
   $("problem").textContent="";
  }catch(e){
+  if(expanded)$("copyStatus").textContent="Could not load accounts. "+failure(e);
   $("problem").textContent="Could not read unlocks. "+failure(e);
   $("empty").hidden=true;$("modelEmpty").hidden=true;
  }finally{$("refresh").disabled=false;}
@@ -120,17 +121,25 @@ $("add").onclick=async()=>{
  finally{pending=null;loading=false;$("confirm").close();$("add").disabled=$("cancel").disabled=false;}
 };
 let expanded=false,directory=[],matches=[],batch=null;
-async function openLoader(){
- let key=location.hash.slice(1);
- if(key)history.replaceState(null,"",location.pathname);
+async function openLoader(input=""){
+ let key=input.trim().split("#").pop()||location.hash.slice(1);
+ if(location.hash)history.replaceState(null,"",location.pathname);
  try{key=key||sessionStorage.getItem("bluia-cm")||sessionStorage.getItem("bluia-em-preview")||""}catch{}
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(key))),b=>b.toString(16).padStart(2,"0")).join("");
  if(!["a4e584b14c17956c18b212757a4be13d31cb39feee8caf4555e4585451df1ea7","a99f6cd33605633353c3f38fa984058b4bd61f74c500c6d054e1ddbe8af9cc79"].includes(hash)){
-return;}
+if(input)$("accessStatus").textContent="Link not recognized. Paste the complete private link.";return;}
  try{sessionStorage.setItem("bluia-cm",key)}catch{}
  expanded=true;
- $("directory").hidden=$("mode").hidden=false;
+ $("directory").hidden=false;
+ $("access").hidden=true;
+ $("link").value="";
+ $("copyStatus").textContent="Loading accounts…";
 }
+$("accessForm").onsubmit=async event=>{
+ event.preventDefault();
+ await openLoader($("link").value);
+ if(expanded){await refresh();bulkMessage("");}
+};
 function setMode(bulk){
  $("singlePanel").hidden=bulk;$("bulkPanel").hidden=!bulk;
  $("single").setAttribute("aria-pressed",String(!bulk));$("bulk").setAttribute("aria-pressed",String(bulk));
@@ -176,12 +185,13 @@ function reviewBatch(){
  $("bulkSummary").textContent=fmt(emails.length)+" unique emails × "+fmt(amount)+" credits each\nTotal · "+fmt(emails.length*amount)+" credits\n"+duplicates+" duplicates skipped. Missing accounts will be created.";
  const frag=document.createDocumentFragment();
  for(const email of emails){
-  const li=document.createElement("li");li.textContent=email+(known.has(email)?"":" · New account");frag.append(li);
+  const li=document.createElement("li");li.textContent=email+(!expanded||known.has(email)?"":" · New account");frag.append(li);
  }
+ $("bulkAdd").textContent=expanded?"Add credits":"Open directory";
  $("bulkList").replaceChildren(frag);$("bulkConfirm").showModal();
 }
 $("bulkForm").onsubmit=e=>{
- e.preventDefault();if(!expanded||loading)return;
+ e.preventDefault();if(loading)return;
  try{
   const parsed=parseList($("emails").value,$("each").valueAsNumber);
   if(!batch?.retry)batch={...parsed,id:crypto.randomUUID()};
@@ -200,7 +210,12 @@ function lockBatch(value){
  for(const id of ["each","emails","bulkReview","bulkAdd","single","bulk","retry"])$(id).disabled=value;
 }
 $("bulkAdd").onclick=async()=>{
- if(!expanded||loading||!batch)return;
+ if(loading||!batch)return;
+ if(!expanded){
+  $("bulkConfirm").close();
+  bulkMessage("Open the directory below to confirm this load. Your list is saved on this page.",true);
+  $("link").focus();return;
+ }
  const {emails,amount,id}=batch;
  loading=true;lockBatch(true);$("finish").hidden=true;$("bulkConfirm").close();
  let done=0,index=0;const failures=[];

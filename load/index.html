@@ -40,22 +40,27 @@ textarea{font:400 16px/1.45 system-ui;resize:vertical;padding:10px;border:1px so
 #mode{display:flex;padding:3px;background:#eff4fc;border-radius:12px}
 #mode button{background:transparent;border:none;padding:7px 14px;font-size:13px}
 #mode button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #0f32691a}
+#accessForm{grid-template-columns:1fr auto}#mode button[aria-pressed=true]{color:white;background:#1859c0}#accessStatus{color:#b41c3a}
 </style></head>
 <body><header><div class="bar"><span class="brand">BLUIA ADMIN</span></div></header>
 <main>
 <div id="workspace">
 <section><div class="row"><h1>Load credits</h1>
-<div id="mode" hidden><button id="single" aria-pressed="true">Single email</button><button id="bulk" aria-pressed="false">Bulk load</button></div></div>
-<div id="singlePanel">
+<div id="mode"><button id="single" aria-pressed="false">Single email</button><button id="bulk" aria-pressed="true">Bulk load</button></div></div>
+<div id="singlePanel" hidden>
 <form id="loadForm"><label>Customer email<input type="email" placeholder="customer@example.com" id="email" autocomplete="off" maxlength="254" required></label>
 <label>Credits to add<input id="amount" type="number" min="1" max="9007199254740991" step="1" value="1000" required></label><button class="primary" id="review">Review</button></form>
 <div id="hint"></div><div id="feedback" role="status"></div></div>
-<div id="bulkPanel" hidden>
+<div id="bulkPanel">
 <form id="bulkForm">
 <label>Customer emails<textarea id="emails" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste addresses separated by new lines, spaces, commas or semicolons" required></textarea></label>
 <label>Credits per email<input id="each" type="number" step="1" min="1" required placeholder="Amount"></label><button class="primary" id="bulkReview">Review list</button></form>
 <div id="bulkStatus" role="status"></div><button id="retry" hidden>Retry unconfirmed emails</button> <button id="finish" hidden>Clear retry list</button>
 </div></section>
+<section id="access"><h2>All account emails</h2>
+<p>Open your private loader link or paste it here to see full emails and confirm bulk loads.</p>
+<form id="accessForm"><label>Private link<input type="password" id="link" autocomplete="off" placeholder="Paste your private link" required></label><button class="primary">Open directory</button></form>
+<div id="accessStatus" role="status"></div></section>
 <section id="directory" hidden><div class="row"><h2>All account emails <small id="accountCount"></small></h2>
 <div class="tools"><input type="search" id="accountSearch" placeholder="Search emails" aria-label="Search all account emails"><button id="copyAll">Copy all</button></div></div>
 <div id="copyStatus" role="status"></div>
@@ -71,4 +76,4 @@ textarea{font:400 16px/1.45 system-ui;resize:vertical;padding:10px;border:1px so
 <p id="empty">Loading requests…</p><small id="updated"></small></section></div>
 </main>
 <dialog id="confirm"><h2>Confirm credit load</h2><p id="reviewText"></p><div class="row"><button id="cancel">Cancel</button><button class="primary" id="add">Add credits</button></div></dialog>
-<script type="module" src="./admin.js?v=7"></script></body></html>
+<script type="module" src="./admin.js?v=8"></script></body></html>
