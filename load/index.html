@@ -23,14 +23,44 @@ td,th{padding:12px 10px;white-space:nowrap;border-bottom:1px solid #e8edf4}td bu
 #empty{text-align:center;padding:18px}dialog{width:min(390px,94%);color:inherit}dialog::backdrop{background:#0b1c3e70}#reviewText{overflow-wrap:anywhere;white-space:pre-line}
 #identity{max-width:50vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 @media(max-width:680px){main,.bar{padding:12px}section{padding:15px}form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}.tools{width:100%;gap:6px}#search{flex:1;max-width:none}button,select{padding:10px}h1,h2{font-size:19px}.brand{font-size:18px}#identity{font-size:12px;max-width:36vw}}
+textarea{font:400 16px/1.45 system-ui;resize:vertical;padding:10px;border:1px solid #ced8e7;border-radius:9px;color:inherit;width:100%}
+#bulkForm label:first-child{grid-column:1/-1}
+#bulkForm{grid-template-columns:1fr auto}
+#bulkForm button{height:46px}
+#bulkStatus,#bulkSummary{white-space:pre-line;overflow-wrap:anywhere;margin-top:10px}
+#bulkStatus{color:#137244}#bulkStatus.bad{color:#b41c3a}
+#bulkList,.directory{max-height:34vh;overflow:auto}
+#bulkList{font-size:13px;overflow-wrap:anywhere;padding-left:28px}
+#bulkConfirm{max-height:90dvh;overflow:auto}
+#bulkConfirm .row{position:sticky;bottom:0;background:white}
+.directory th{position:sticky;top:0}
+.directory td:first-child{white-space:normal;overflow-wrap:anywhere;user-select:all}
+.directory td:last-child,.directory th:last-child{text-align:right}
+#accountSearch{width:min(100%,240px)}
+#mode{display:flex;padding:3px;background:#eff4fc;border-radius:12px}
+#mode button{background:transparent;border:none;padding:7px 14px;font-size:13px}
+#mode button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #0f32691a}
 </style></head>
 <body><header><div class="bar"><span class="brand">BLUIA ADMIN</span></div></header>
 <main>
 <div id="workspace">
-<section><h1>Load credits</h1>
+<section><div class="row"><h1>Load credits</h1>
+<div id="mode" hidden><button id="single" aria-pressed="true">Single email</button><button id="bulk" aria-pressed="false">Bulk load</button></div></div>
+<div id="singlePanel">
 <form id="loadForm"><label>Customer email<input type="email" placeholder="customer@example.com" id="email" autocomplete="off" maxlength="254" required></label>
 <label>Credits to add<input id="amount" type="number" min="1" max="9007199254740991" step="1" value="1000" required></label><button class="primary" id="review">Review</button></form>
-<div id="hint"></div><div id="feedback" role="status"></div></section>
+<div id="hint"></div><div id="feedback" role="status"></div></div>
+<div id="bulkPanel" hidden>
+<form id="bulkForm">
+<label>Customer emails<textarea id="emails" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste addresses separated by new lines, spaces, commas or semicolons" required></textarea></label>
+<label>Credits per email<input id="each" type="number" step="1" min="1" required placeholder="Amount"></label><button class="primary" id="bulkReview">Review list</button></form>
+<div id="bulkStatus" role="status"></div><button id="retry" hidden>Retry unconfirmed emails</button> <button id="finish" hidden>Clear retry list</button>
+</div></section>
+<section id="directory" hidden><div class="row"><h2>All account emails <small id="accountCount"></small></h2>
+<div class="tools"><input type="search" id="accountSearch" placeholder="Search emails" aria-label="Search all account emails"><button id="copyAll">Copy all</button></div></div>
+<div id="copyStatus" role="status"></div>
+<div class="scroll directory"><table><thead><tr><th>Email</th><th>Credits</th><th>Action</th></tr></thead><tbody id="accountRows"></tbody></table></div></section>
+<dialog id="bulkConfirm"><h2>Confirm bulk load</h2><p id="bulkSummary"></p><ol id="bulkList"></ol><div class="row"><button id="bulkCancel">Cancel</button><button id="bulkAdd" class="primary">Add credits</button></div></dialog>
 <section><div class="row"><h2>Unlocked models <small id="modelCount"></small></h2>
 <input type="search" id="modelSearch" aria-label="Search model unlocks" placeholder="Email or model name" style="width:min(100%,245px)"></div>
 <div class="scroll"><table><thead><tr><th>Unlocked</th><th>Account</th><th>Model name</th><th>Credits paid</th></tr></thead><tbody id="modelRows"></tbody></table></div>
@@ -41,4 +71,4 @@ td,th{padding:12px 10px;white-space:nowrap;border-bottom:1px solid #e8edf4}td bu
 <p id="empty">Loading requests…</p><small id="updated"></small></section></div>
 </main>
 <dialog id="confirm"><h2>Confirm credit load</h2><p id="reviewText"></p><div class="row"><button id="cancel">Cancel</button><button class="primary" id="add">Add credits</button></div></dialog>
-<script type="module" src="./admin.js?v=6"></script></body></html>
+<script type="module" src="./admin.js?v=7"></script></body></html>

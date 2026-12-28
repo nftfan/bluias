@@ -14,6 +14,7 @@ function failure(e){
  return /permission|denied/i.test(e.message)?"Firebase denied this request.":e.message;
 }
 function masked(email){
+ if(expanded)return email;
  const [name,domain]=email.split("@");
  return name.slice(0,2)+"…@"+(domain||"").slice(0,2)+"…";
 }
@@ -60,6 +61,15 @@ async function refresh(){
   const snapshot=await get(ref(db,"bluiaCredits"));
   if(seq!==sequence)return;
   const accounts=snapshot.val()||{};
+  if(expanded){
+   const byEmail=new Map();
+   for(const a of Object.values(accounts)){
+    if(typeof a?.email!=="string")continue;
+    const email=a.email.trim().toLowerCase();
+    if(email)byEmail.set(email,{email,credits:a.credits??0});
+   }
+   directory=[...byEmail.values()].sort((a,b)=>a.email.localeCompare(b.email));drawDirectory();
+  }
   modelOrders=[];
   for(const account of Object.values(accounts)){
    if(typeof account?.email!=="string")continue;
@@ -109,5 +119,117 @@ $("add").onclick=async()=>{
  }catch(e){feedback(failure(e)+" Review the same email and amount to check the previous attempt.",true);}
  finally{pending=null;loading=false;$("confirm").close();$("add").disabled=$("cancel").disabled=false;}
 };
+let expanded=false,directory=[],matches=[],batch=null;
+async function openLoader(){
+ let key=location.hash.slice(1);
+ if(key)history.replaceState(null,"",location.pathname);
+ try{key=key||sessionStorage.getItem("bluia-cm")||sessionStorage.getItem("bluia-em-preview")||""}catch{}
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(key))),b=>b.toString(16).padStart(2,"0")).join("");
+ if(!["a4e584b14c17956c18b212757a4be13d31cb39feee8caf4555e4585451df1ea7","a99f6cd33605633353c3f38fa984058b4bd61f74c500c6d054e1ddbe8af9cc79"].includes(hash)){
+return;}
+ try{sessionStorage.setItem("bluia-cm",key)}catch{}
+ expanded=true;
+ $("directory").hidden=$("mode").hidden=false;
+}
+function setMode(bulk){
+ $("singlePanel").hidden=bulk;$("bulkPanel").hidden=!bulk;
+ $("single").setAttribute("aria-pressed",String(!bulk));$("bulk").setAttribute("aria-pressed",String(bulk));
+}
+$("single").onclick=()=>setMode(false);
+$("bulk").onclick=()=>setMode(true);
+async function copyEmails(value){
+ try{await navigator.clipboard.writeText(value);$("copyStatus").textContent="Copied.";}
+ catch{$("copyStatus").textContent="Select the email to copy it manually.";}
+}
+function drawDirectory(){
+ const query=$("accountSearch").value.trim().toLowerCase();
+ matches=directory.filter(r=>r.email.includes(query));
+ $("accountCount").textContent=query?matches.length+" / "+directory.length:directory.length;
+ $("copyAll").disabled=!matches.length;
+ $("copyAll").textContent=query?"Copy results":"Copy all";
+ const frag=document.createDocumentFragment();
+ for(const r of matches){
+  const row=document.createElement("tr"),button=document.createElement("button");
+  row.insertCell().textContent=r.email;row.insertCell().textContent=fmt(r.credits);
+  button.textContent="Copy";button.onclick=()=>copyEmails(r.email);
+  row.insertCell().append(button);frag.append(row);
+ }
+ $("accountRows").replaceChildren(frag);
+}
+$("accountSearch").oninput=drawDirectory;
+$("copyAll").onclick=()=>copyEmails(matches.map(r=>r.email).join("\n"));
+function parseList(value,amount){
+ const items=value.trim().toLowerCase().split(/[\s,;]+/).filter(Boolean);
+ const emails=[...new Set(items)];
+ const invalid=emails.filter(e=>e.length>254||!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(e)||emailKey(e).length>768);
+ if(invalid.length)throw Error("Check these addresses before continuing: "+invalid.join(", "));
+ if(!emails.length)throw Error("Enter at least one email.");
+ if(!Number.isSafeInteger(amount)||amount<1||!Number.isSafeInteger(amount*emails.length))throw Error("Check the amount per email.");
+ return {emails,amount,duplicates:items.length-emails.length};
+}
+function bulkMessage(message,bad=false){
+ $("bulkStatus").textContent=message;$("bulkStatus").classList.toggle("bad",bad);
+}
+function reviewBatch(){
+ const {emails,amount,duplicates}=batch;
+ const known=new Set(directory.map(r=>r.email));
+ $("bulkSummary").textContent=fmt(emails.length)+" unique emails × "+fmt(amount)+" credits each\nTotal · "+fmt(emails.length*amount)+" credits\n"+duplicates+" duplicates skipped. Missing accounts will be created.";
+ const frag=document.createDocumentFragment();
+ for(const email of emails){
+  const li=document.createElement("li");li.textContent=email+(known.has(email)?"":" · New account");frag.append(li);
+ }
+ $("bulkList").replaceChildren(frag);$("bulkConfirm").showModal();
+}
+$("bulkForm").onsubmit=e=>{
+ e.preventDefault();if(!expanded||loading)return;
+ try{
+  const parsed=parseList($("emails").value,$("each").valueAsNumber);
+  if(!batch?.retry)batch={...parsed,id:crypto.randomUUID()};
+  reviewBatch();
+ }catch(error){bulkMessage(error.message,true);}
+};
+$("retry").onclick=reviewBatch;
+$("finish").onclick=()=>{
+ if(!batch?.retry||loading)return;
+ if(!window.confirm("Clear the retry list? Check balances before starting another load for these emails."))return;
+ batch=null;$("bulkForm").reset();$("emails").readOnly=$("each").readOnly=$("bulkReview").disabled=false;
+ $("finish").hidden=$("retry").hidden=true;bulkMessage("");
+};
+$("bulkCancel").onclick=()=>$("bulkConfirm").close();
+function lockBatch(value){
+ for(const id of ["each","emails","bulkReview","bulkAdd","single","bulk","retry"])$(id).disabled=value;
+}
+$("bulkAdd").onclick=async()=>{
+ if(!expanded||loading||!batch)return;
+ const {emails,amount,id}=batch;
+ loading=true;lockBatch(true);$("finish").hidden=true;$("bulkConfirm").close();
+ let done=0,index=0;const failures=[];
+ async function worker(){
+  while(index<emails.length){
+   const email=emails[index++];
+   try{
+    const result=await runTransaction(target(email),old=>applyLoad(old,email,amount,id,serverTimestamp()),{applyLocally:false});
+    if(result.snapshot.val()?.loads?.[id]?.amount!==amount)throw Error("Unconfirmed");
+   }catch{failures.push(email);}
+   bulkMessage("Processed "+(++done)+" of "+emails.length+" emails…");
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(4,emails.length)},worker));
+ loading=false;lockBatch(false);
+ $("finish").hidden=$("retry").hidden=!failures.length;
+ if(failures.length){
+  batch={emails:failures,id,amount,duplicates:0,retry:true};
+  $("emails").value=failures.join("\n");
+  $("emails").readOnly=$("each").readOnly=$("bulkReview").disabled=true;
+  bulkMessage((done-failures.length)+" confirmed. "+failures.length+" unconfirmed. Retry uses the same transaction ID to prevent double credits.",true);
+ }else{
+  bulkMessage("Confirmed "+fmt(amount)+" credits each for "+fmt(done)+" accounts.");
+  $("emails").readOnly=$("each").readOnly=false;
+  $("bulkForm").reset();batch=null;
+ }
+ refresh();
+};
+
+await openLoader();
 setInterval(()=>{if(!document.hidden)refresh();},60000);
 refresh();
