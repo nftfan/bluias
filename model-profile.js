@@ -1,4 +1,4 @@
-import {initPhotoCredits,GIRLFRIEND_PRICE} from "/photo-credits.js?v=15";
+import {initPhotoCredits,GIRLFRIEND_PRICE} from "/photo-credits.js?v=16";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast,get,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 // Model profiles show one cover portrait and account relationship controls.
@@ -67,7 +67,7 @@ const label=document.getElementById("model-subscribe-label");
 initPhotoCredits({db,ref,onValue,get,runTransaction,serverTimestamp,model:{
  name,post:modelKey||tag+"-bluia",button,
  render(isGirlfriend){
-  button.disabled=isGirlfriend;
+  button.disabled=false;
   button.setAttribute("aria-pressed",String(isGirlfriend));
   button.classList.toggle("is-girlfriend",isGirlfriend);
   label.textContent=isGirlfriend?"My Girlfriend":"Add Girlfriend · "+GIRLFRIEND_PRICE+" Credits";
