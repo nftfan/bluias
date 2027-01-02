@@ -63,3 +63,9 @@
 .feed .preview-tile.model-open:focus-visible{outline:2px solid #1760c7;outline-offset:2px}
 .feed .model-empty{text-align:center;padding:20px 10px;color:#526781}
 @media(max-width:350px){.site-masthead{justify-content:center}.model-subscribe-btn{font-size:11px;padding-inline:4px}.model-subscribe-btn svg{width:14px;height:14px}}
+
+
+/* Model profiles use a single-column photo feed. */
+.profile-posts{display:flex;flex-direction:column;gap:12px;padding:0 10px 12px}
+.feed .profile-posts .preview-tile{aspect-ratio:9/16;border-radius:12px}
+@media(min-width:480px){.profile-posts{gap:14px;padding:0 14px 14px}}
