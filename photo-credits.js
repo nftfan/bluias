@@ -14,10 +14,11 @@ export function modelTag(tag){
  const first=typeof tag==="string"?tag.trim().replace(/^#+\s*/,"").replace(/\s+bluia$/i,"").toLowerCase():"";
  return /^[a-z]{2,40}$/.test(first)?first:"";
 }
+export const MODEL_PRICE=100;
 export function debitModel(data,name,post,when){
  const key=modelTag(name);
- if(!key||!data||data.models?.[key]||balanceOf(data)<1000)return;
- return {...data,credits:data.credits-1000,models:{...data.models,[key]:{name,post,paidCredits:1000,unlockedAt:when}}};
+ if(!key||!data||data.models?.[key]||balanceOf(data)<MODEL_PRICE)return;
+ return {...data,credits:data.credits-MODEL_PRICE,models:{...data.models,[key]:{name,post,paidCredits:MODEL_PRICE,unlockedAt:when}}};
 }
 const BATCH_SIZE=10;
 function albumTotal(batches){
@@ -132,7 +133,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
  }
  function renderPanel(){
   const signup=mode==="signup",login=mode==="login"||signup,unlock=mode==="unlock",pack=mode==="buy",accountMode=mode==="account";
-  const isModel=pending?.kind==="model",isAlbum=pending?.kind==="album",cost=isModel?1000:isAlbum?500:10;
+  const isModel=pending?.kind==="model",isAlbum=pending?.kind==="album",cost=isModel?MODEL_PRICE:isAlbum?500:10;
   if(isAlbum&&unlock&&pending.count===undefined)pending.count=data?.albums?.[pending.code]?.photoCount||0;
   const quantity=pending?.count?"10 more photos":"10 photos";
   const credits=balanceOf(data),already=isModel?!!data?.models?.[modelTag(pending.name)]:isAlbum?false:pending&&owns(pending.key,pending.tag);
@@ -149,7 +150,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   const subject=isModel?pending.name:isAlbum?"Album "+pending.code+" · "+quantity:"This photo";
   el("prompt").textContent=already?(isModel?"Model already unlocked.":"This photo is already unlocked."):
    credits<cost?subject+" costs "+cost.toLocaleString("en-US")+" credits. You need "+(cost-credits).toLocaleString("en-US")+" more.":
-   isModel?"Unlock current and new photos of "+subject+" for 1,000 credits.":isAlbum?subject+" · 500 credits.":"Unlock this photo for 10 credits.";
+   isModel?"Unlock current and new photos of "+subject+" for "+MODEL_PRICE+" credits.":isAlbum?subject+" · 500 credits.":"Unlock this photo for 10 credits.";
   el("unlock").hidden=!unlock||(!already&&credits<cost);
   el("unlock").textContent=already?(isAlbum||isModel?"Done":"View full photo"):"Unlock for "+cost.toLocaleString("en-US")+" credits";
   el("buy").hidden=pack;el("buy").classList.toggle("secondary",unlock&&(credits>=cost||!!already));

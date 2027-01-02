@@ -1,4 +1,4 @@
-import {initPhotoCredits} from "/photo-credits.js?v=9";
+import {initPhotoCredits,MODEL_PRICE} from "/photo-credits.js?v=10";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast,get,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 // Shared model profile logic. Set data-model-name, data-model-tag, data-model-index
@@ -15,8 +15,9 @@ const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacob
 const db=getDatabase(initializeApp(config));
 const R2_PUBLIC="https://pub-09d49e1729be4c218a60f330ac3b61b2.r2.dev/";
 const photoIsValid=url=>typeof url==="string"&&url.length<2048&&/^https:\/\//.test(url)&&(url.startsWith(R2_PUBLIC)||/\.(?:png|jpe?g|webp|gif)(?:[?#]|$)/i.test(url));
-const isModelTag=value=>/^models?(?: photos?)?$/i.test(normalizeTag(value));
+const isPortrait=value=>/^models?(?: photos?)?$/i.test(normalizeTag(value));
 const newest=(a,b)=>b.time-a.time||b.key.localeCompare(a.key);
+const isModelTag=value=>isPortrait(value)||normalizeTag(value)==="popular";
 const oldest=(a,b)=>a.time-b.time||a.key.localeCompare(b.key);
 const feed=document.getElementById("feed"),cover=document.getElementById("cover-img");
 let dp=null,posts=[],loaded=false;
@@ -40,7 +41,7 @@ function tile(post,i,clear){
  b.setAttribute("aria-haspopup","dialog");
  if(!clear){
   b.append(lockIcon());
-  b.setAttribute("aria-label","Unlock "+name+" photos for 1,000 credits");
+  b.setAttribute("aria-label","Unlock "+name+" photos for "+MODEL_PRICE+" credits");
   b.onclick=()=>button.click();
  }else{
   const img=document.createElement("img");img.alt=name+" photo "+(i+1);
@@ -75,8 +76,8 @@ initPhotoCredits({db,ref,onValue,get,runTransaction,serverTimestamp,model:{
  render(unlocked,current){
   if(owned&&!unlocked)viewer.close();
   owned=unlocked;account=current;button.disabled=owned;
-  label.textContent=owned?"✓ Unlocked":"Unlock · 1,000 credits";
-  description.textContent=owned?"You’ve unlocked current and new photos of "+name+".":"Unlock current and new photos of "+name+" · 1,000 credits.";
+  label.textContent=owned?"✓ Unlocked":"Unlock · "+MODEL_PRICE+" credits";
+  description.textContent=owned?"You’ve unlocked current and new photos of "+name+".":"Unlock current and new photos of "+name+" · "+MODEL_PRICE+" credits.";
   document.getElementById("model-subscription-action").hidden=false;
   render();
  }
@@ -85,7 +86,7 @@ function refresh(){
  loaded=sources.vee!==null&&sources.pro!==null;const all=[...(sources.vee||[]),...(sources.pro||[])];
  // Wait for both sources before assigning the oldest portrait to avoid showing the wrong model.
  if(loaded){
-  dp=modelKey?(all.find(p=>p.key===modelKey&&isModelTag(p.tag))||null):(all.filter(p=>isModelTag(p.tag)&&p.time<=cutoff).sort(oldest)[index]||null);
+  dp=modelKey?(all.find(p=>p.key===modelKey&&isModelTag(p.tag))||null):(all.filter(p=>isPortrait(p.tag)&&p.time<=cutoff).sort(oldest)[index]||null);
   if(dp&&dp.url!==coverUrl){coverUrl=dp.url;coverFrame.classList.remove("is-unavailable");coverStatus.textContent="Loading cover…";coverStatus.hidden=false;cover.src=dp.url;cover.hidden=false;}
   else if(!dp){coverUrl="";cover.hidden=true;cover.removeAttribute("src");coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");}
  }

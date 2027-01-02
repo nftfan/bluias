@@ -125,8 +125,15 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .preview-tile{position:relative;display:grid;place-items:center;min-width:0;width:100%;aspect-ratio:3/4;border:2px solid #785577;border-radius:12px;background:#241a2b;overflow:hidden;padding:0;cursor:zoom-in}
 .preview-tile img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(11px);transform:scale(1.13);pointer-events:none}
 .preview-grid .preview-tile{border-width:1px;border-radius:8px;cursor:pointer;background:#241a2b}
-.models-grid{gap:2px}
-.models-grid .preview-tile{aspect-ratio:1/1;border:0;border-radius:0}
+.models-grid{gap:5px}
+.models-heading,.models-empty{grid-column:1/-1;margin:0;text-align:left}
+.models-heading{display:flex;align-items:center;gap:10px;font:800 17px/1.3 system-ui,sans-serif;letter-spacing:-.4px;color:#143661;padding:14px 2px 6px}
+.models-heading:first-child{padding-top:0;color:#b82165}
+.models-heading::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,currentColor,transparent);opacity:.2}
+.models-empty{font-size:13px;padding:8px 2px;color:#657792}
+.models-grid .model-profile-link .model-profile-name{background:linear-gradient(transparent,#071a39e6);padding:24px 2px 7px;font-size:clamp(11px,3vw,15px);line-height:1.2}
+.model-price{display:block;color:#ffdf91;font-size:clamp(10px,2.6vw,12px);font-weight:700;margin-top:3px}
+.models-grid .preview-tile{aspect-ratio:1/1;border:0;border-radius:9px}
 .models-grid .preview-tile img{filter:none;transform:none;width:100%;height:100%;object-fit:cover}
 .models-grid .model-profile-link{display:block;position:relative;text-decoration:none;cursor:pointer}
 .models-grid .model-profile-name{position:absolute;left:0;right:0;bottom:0;padding:5px 3px;background:linear-gradient(transparent,#08254ee8);color:#fff;font-size:10px;font-weight:800;text-align:center;text-shadow:0 1px 3px #000;pointer-events:none}
@@ -584,7 +591,7 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 <dialog id="sample-video-dialog" class="sample-video-dialog" aria-label="Full-screen sample video"><button type="button" id="sample-video-close" class="sample-video-close" aria-label="Close video">×</button><video id="sample-video-player" controls playsinline preload="none"></video></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {initPhotoCredits,unlockedPhotos,albumTag,albumPhotoUrl,modelTag} from "/photo-credits.js?v=9";
+import {MODEL_PRICE,initPhotoCredits,unlockedPhotos,albumTag,albumPhotoUrl,modelTag} from "/photo-credits.js?v=10";
 import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serverTimestamp,runTransaction,get} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
@@ -761,7 +768,8 @@ function normalizeTag(value){return typeof value==="string"?value.trim().replace
 function channelDay(value){
  return new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value));
 }
-function isModelTag(tag){return /^models?(?: photos?)?$/i.test(normalizeTag(tag));}
+function isPopularTag(tag){return /^#*\s*popular$/i.test(normalizeTag(tag));}
+function isModelTag(tag){return isPopularTag(tag)||/^models?(?: photos?)?$/i.test(normalizeTag(tag));}
 function isAlbumTag(tag){return /^albums?$/i.test(normalizeTag(tag));}
 function isFreePreview(tag){return /^free preview$/i.test(normalizeTag(tag));}
 // Stable, random-looking four-letter codes derived from source-qualified post IDs.
@@ -819,8 +827,11 @@ function todaysPosts(){
 // Model names are assigned using the entire ordered collection, not the visible batch.
 function modelProfiles(chosen){
  // Keep the first two published profiles, then name every other Models portrait.
- const ordered=chosen.slice().sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key));
- const original=ordered.filter(item=>item.time<=Date.parse("2026-12-13T06:07:59.999Z"));
+ // Assign older Popular posts after the established profiles so earlier names stay stable.
+ const launch=Date.parse("2027-01-02T00:00:00Z");
+ const rank=item=>item.time<launch?(isPopularTag(item.tag)?1:0):2;
+ const ordered=chosen.slice().sort((a,b)=>rank(a)-rank(b)||a.time-b.time||a.key.localeCompare(b.key));
+ const original=ordered.filter(item=>!isPopularTag(item.tag)&&item.time<=Date.parse("2026-12-13T06:07:59.999Z"));
  const publishedByKey=new Map();
  if(original[0])publishedByKey.set(original[0].key,{name:"Mira Bluia",url:"/mira-bluia/"});
  if(original[1])publishedByKey.set(original[1].key,{name:"Luna Bluia",url:"/luna-bluia/"});
@@ -889,7 +900,7 @@ function modelProfiles(chosen){
  let modelIndex=0;
  for(const item of ordered){
   if(publishedByKey.has(item.key))continue;
-  const first=item.time<shortNameCutover
+  const first=!isPopularTag(item.tag)&&item.time<shortNameCutover
    ?(firstNames[modelIndex]||legacyExtraName(modelIndex-firstNames.length))
    :shortName(item.key);
   if(item.time<shortNameCutover)modelIndex++;
@@ -950,7 +961,7 @@ function clearCover(){
  coverActive=-1;coverKey=null;coverUrl=null;
 }
 function setCoverLink(layer,entry){
- const url=new URL(entry.model.url,location.origin);url.searchParams.set("v","20261222-1");
+ const url=new URL(entry.model.url,location.origin);url.searchParams.set("v","20270102-1");
  layer.href=url.pathname+url.search;
  layer.setAttribute("aria-label","Visit "+entry.model.name+"'s profile");
  layer.querySelector(".cover-model-name").textContent=entry.model.name;
@@ -1010,9 +1021,11 @@ document.addEventListener("visibilitychange",()=>{
 
 function makeModelTile(item,profiles){
  const model=profiles.get(item.key);
- const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";const profileUrl=new URL(model.url,location.origin);profileUrl.searchParams.set("v","20261222-1");link.href=profileUrl.pathname+profileUrl.search;link.setAttribute("aria-label","Visit "+model.name+"'s profile");
+ const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";const profileUrl=new URL(model.url,location.origin);profileUrl.searchParams.set("v","20270102-1");link.href=profileUrl.pathname+profileUrl.search;link.setAttribute("aria-label",model.name+" · Unlock for "+MODEL_PRICE+" credits");
  const img=document.createElement("img");img.src=item.url;img.alt=model.name;img.loading="lazy";img.decoding="async";
- const name=document.createElement("span");name.className="model-profile-name";name.textContent=model.name;link.append(img,name);return link;
+ const name=document.createElement("span");name.className="model-profile-name";name.textContent=model.name;
+ const price=document.createElement("span");price.className="model-price";price.textContent=MODEL_PRICE+" credits";
+ name.append(price);link.append(img,name);return link;
 }
 function stopGalleryPaging(){
  if(gridPage?.observer)gridPage.observer.disconnect();
@@ -1207,8 +1220,17 @@ function renderGallery(){
   if(!posts.length){showGalleryMessage("No posts yet.");return;}
   mountPagedGallery(PHOTOS,posts,makeUnifiedGalleryTile,"albums-grid");return;
  }
- if(!models.length){showGalleryMessage("No models yet.");return;}
- mountPagedGallery(MODELS,models,item=>makeModelTile(item,profiles),"preview-grid models-grid");
+ const popular=models.filter(item=>isPopularTag(item.tag));
+ const entries=[{heading:"Popular Models"},...popular];
+ if(!popular.length)entries.push({empty:"No popular models yet."});
+ entries.push({heading:"All Models"},...models);
+ if(!models.length)entries.push({empty:"No models yet."});
+ mountPagedGallery(MODELS,entries,item=>{
+  if(!item.heading&&!item.empty)return makeModelTile(item,profiles);
+  const el=document.createElement(item.heading?"h2":"p");
+  el.className=item.heading?"models-heading":"models-empty";
+  el.textContent=item.heading||item.empty;return el;
+ },"preview-grid models-grid");
 }
 function receiveGallery(kind,snapshot){
  const next=new Map();
