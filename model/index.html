@@ -15,10 +15,6 @@ body{margin:0;color:var(--ink);background:#fff;font:14px/1.45 -apple-system,Blin
 button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:var(--blue)}[hidden]{display:none!important}
 .app{width:100%;max-width:560px;min-height:100dvh;margin:0 auto;background:#fff}
 .creator-profile{background:#fff}
-.creator-cover{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#f7f8fa}
-.creator-cover>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}.creator-cover.is-unavailable{aspect-ratio:auto;min-height:96px}.cover-status{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:40px 12px 12px;color:var(--muted);font-size:12px;pointer-events:none}.creator-cover:not(.is-unavailable) .cover-status{color:var(--muted)}
-.back{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#183353;text-decoration:none;box-shadow:0 1px 5px #00000014}
-.back svg{width:19px;height:19px}
 .creator-details{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:10px;padding:12px 12px 14px;min-height:76px}
 .creator-avatar{position:relative;z-index:1;align-self:start;width:64px;height:64px;margin-top:-36px;padding:3px;border:0;border-radius:50%;background:#dce7f5;box-shadow:0 0 0 3px #fff;overflow:hidden}
 .creator-avatar:disabled{cursor:default}
@@ -29,12 +25,6 @@ button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:poin
 h1{font-size:clamp(17px,4.7vw,23px);line-height:1.15;letter-spacing:-.55px;font-weight:760;color:#1255b0;margin:0;overflow-wrap:normal}
 .profile-action.subscribe{-webkit-appearance:none;appearance:none;flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:33px;padding:6px 12px;border:1px solid #ee3654;border-radius:999px;background:#fff;color:#c91d3c;white-space:nowrap;font-size:12px;font-weight:750;box-shadow:0 0 8px #f044594d;animation:subscribe-glow 2.8s ease-in-out infinite}
 @keyframes subscribe-glow{0%,100%{box-shadow:0 0 4px #f0445933}50%{box-shadow:0 0 10px #f0445977}}
-.feed{padding:0 0 env(safe-area-inset-bottom,0px)}
-.preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
-.preview-tile{-webkit-appearance:none;appearance:none;position:relative;display:block;width:100%;min-width:0;aspect-ratio:3/4;padding:0;overflow:hidden;border:0;border-radius:0;background:#f2f4f7}
-.preview-tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;filter:none}
-.lock-symbol{position:absolute;right:5px;bottom:5px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#0007;color:#fff}
-.lock-symbol svg{width:12px;height:12px}
 .state{margin:0;padding:24px 12px;text-align:center;color:var(--muted);font-size:12px}
 dialog{inset:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;padding:48px 10px 12px;margin:0;border:0;background:#081b35}
 dialog::backdrop{background:#081b35}dialog img{width:100%;height:100%;object-fit:contain}
@@ -60,14 +50,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 @media(max-width:360px){.creator-details{grid-template-columns:54px minmax(0,1fr);gap:8px;padding:0 8px 8px;min-height:58px}.creator-name-row{gap:5px}.creator-name-row h1{font-size:16px}.profile-action.subscribe{font-size:10px;padding:6px 7px}}
 
 /* Fade the lower edge of the square cover seamlessly into the white profile. */
-.creator-cover:not(.is-unavailable)::after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.12) 25%,rgba(255,255,255,.58) 65%,#fff 100%);pointer-events:none;z-index:1}
-.creator-cover .back{z-index:2}
 
-.preview-tile.older-blurred img{filter:blur(13px);transform:scale(1.12)}
-.preview-tile.latest-clear img{filter:none;transform:none}
 
 /* Compact copyright footer. */
-.feed{border-top:0;padding-top:0}
 .app{display:flex;flex-direction:column}
 .site-footer{margin-top:auto;padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;color:#758196;font-size:10px;border-top:1px solid #edf0f4;background:#fff}
 
@@ -79,7 +64,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 
 .profile-action.subscribe{gap:4px}
 .subscribe-icon{display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1}
-.lock-symbol{font-size:13px;line-height:1}
 @media(max-width:360px){.profile-action.subscribe{gap:3px}.subscribe-icon{font-size:11px}}
 
 .photo-request{padding:24px 16px 21px;text-align:center;background:#fff}
@@ -169,8 +153,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <link rel="stylesheet" href="/subscription-payment.css?v=20261224-2">
 <link rel="stylesheet" href="/photo-credits.css?v=4">
 <script defer src="/support-contact.js?v=1"></script>
-<link rel="stylesheet" href="/model-subscription.css?v=20270102-7">
-<style>#cover-img{pointer-events:none}</style></head>
+<link rel="stylesheet" href="/model-subscription.css?v=20270102-8">
+</head>
 <body>
 <main class="app" data-model-name="Bluia Model" data-model-tag="" data-model-key="">
 <header class="site-masthead bluia-bar"><a class="model-brand" href="/">BLUIA <span>SISTERS</span></a>
@@ -180,12 +164,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <button type="button" id="credit-balance" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="#ffcf60" stroke="#ad690b" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 6 1.8 3.9 4.2.5-3 3 .7 4.3-3.7-2-3.7 2 .7-4.3-3-3 4.2-.5Z" fill="#fff5c9"/></svg><span id="credit-count" aria-live="polite">0 credits</span></button>
 </div></header>
 <section class="creator-profile" aria-label="Bluia Model profile">
-<div class="creator-cover"><img id="cover-img" alt="Bluia Model cover photo" hidden><p id="cover-status" class="cover-status" role="status">Loading cover…</p><a class="back" href="/" aria-label="Back to homepage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a></div>
+
 <h1 class="model-profile-name">Bluia Model</h1>
+<p id="model-profile-status" class="state" hidden></p>
 </section>
 <div class="model-subscription-action" id="model-subscription-action" hidden><div class="model-action-row"><button type="button" class="model-subscribe-btn" id="subscribe" aria-haspopup="dialog" aria-controls="credit-panel" aria-describedby="model-subscribe-description"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg><span id="model-subscribe-label">Add Girlfriend</span></button><div class="social-buttons" aria-label="Social media"><a class="social-button social-telegram" href="https://t.me/vbluia" target="_blank" rel="noopener noreferrer" aria-label="Join Free Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.8 3.6 2.7 11c-1.3.5-1.2 1.2-.2 1.5l4.9 1.5 11.4-7.2c.5-.3 1-.1.6.3l-9.2 8.3-.4 4.7c.5 0 .7-.2 1-.5l2.4-2.3 5.1 3.8c.9.5 1.6.3 1.8-.9l3.2-15.1c.3-1.1-.4-1.8-1.5-1.5Z"/></svg></a><a class="social-button social-x" href="https://x.com/vbluia?s=11" target="_blank" rel="noopener noreferrer" aria-label="Follow on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3L10.5 12.6 1 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.5 3.9H4.7L17.8 20Z"/></svg></a><a class="social-button social-instagram" href="https://www.instagram.com/bluia_sisters/" target="_blank" rel="noopener noreferrer" aria-label="Follow bluia_sisters on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div></div>
-<p class="model-subscribe-description" id="model-subscribe-description">Add her to My Gallery to see her profile photos.</p></div>
-<section id="feed" class="feed" aria-label="Locked photo previews"><div class="profile-posts"><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 1 — unlock"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 2 — unlock"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 3 — unlock"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 4 — unlock"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 5 — unlock"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button><button type="button" class="preview-tile locked-tile older-blurred" aria-label="Photo slot 6 — unlock"><span class="lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></button></div></section>
+<p class="model-subscribe-description" id="model-subscribe-description">Add her to your My Gallery.</p></div>
+
 <footer class="site-footer">© 2026 Bluia Sisters. All rights reserved.</footer>
 </main>
 <dialog class="credit-panel" id="credit-panel" aria-labelledby="credit-title">
@@ -213,18 +198,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <a class="model-sample-link" href="/pro/aveliau/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg><span>See a Sample Bluia Pro profile</span></a>
 <p id="credit-error" class="credit-error" role="alert" hidden></p>
 </dialog>
-<dialog class="photo-viewer" id="credit-viewer" aria-label="Full photo"><img id="credit-full" alt="Unlocked photo"><p id="credit-image-error" hidden>Photo unavailable</p><button class="credit-close" id="credit-viewer-close" type="button" aria-label="Close photo">×</button></dialog>
+
 <script type="module">
 const params=new URLSearchParams(location.search);
 const first=params.get("name")||"";
 const key=params.get("key")||"";
 const profile=document.querySelector("main[data-model-name]");
+const status=document.getElementById("model-profile-status");
+const action=document.getElementById("model-subscription-action");
 if(!/^[A-Za-z]{2,40}$/.test(first)||! /^(vee|pro)-[^\x00-\x1F\x7F]{1,200}$/.test(key)){
  profile.querySelector("h1").textContent="Model unavailable";
- document.getElementById("cover-status").textContent="Select a model from the homepage";
- document.getElementById("cover-status").parentElement.classList.add("is-unavailable");
- document.getElementById("feed").textContent="Return to the Models tab to open a profile.";
- document.getElementById("feed").classList.add("state");
+ document.title="Model unavailable | Bluia Sisters";
+ status.textContent="Select a model from the homepage.";
+ status.hidden=false;
+ action.hidden=true;
 }else{
  const modelName=first+" Bluia";
  profile.dataset.modelName=modelName;profile.dataset.modelTag=first;profile.dataset.modelKey=key;
@@ -232,17 +219,12 @@ if(!/^[A-Za-z]{2,40}$/.test(first)||! /^(vee|pro)-[^\x00-\x1F\x7F]{1,200}$/.test
  document.querySelector('meta[name="description"]').content=modelName+" — Bluia Sisters model profile.";
  document.querySelector('link[rel="canonical"]').href=location.origin+"/model/?"+new URLSearchParams({name:first,key}).toString();
  profile.querySelector("h1").textContent=modelName;
- 
  profile.querySelector(".creator-profile").setAttribute("aria-label",modelName+" profile");
- document.getElementById("cover-img").alt=modelName+" cover photo";
- 
-
-import("/model-profile.js?v=20270102-8").catch(()=>{
- const feed=document.getElementById("feed"),status=document.getElementById("cover-status");
- // Keep the six locked preview slots available if the photo feed cannot load.
- status.textContent="Cover unavailable";status.hidden=false;status.parentElement.classList.add("is-unavailable");
-});
-
+ import("/model-profile.js?v=20270102-9").catch(()=>{
+  status.textContent="Could not load this profile. Refresh to try again.";
+  status.hidden=false;
+  action.hidden=true;
+ });
 }
 </script>
 </body></html>
