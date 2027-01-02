@@ -1,5 +1,5 @@
 // The future loader should increment /bluiaCredits/{emailKey}/credits,
-// preserving email, unlocked and albums. A checkout click never changes the balance.
+// preserving email, unlocked, models, albums and girlfriend relationships. A checkout click never changes the balance.
 export function emailKey(email){
  return encodeURIComponent(email.trim().toLowerCase()).replace(/\./g,"%2E");
 }
@@ -19,6 +19,11 @@ export function debitModel(data,name,post,when){
  const key=modelTag(name);
  if(!key||!data||data.models?.[key]||balanceOf(data)<MODEL_PRICE)return;
  return {...data,credits:data.credits-MODEL_PRICE,models:{...data.models,[key]:{name,post,paidCredits:MODEL_PRICE,unlockedAt:when}}};
+}
+export function addGirlfriend(data,name,post,when){
+ const key=modelTag(name);
+ if(!key||!data||data.girlfriends?.[key]||data.models?.[key])return;
+ return {...data,girlfriends:{...(data.girlfriends||{}),[key]:{name,post,addedAt:when}}};
 }
 // Read existing purchases so owners keep their photos after album sales ended.
 function previouslyPurchased(data,key,tag){
@@ -67,6 +72,8 @@ export function unlockedPhotos(pictures,account){
   if(account?.unlocked?.[item.key]===true)add(item,account.photoUnlockedAt?.[item.key]);
   const model=account?.models?.[modelTag(item.tag)];
   if(model)add(item,model.unlockedAt);
+  const girlfriend=account?.girlfriends?.[modelTag(item.tag)];
+  if(girlfriend)add(item,girlfriend.addedAt);
   const tagged=albums[albumTag(item.tag)];
   if(tagged)add(item,tagged.unlockedAt);
  }
@@ -86,7 +93,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
  const el=id=>document.getElementById("credit-"+id);
  const panel=el("panel"),viewer=el("viewer"),form=el("login"),emailInput=el("email");
  const sessionKey="bluia.credit.email.v1";
- let user="",account=null,data=null,unsubscribe=null,pending=null,mode="",busy=false,generation=0;
+ let user="",account=null,data=null,unsubscribe=null,pending=null,mode="",busy=false,generation=0,pendingModelGirlfriend=false;
  function applyAccount(value){
   data=value;
   if(value?.albums){
@@ -103,7 +110,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   busy=value;
   for(const id of ["submit","switch","unlock","buy","logout","close"])el(id).disabled=value;
  }
- function owns(key,tag){return data?.unlocked?.[key]===true||previouslyPurchased(data,key,tag)||!!data?.models?.[modelTag(tag)];}
+ function owns(key,tag){return data?.unlocked?.[key]===true||previouslyPurchased(data,key,tag)||!!data?.models?.[modelTag(tag)]||!!data?.girlfriends?.[modelTag(tag)];}
  function paint(button){
   const unlocked=owns(button.dataset.creditKey,button.dataset.creditTag);
   button.classList.toggle("preview-clear",unlocked);
@@ -114,7 +121,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   const short=user.split("@")[0];
   el("email-label").textContent=user?short.slice(0,6)+"…@"+user.split("@")[1].split(".")[0].slice(0,4):"Login";
   el("signup").hidden=!!user;
-  if(model)model.render(!!data?.models?.[modelTag(model.name)],data);
+  if(model)model.render(!!data?.models?.[modelTag(model.name)]||!!data?.girlfriends?.[modelTag(model.name)],data,user);
   el("account").title=user||"Log in with email";
   el("account").setAttribute("aria-label",user?"Account "+user:"Log in");
   el("count").textContent=balanceOf(data).toLocaleString("en-US")+" credits";
@@ -196,7 +203,24 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
    if(token!==generation)return;
    applyAccount(null);user="";account=null;refresh();
    if(!restore||panel.open)error("Could not load your account. Please try again.");
-  }finally{setBusy(false);}
+  }finally{
+   setBusy(false);
+   if(pendingModelGirlfriend&&user&&model){pendingModelGirlfriend=false;setTimeout(addModelGirlfriend,0);}
+  }
+ }
+ async function addModelGirlfriend(){
+  if(!model||!user||!account||busy)return;
+  const key=modelTag(model.name),token=generation;
+  if(!key)return;
+  if(data?.girlfriends?.[key]||data?.models?.[key]){refresh();return;}
+  setBusy(true);error();
+  try{
+   const result=await runTransaction(account,old=>addGirlfriend(old,model.name,model.post,serverTimestamp()),{applyLocally:false});
+   if(token!==generation)return;
+   applyAccount(result.snapshot.val());refresh();
+   if(!data?.girlfriends?.[key]&&!data?.models?.[key])error("Could not add "+model.name+" to My Gallery. Please try again.");
+  }catch{error("Could not add "+model.name+" to My Gallery. Please try again.");}
+  finally{setBusy(false);}
  }
  function view(item){
   if(!owns(item.key,item.tag))return;
@@ -212,13 +236,17 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
  el("signup").onclick=()=>show("account",null,"signup");
  el("switch").onclick=()=>show(destination,pending,mode==="signup"?"login":"signup");
  if(model){
-  model.button.onclick=()=>show("unlock",{kind:"model",name:model.name,post:model.post});
-  model.render(false,null);
+  model.button.onclick=()=>{
+   if(data?.girlfriends?.[modelTag(model.name)]||data?.models?.[modelTag(model.name)])return;
+   if(!user){pendingModelGirlfriend=true;show("account");return;}
+   addModelGirlfriend();
+  };
+  model.render(false,null,"");
  }
  el("balance").onclick=()=>show("buy");
  el("close").onclick=()=>panel.close();
  panel.addEventListener("cancel",event=>{if(busy)event.preventDefault();});
- panel.addEventListener("close",()=>{pending=null;error();});
+ panel.addEventListener("close",()=>{pending=null;if(pendingModelGirlfriend&&!user)pendingModelGirlfriend=false;error();});
  el("logout").onclick=()=>{panel.close();clearSession();};
  el("buy").onclick=()=>show("buy");
  form.onsubmit=event=>{event.preventDefault();signIn(emailInput.value.trim().toLowerCase());};
