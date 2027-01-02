@@ -126,6 +126,9 @@ footer{flex:none;height:10px;min-height:10px;padding:0;border-top:1px solid #382
 .preview-tile img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(11px);transform:scale(1.13);pointer-events:none}
 .preview-grid .preview-tile{border-width:1px;border-radius:8px;cursor:pointer;background:#241a2b}
 .models-grid{gap:5px}
+.models-grid .model-profile-link:not(.face-visible) img,.cover-slide:not(.face-visible) img{filter:blur(19px)!important;transform:scale(1.16)!important}
+.cover-slide:not(.face-visible) img{filter:blur(clamp(24px,6vw,46px))!important}
+.model-price:empty{display:none}
 .models-heading,.models-empty{grid-column:1/-1;margin:0;text-align:left}
 .models-heading{display:flex;align-items:center;gap:10px;font:800 17px/1.3 system-ui,sans-serif;letter-spacing:-.4px;color:#143661;padding:14px 2px 6px}
 .models-heading:first-child{padding-top:0;color:#b82165}
@@ -591,14 +594,15 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 <dialog id="sample-video-dialog" class="sample-video-dialog" aria-label="Full-screen sample video"><button type="button" id="sample-video-close" class="sample-video-close" aria-label="Close video">×</button><video id="sample-video-player" controls playsinline preload="none"></video></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {MODEL_PRICE,initPhotoCredits,unlockedPhotos,albumTag,albumPhotoUrl,modelTag} from "/photo-credits.js?v=10";
+import {FACE_PRICE,canSeeFace,initPhotoCredits,unlockedPhotos,albumTag,albumPhotoUrl,modelTag} from "/photo-credits.js?v=11";
 import {getDatabase,ref,onValue,query,limitToLast,orderByChild,startAt,push,serverTimestamp,runTransaction,get} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
 let creditAccount=null;
 const createCreditPhoto=initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimestamp,onAccountChange(account){
  creditAccount=account;
- if(activeGallery===UNLOCKED)renderGallery();
+ for(const layer of coverLayers)layer.classList.toggle("face-visible",canSeeFace(account,layer.dataset.name));
+ if(activeGallery===UNLOCKED||activeGallery===MODELS)renderGallery();
 }});
 const feed=document.getElementById("feed"),empty=document.getElementById("empty"),modal=document.getElementById("subscribe-dialog"),loading=document.getElementById("today-loading");
 document.getElementById("subscribe").addEventListener("click",()=>modal.showModal());
@@ -961,7 +965,9 @@ function clearCover(){
  coverActive=-1;coverKey=null;coverUrl=null;
 }
 function setCoverLink(layer,entry){
- const url=new URL(entry.model.url,location.origin);url.searchParams.set("v","20270102-1");
+ layer.dataset.name=entry.model.name;
+ layer.classList.toggle("face-visible",canSeeFace(creditAccount,entry.model.name));
+ const url=new URL(entry.model.url,location.origin);url.searchParams.set("v","20270102-2");
  layer.href=url.pathname+url.search;
  layer.setAttribute("aria-label","Visit "+entry.model.name+"'s profile");
  layer.querySelector(".cover-model-name").textContent=entry.model.name;
@@ -1021,10 +1027,12 @@ document.addEventListener("visibilitychange",()=>{
 
 function makeModelTile(item,profiles){
  const model=profiles.get(item.key);
- const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";const profileUrl=new URL(model.url,location.origin);profileUrl.searchParams.set("v","20270102-1");link.href=profileUrl.pathname+profileUrl.search;link.setAttribute("aria-label",model.name+" · Unlock for "+MODEL_PRICE+" credits");
+ const revealed=canSeeFace(creditAccount,model.name);
+ const link=document.createElement("a");link.className="preview-tile preview-clear model-profile-link";const profileUrl=new URL(model.url,location.origin);profileUrl.searchParams.set("v","20270102-2");link.href=profileUrl.pathname+profileUrl.search;link.classList.toggle("face-visible",revealed);
+ link.setAttribute("aria-label",revealed?model.name:model.name+" · Reveal face for "+FACE_PRICE+" credits");
  const img=document.createElement("img");img.src=item.url;img.alt=model.name;img.loading="lazy";img.decoding="async";
  const name=document.createElement("span");name.className="model-profile-name";name.textContent=model.name;
- const price=document.createElement("span");price.className="model-price";price.textContent=MODEL_PRICE+" credits";
+ const price=document.createElement("span");price.className="model-price";price.textContent=revealed?"":"Reveal face · "+FACE_PRICE+" credits";
  name.append(price);link.append(img,name);return link;
 }
 function stopGalleryPaging(){
