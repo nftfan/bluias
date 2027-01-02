@@ -1,4 +1,4 @@
-import {initPhotoCredits,MODEL_PRICE} from "/photo-credits.js?v=13";
+import {initPhotoCredits} from "/photo-credits.js?v=14";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast,get,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 // Shared model profile logic. Set data-model-name, data-model-tag, data-model-index
@@ -41,7 +41,7 @@ function tile(post,i,clear){
  b.setAttribute("aria-haspopup","dialog");
  if(!clear){
   b.append(lockIcon());
-  b.setAttribute("aria-label","Unlock "+name+" photos for "+MODEL_PRICE.toLocaleString("en-US")+" credits");
+  b.setAttribute("aria-label","Add "+name+" to My Gallery");
   b.onclick=()=>button.click();
  }else{
   const img=document.createElement("img");img.alt=name+" photo "+(i+1);
@@ -66,18 +66,20 @@ function render(){
   message.textContent=!loaded?"Loading photos…":failed.vee||failed.pro?"Could not load all photos. Refresh to try again.":"New photos of "+name+" will appear here.";
   feed.append(message);return;
  }
- const grid=document.createElement("div");grid.className="preview-grid";
- visible.forEach((post,i)=>grid.append(tile(post,i,true)));
- if(!owned)for(let i=visible.length;i<6;i++)grid.append(tile(null,i,false));
- feed.append(grid);
+ const list=document.createElement("div");list.className="profile-posts";
+ visible.forEach((post,i)=>list.append(tile(post,i,true)));
+ if(!owned)for(let i=visible.length;i<6;i++)list.append(tile(null,i,false));
+ feed.append(list);
 }
 initPhotoCredits({db,ref,onValue,get,runTransaction,serverTimestamp,model:{
  name,post:modelKey||tag+"-bluia",button,
- render(unlocked,current){
-  if(owned&&!unlocked)viewer.close();
-  owned=unlocked;account=current;button.disabled=owned;
-  label.textContent=owned?"✓ Following":"Follow · "+MODEL_PRICE+" Credits";
-  description.textContent=owned?"You’ve unlocked current and new photos of "+name+".":"Unlock current and new photos of "+name+" · "+MODEL_PRICE.toLocaleString("en-US")+" credits.";
+ render(isGirlfriend,current){
+  if(owned&&!isGirlfriend)viewer.close();
+  owned=isGirlfriend;account=current;button.disabled=owned;
+  button.setAttribute("aria-pressed",String(owned));
+  button.classList.toggle("is-girlfriend",owned);
+  label.textContent=owned?"My Girlfriend":"Add Girlfriend";
+  description.textContent=owned?"She’s in your My Gallery. All current and new photos of "+name+" are available here.":"Add "+name+" to your My Gallery and see her profile photos here.";
   document.getElementById("model-subscription-action").hidden=false;
   render();
  }
