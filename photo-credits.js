@@ -15,6 +15,7 @@ export function modelTag(tag){
  return /^[a-z]{2,40}$/.test(first)?first:"";
 }
 export const MODEL_PRICE=1000;
+export const GIRLFRIEND_PRICE=100;
 export function debitModel(data,name,post,when){
  const key=modelTag(name);
  if(!key||!data||data.models?.[key]||balanceOf(data)<MODEL_PRICE)return;
@@ -22,8 +23,8 @@ export function debitModel(data,name,post,when){
 }
 export function addGirlfriend(data,name,post,when){
  const key=modelTag(name);
- if(!key||!data||data.girlfriends?.[key]||data.models?.[key])return;
- return {...data,girlfriends:{...(data.girlfriends||{}),[key]:{name,post,addedAt:when}}};
+ if(!key||!data||data.girlfriends?.[key]||data.models?.[key]||balanceOf(data)<GIRLFRIEND_PRICE)return;
+ return {...data,credits:data.credits-GIRLFRIEND_PRICE,girlfriends:{...(data.girlfriends||{}),[key]:{name,post,addedAt:when}}};
 }
 // Read existing purchases so owners keep their photos after album sales ended.
 function previouslyPurchased(data,key,tag){
@@ -93,7 +94,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
  const el=id=>document.getElementById("credit-"+id);
  const panel=el("panel"),viewer=el("viewer"),form=el("login"),emailInput=el("email");
  const sessionKey="bluia.credit.email.v1";
- let user="",account=null,data=null,unsubscribe=null,pending=null,mode="",busy=false,generation=0,pendingModelGirlfriend=false;
+ let user="",account=null,data=null,unsubscribe=null,pending=null,mode="",busy=false,generation=0;
  function applyAccount(value){
   data=value;
   if(value?.albums){
@@ -131,9 +132,11 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
  }
  function renderPanel(){
   const signup=mode==="signup",login=mode==="login"||signup,unlock=mode==="unlock",pack=mode==="buy",accountMode=mode==="account";
-  const isModel=pending?.kind==="model",cost=isModel?MODEL_PRICE:10;
-  const credits=balanceOf(data),already=isModel?!!data?.models?.[modelTag(pending.name)]:pending&&owns(pending.key,pending.tag);
-  el("title").textContent=login?(signup?"Sign up with email":"Log in with email"):unlock?(isModel?"Unlock "+pending.name:"Unlock photo"):pack?"Buy credits":"Your account";
+  const isModel=pending?.kind==="model",isGirlfriend=pending?.kind==="girlfriend";
+  const cost=isGirlfriend?GIRLFRIEND_PRICE:isModel?MODEL_PRICE:10;
+  const credits=balanceOf(data);
+  const already=isModel?!!data?.models?.[modelTag(pending.name)]:isGirlfriend?!!data?.girlfriends?.[modelTag(pending.name)]||!!data?.models?.[modelTag(pending.name)]:pending&&owns(pending.key,pending.tag);
+  el("title").textContent=login?(signup?"Sign up with email":"Log in with email"):unlock?(isGirlfriend?"Add Girlfriend":isModel?"Unlock "+pending.name:"Unlock photo"):pack?"Buy credits":"Your account";
   form.hidden=!login;el("details").hidden=login;
   if(login){
    el("submit").textContent=signup?"Sign up":"Login";
@@ -143,12 +146,15 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   el("identity").textContent=user;
   el("summary").textContent="Your balance · "+credits.toLocaleString("en-US")+" credits";
   el("prompt").hidden=!unlock;
-  const subject=isModel?pending.name:"This photo";
-  el("prompt").textContent=already?(isModel?"Model already unlocked.":"This photo is already unlocked."):
-   credits<cost?subject+" costs "+cost.toLocaleString("en-US")+" credits. You need "+(cost-credits).toLocaleString("en-US")+" more.":
-   isModel?"Unlock all current and new photos of "+subject+" for 1,000 credits.":"Unlock this photo for 10 credits.";
+  const subject=isModel||isGirlfriend?pending.name:"This photo";
+  let prompt="";
+  if(already)prompt=isGirlfriend?"Already in your My Gallery.":isModel?"Model already unlocked.":"This photo is already unlocked.";
+  else if(isGirlfriend)prompt=credits<cost?"Adding "+subject+" to My Gallery costs "+cost+" credits. You need "+(cost-credits)+" more.":"Add "+subject+" to your My Gallery for "+cost+" credits.";
+  else if(credits<cost)prompt=subject+" costs "+cost.toLocaleString("en-US")+" credits. You need "+(cost-credits).toLocaleString("en-US")+" more.";
+  else prompt=isModel?"Unlock all current and new photos of "+subject+" for 1,000 credits.":"Unlock this photo for 10 credits.";
+  el("prompt").textContent=prompt;
   el("unlock").hidden=!unlock||(!already&&credits<cost);
-  el("unlock").textContent=already?(isModel?"Done":"View full photo"):"Unlock for "+cost.toLocaleString("en-US")+" credits";
+  el("unlock").textContent=already?(isModel?"Done":isGirlfriend?"Already added":"View full photo"):isGirlfriend?"Add Girlfriend · "+cost+" credits":"Unlock for "+cost.toLocaleString("en-US")+" credits";
   el("buy").hidden=pack;el("buy").classList.toggle("secondary",unlock&&(credits>=cost||!!already));
   el("pack").hidden=!pack;el("logout").hidden=!accountMode;
   const checkout=new URL("https://buy.stripe.com/8x2cMXcE8aXQ2CJejJbAs0e");
@@ -203,24 +209,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
    if(token!==generation)return;
    applyAccount(null);user="";account=null;refresh();
    if(!restore||panel.open)error("Could not load your account. Please try again.");
-  }finally{
-   setBusy(false);
-   if(pendingModelGirlfriend&&user&&model){pendingModelGirlfriend=false;setTimeout(addModelGirlfriend,0);}
-  }
- }
- async function addModelGirlfriend(){
-  if(!model||!user||!account||busy)return;
-  const key=modelTag(model.name),token=generation;
-  if(!key)return;
-  if(data?.girlfriends?.[key]||data?.models?.[key]){refresh();return;}
-  setBusy(true);error();
-  try{
-   const result=await runTransaction(account,old=>addGirlfriend(old,model.name,model.post,serverTimestamp()),{applyLocally:false});
-   if(token!==generation)return;
-   applyAccount(result.snapshot.val());refresh();
-   if(!data?.girlfriends?.[key]&&!data?.models?.[key])error("Could not add "+model.name+" to My Gallery. Please try again.");
-  }catch{error("Could not add "+model.name+" to My Gallery. Please try again.");}
-  finally{setBusy(false);}
+  }finally{setBusy(false);}
  }
  function view(item){
   if(!owns(item.key,item.tag))return;
@@ -236,29 +225,28 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
  el("signup").onclick=()=>show("account",null,"signup");
  el("switch").onclick=()=>show(destination,pending,mode==="signup"?"login":"signup");
  if(model){
-  model.button.onclick=()=>{
-   if(data?.girlfriends?.[modelTag(model.name)]||data?.models?.[modelTag(model.name)])return;
-   if(!user){pendingModelGirlfriend=true;show("account");return;}
-   addModelGirlfriend();
-  };
+  model.button.onclick=()=>show("unlock",{kind:"girlfriend",name:model.name,post:model.post});
   model.render(false,null,"");
  }
  el("balance").onclick=()=>show("buy");
  el("close").onclick=()=>panel.close();
  panel.addEventListener("cancel",event=>{if(busy)event.preventDefault();});
- panel.addEventListener("close",()=>{pending=null;if(pendingModelGirlfriend&&!user)pendingModelGirlfriend=false;error();});
+ panel.addEventListener("close",()=>{pending=null;error();});
  el("logout").onclick=()=>{panel.close();clearSession();};
  el("buy").onclick=()=>show("buy");
  form.onsubmit=event=>{event.preventDefault();signIn(emailInput.value.trim().toLowerCase());};
  el("unlock").onclick=async()=>{
   if(!pending||!account||busy)return;
   const item=pending,token=generation;
+  const girlfriendKey=item.kind==="girlfriend"?modelTag(item.name):"";
   if(item.kind==="model"&&data?.models?.[modelTag(item.name)]){panel.close();return;}
+  if(item.kind==="girlfriend"&&(data?.girlfriends?.[girlfriendKey]||data?.models?.[girlfriendKey])){panel.close();return;}
   if(!item.kind&&owns(item.key,item.tag)){panel.close();view(item);return;}
   setBusy(true);error();
   try{
    const update=old=>{
     if(item.kind==="model")return debitModel(old,item.name,item.post,serverTimestamp());
+    if(item.kind==="girlfriend")return addGirlfriend(old,item.name,item.post,serverTimestamp());
     const albumOrder=previouslyPurchased(old,item.key,item.tag),modelOrder=old?.models?.[modelTag(item.tag)];
     if(albumOrder||modelOrder)return;
     return debitPhoto(old,item.key,serverTimestamp());
@@ -269,6 +257,11 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
    if(item.kind==="model"){
     if(data?.models?.[modelTag(item.name)])panel.close();
     else error("Could not unlock this model. Check your balance and try again.");
+    return;
+   }
+   if(item.kind==="girlfriend"){
+    if(data?.girlfriends?.[girlfriendKey]||data?.models?.[girlfriendKey])panel.close();
+    else error("Could not add "+item.name+". You need "+GIRLFRIEND_PRICE+" credits.");
     return;
    }
    if(!owns(item.key,item.tag)){error("Unable to unlock. Check your balance and try again.");return;}
