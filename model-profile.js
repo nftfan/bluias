@@ -1,4 +1,4 @@
-import {initPhotoCredits,MODEL_PRICE} from "/photo-credits.js?v=12";
+import {initPhotoCredits,MODEL_PRICE} from "/photo-credits.js?v=13";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast,get,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 // Shared model profile logic. Set data-model-name, data-model-tag, data-model-index
