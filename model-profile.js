@@ -37,8 +37,11 @@ const viewer=document.getElementById("credit-viewer");
 const faceButton=document.getElementById("face-reveal");
 let owned=false,account=null,revealed=false;
 function paintFace(){
- cover.classList.toggle("face-visible",revealed);
- faceButton.hidden=revealed||!dp||cover.hidden||!coverStatus.hidden;
+ const popular=normalizeTag(dp?.tag)==="popular";
+ const visible=popular||revealed;
+ cover.classList.toggle("popular-portrait",popular);
+ cover.classList.toggle("face-visible",visible);
+ faceButton.hidden=visible||!dp||cover.hidden||!coverStatus.hidden;
 }
 function tile(post,i,clear){
  const b=document.createElement("button");b.type="button";
@@ -61,7 +64,7 @@ function tile(post,i,clear){
  return b;
 }
 function render(){
- const visible=owned?posts:posts.filter((p,i)=>(revealed&&i===0)||account?.unlocked?.[p.key]===true);
+ const visible=owned?posts:posts.filter((p,i)=>((revealed||normalizeTag(dp?.tag)==="popular")&&i===0)||account?.unlocked?.[p.key]===true);
  const signature=JSON.stringify([owned,loaded,visible.map(p=>[p.key,p.url])]);
  if(signature===lastRender)return;
  lastRender=signature;feed.replaceChildren();

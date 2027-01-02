@@ -174,7 +174,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 #cover-img:not(.face-visible){filter:blur(clamp(24px,6vw,46px))!important;transform:scale(1.16)}
 #face-reveal{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid #ffffff85;border-radius:28px;background:#102e58e6;color:white;font:700 14px system-ui;padding:13px 20px;white-space:nowrap;cursor:pointer;box-shadow:0 6px 20px #00132f30}
 #face-reveal[hidden]{display:none}
-@media(prefers-reduced-motion:no-preference){#cover-img.face-visible{animation:credit-reveal .72s ease-out}}
+@media(prefers-reduced-motion:no-preference){#cover-img.face-visible:not(.popular-portrait){animation:credit-reveal .72s ease-out}}
 </style></head>
 <body>
 <main class="app" data-model-name="Bluia Model" data-model-tag="" data-model-key="">
@@ -242,7 +242,7 @@ if(!/^[A-Za-z]{2,40}$/.test(first)||! /^(vee|pro)-[^\x00-\x1F\x7F]{1,200}$/.test
  document.getElementById("cover-img").alt=modelName+" cover photo";
  
 
-import("/model-profile.js?v=20270102-2").catch(()=>{
+import("/model-profile.js?v=20270102-3").catch(()=>{
  const feed=document.getElementById("feed"),status=document.getElementById("cover-status");
  // Keep the six locked preview slots available if the photo feed cannot load.
  status.textContent="Cover unavailable";status.hidden=false;status.parentElement.classList.add("is-unavailable");
