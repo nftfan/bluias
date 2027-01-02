@@ -139,6 +139,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   el("title").textContent=login?(signup?"Sign up with email":"Log in with email"):unlock?(isGirlfriend?"Add Girlfriend":isModel?"Unlock "+pending.name:"Unlock photo"):pack?"Buy credits":"Your account";
   form.hidden=!login;el("details").hidden=login;
   if(login){
+   el("buy").hidden=true;
    el("submit").textContent=signup?"Sign up":"Login";
    el("switch").textContent=signup?"Already registered? Log in":"Sign up";
    return;
@@ -155,7 +156,7 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   el("prompt").textContent=prompt;
   el("unlock").hidden=!unlock||(!already&&credits<cost);
   el("unlock").textContent=already?(isModel?"Done":isGirlfriend?"Already added":"View full photo"):isGirlfriend?"Add Girlfriend · "+cost+" credits":"Unlock for "+cost.toLocaleString("en-US")+" credits";
-  el("buy").hidden=pack;el("buy").classList.toggle("secondary",unlock&&(credits>=cost||!!already));
+  el("buy").hidden=!unlock||already||credits>=cost;
   el("pack").hidden=!pack;el("logout").hidden=!accountMode;
   const checkout=new URL("https://buy.stripe.com/8x2cMXcE8aXQ2CJejJbAs0e");
   checkout.searchParams.set("prefilled_email",user);
@@ -225,7 +226,14 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
  el("signup").onclick=()=>show("account",null,"signup");
  el("switch").onclick=()=>show(destination,pending,mode==="signup"?"login":"signup");
  if(model){
-  model.button.onclick=()=>show("unlock",{kind:"girlfriend",name:model.name,post:model.post});
+  model.button.onclick=()=>{
+   const key=modelTag(model.name);
+   if(data?.girlfriends?.[key]||data?.models?.[key]){
+    window.location.assign("/?gallery=my-gallery&section=girlfriends");
+    return;
+   }
+   show("unlock",{kind:"girlfriend",name:model.name,post:model.post});
+  };
   model.render(false,null,"");
  }
  el("balance").onclick=()=>show("buy");
