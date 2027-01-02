@@ -86,7 +86,7 @@ initPhotoCredits({db,ref,onValue,get,runTransaction,serverTimestamp,model:{
   if((owned&&!unlocked)||(revealed&&!visible))viewer.close();
   revealed=visible;paintFace();
   owned=unlocked;account=current;button.disabled=owned;
-  label.textContent=owned?"✓ Unlocked":"Unlock profile";
+  label.textContent=owned?"✓ Following":"Follow · "+MODEL_PRICE+" Credits";
   description.textContent=owned?"You’ve unlocked current and new photos of "+name+".":"Unlock current and new photos of "+name+" · "+MODEL_PRICE.toLocaleString("en-US")+" credits.";
   document.getElementById("model-subscription-action").hidden=false;
   render();
