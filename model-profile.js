@@ -1,4 +1,4 @@
-import {initPhotoCredits} from "/photo-credits.js?v=14";
+import {initPhotoCredits,GIRLFRIEND_PRICE} from "/photo-credits.js?v=15";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,get,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 // Model profiles use account state for girlfriend membership.
@@ -18,8 +18,8 @@ initPhotoCredits({db,ref,onValue,get,runTransaction,serverTimestamp,model:{
   button.disabled=isGirlfriend;
   button.setAttribute("aria-pressed",String(isGirlfriend));
   button.classList.toggle("is-girlfriend",isGirlfriend);
-  label.textContent=isGirlfriend?"My Girlfriend":"Add Girlfriend";
-  description.textContent=isGirlfriend?name+" is in your My Gallery.":"Add "+name+" to your My Gallery.";
+  label.textContent=isGirlfriend?"My Girlfriend":"Add Girlfriend · "+GIRLFRIEND_PRICE+" Credits";
+  description.textContent=isGirlfriend?name+" is in your My Gallery.":"Add "+name+" to your My Gallery for "+GIRLFRIEND_PRICE+" credits.";
   document.getElementById("model-subscription-action").hidden=false;
  }
 }});
