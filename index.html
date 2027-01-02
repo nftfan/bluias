@@ -541,7 +541,7 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 <div class="pro-heading"><span class="pro-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 5 4 5-7 5 7 5-4-2 11H4L2 8Z"/><path d="M5 22h14"/></svg></span><div><h2 id="modal-heading">Bluia Pro</h2><p>Unlock the entire Pro gallery with one subscription.</p></div></div>
 <p class="pro-unlock-note" id="pro-unlock-note" hidden>Your Pro link gives you access to all photos and videos.</p>
 <ul class="pro-benefits" aria-label="Pro benefits">
-<li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>250 free credits every month</strong><small>Use them to unlock individual photos.</small></div></li>
+<li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>250 free credits every month</strong><small>Use them to unlock photos or add girlfriends.</small></div></li>
 <li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>No individual unlocks</strong><small>View every photo in full size without spending credits.</small></div></li>
 <li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>All Pro videos included</strong><small>Watch every video in full screen.</small></div></li>
 <li><span class="pro-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Past and future posts</strong><small>Explore the archive and see new uploads throughout your membership.</small></div></li>
@@ -595,7 +595,7 @@ footer{background:#fff;color:#5a7291;border-top-color:#dce7f4}
 <dialog id="sample-video-dialog" class="sample-video-dialog" aria-label="Full-screen sample video"><button type="button" id="sample-video-close" class="sample-video-close" aria-label="Close video">×</button><video id="sample-video-player" controls playsinline preload="none"></video></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {initPhotoCredits,unlockedPhotos,modelTag} from "/photo-credits.js?v=14";
+import {initPhotoCredits,unlockedPhotos,modelTag} from "/photo-credits.js?v=15";
 import {getDatabase,ref,onValue,query,limitToLast,push,serverTimestamp,runTransaction,get} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const config={apiKey:"AIzaSyAz1o6e_J275u_KF7JFgDE6eNsJPw6bOMU",authDomain:"jacobflyer-8c49c.firebaseapp.com",databaseURL:"https://jacobflyer-8c49c-default-rtdb.firebaseio.com",projectId:"jacobflyer-8c49c",storageBucket:"jacobflyer-8c49c.firebasestorage.app",messagingSenderId:"599616508590",appId:"1:599616508590:web:0dd3c27564668a6a30133f"};
 const db=getDatabase(initializeApp(config)),messagesRef=ref(db,"veeChatMessages");
