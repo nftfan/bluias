@@ -14,16 +14,7 @@ export function modelTag(tag){
  const first=typeof tag==="string"?tag.trim().replace(/^#+\s*/,"").replace(/\s+bluia$/i,"").toLowerCase():"";
  return /^[a-z]{2,40}$/.test(first)?first:"";
 }
-export const MODEL_PRICE=1000,FACE_PRICE=100;
-export function canSeeFace(data,name){
- const key=modelTag(name);
- return !!(data?.models?.[key]||data?.faces?.[key]);
-}
-export function debitFace(data,name,post,when){
- const key=modelTag(name);
- if(!key||canSeeFace(data,name)||balanceOf(data)<FACE_PRICE)return;
- return {...data,credits:data.credits-FACE_PRICE,faces:{...data.faces,[key]:{name,post,paidCredits:FACE_PRICE,unlockedAt:when}}};
-}
+export const MODEL_PRICE=1000;
 export function debitModel(data,name,post,when){
  const key=modelTag(name);
  if(!key||!data||data.models?.[key]||balanceOf(data)<MODEL_PRICE)return;
@@ -142,11 +133,11 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
  }
  function renderPanel(){
   const signup=mode==="signup",login=mode==="login"||signup,unlock=mode==="unlock",pack=mode==="buy",accountMode=mode==="account";
-  const isFace=pending?.kind==="face",isModel=pending?.kind==="model",isAlbum=pending?.kind==="album",cost=isFace?FACE_PRICE:isModel?MODEL_PRICE:isAlbum?500:10;
+  const isModel=pending?.kind==="model",isAlbum=pending?.kind==="album",cost=isModel?MODEL_PRICE:isAlbum?500:10;
   if(isAlbum&&unlock&&pending.count===undefined)pending.count=data?.albums?.[pending.code]?.photoCount||0;
   const quantity=pending?.count?"10 more photos":"10 photos";
-  const credits=balanceOf(data),already=isFace?canSeeFace(data,pending.name):isModel?!!data?.models?.[modelTag(pending.name)]:isAlbum?false:pending&&owns(pending.key,pending.tag);
-  el("title").textContent=login?(signup?"Sign up with email":"Log in with email"):unlock?(isFace?"Reveal "+pending.name+"’s face":isModel?"Unlock "+pending.name:isAlbum?"Unlock "+quantity:"Unlock photo"):pack?"Buy credits":"Your account";
+  const credits=balanceOf(data),already=isModel?!!data?.models?.[modelTag(pending.name)]:isAlbum?false:pending&&owns(pending.key,pending.tag);
+  el("title").textContent=login?(signup?"Sign up with email":"Log in with email"):unlock?(isModel?"Unlock "+pending.name:isAlbum?"Unlock "+quantity:"Unlock photo"):pack?"Buy credits":"Your account";
   form.hidden=!login;el("details").hidden=login;
   if(login){
    el("submit").textContent=signup?"Sign up":"Login";
@@ -156,12 +147,12 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
   el("identity").textContent=user;
   el("summary").textContent="Your balance · "+credits.toLocaleString("en-US")+" credits";
   el("prompt").hidden=!unlock;
-  const subject=isFace?"Face reveal":isModel?pending.name:isAlbum?"Album "+pending.code+" · "+quantity:"This photo";
-  el("prompt").textContent=already?(isFace?"Face already revealed.":isModel?"Model already unlocked.":"This photo is already unlocked."):
+  const subject=isModel?pending.name:isAlbum?"Album "+pending.code+" · "+quantity:"This photo";
+  el("prompt").textContent=already?(isModel?"Model already unlocked.":"This photo is already unlocked."):
    credits<cost?subject+" costs "+cost.toLocaleString("en-US")+" credits. You need "+(cost-credits).toLocaleString("en-US")+" more.":
-   isFace?"Reveal this portrait for 100 credits. The full gallery is a separate 1,000-credit unlock.":isModel?"Unlock the portrait and all current and new photos of "+subject+" for 1,000 credits.":isAlbum?subject+" · 500 credits.":"Unlock this photo for 10 credits.";
+   isModel?"Unlock all current and new photos of "+subject+" for 1,000 credits.":isAlbum?subject+" · 500 credits.":"Unlock this photo for 10 credits.";
   el("unlock").hidden=!unlock||(!already&&credits<cost);
-  el("unlock").textContent=already?(isFace||isAlbum||isModel?"Done":"View full photo"):(isFace?"Reveal for ":"Unlock for ")+cost.toLocaleString("en-US")+" credits";
+  el("unlock").textContent=already?(isAlbum||isModel?"Done":"View full photo"):"Unlock for "+cost.toLocaleString("en-US")+" credits";
   el("buy").hidden=pack;el("buy").classList.toggle("secondary",unlock&&(credits>=cost||!!already));
   el("pack").hidden=!pack;el("logout").hidden=!accountMode;
   const checkout=new URL("https://buy.stripe.com/8x2cMXcE8aXQ2CJejJbAs0e");
@@ -232,7 +223,6 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
  el("signup").onclick=()=>show("account",null,"signup");
  el("switch").onclick=()=>show(destination,pending,mode==="signup"?"login":"signup");
  if(model){
-  model.faceButton.onclick=()=>show("unlock",{kind:"face",name:model.name,post:model.post});
   model.button.onclick=()=>show("unlock",{kind:"model",name:model.name,post:model.post});
   model.render(false,null);
  }
@@ -250,14 +240,12 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
  el("unlock").onclick=async()=>{
   if(!pending||!account||busy)return;
   const item=pending,token=generation;
-  if(item.kind==="face"&&canSeeFace(data,item.name)){panel.close();return;}
   if(item.kind==="model"&&data?.models?.[modelTag(item.name)]){panel.close();return;}
   if(!item.kind&&owns(item.key,item.tag)){panel.close();view(item);return;}
   setBusy(true);error();
   try{
    const isAlbum=item.kind==="album";
    const update=old=>{
-    if(item.kind==="face")return debitFace(old,item.name,item.post,serverTimestamp());
     if(item.kind==="model")return debitModel(old,item.name,item.post,serverTimestamp());
     if(isAlbum)return debitAlbum(old,item.code,item.post,serverTimestamp(),item.count);
     const albumOrder=old?.albums?.[albumTag(item.tag)],modelOrder=old?.models?.[modelTag(item.tag)];
@@ -267,11 +255,6 @@ export function initPhotoCredits({db,ref,onValue,runTransaction,get,serverTimest
    const result=await runTransaction(account,update,{applyLocally:false});
    if(token!==generation)return;
    applyAccount(result.snapshot.val());refresh();
-   if(item.kind==="face"){
-    if(canSeeFace(data,item.name))panel.close();
-    else error("Could not reveal this face. Check your balance and try again.");
-    return;
-   }
    if(item.kind==="model"){
     if(data?.models?.[modelTag(item.name)])panel.close();
     else error("Could not unlock this model. Check your balance and try again.");

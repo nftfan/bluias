@@ -1,4 +1,4 @@
-import {initPhotoCredits,MODEL_PRICE,canSeeFace} from "/photo-credits.js?v=11";
+import {initPhotoCredits,MODEL_PRICE} from "/photo-credits.js?v=12";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue,query,limitToLast,get,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 // Shared model profile logic. Set data-model-name, data-model-tag, data-model-index
@@ -34,15 +34,7 @@ const button=document.getElementById("subscribe");
 const label=document.getElementById("model-subscribe-label");
 const description=document.getElementById("model-subscribe-description");
 const viewer=document.getElementById("credit-viewer");
-const faceButton=document.getElementById("face-reveal");
-let owned=false,account=null,revealed=false;
-function paintFace(){
- const popular=normalizeTag(dp?.tag)==="popular";
- const visible=popular||revealed;
- cover.classList.toggle("popular-portrait",popular);
- cover.classList.toggle("face-visible",visible);
- faceButton.hidden=visible||!dp||cover.hidden||!coverStatus.hidden;
-}
+let owned=false,account=null;
 function tile(post,i,clear){
  const b=document.createElement("button");b.type="button";
  b.className="preview-tile "+(clear?"model-open":"locked-tile older-blurred");
@@ -64,7 +56,7 @@ function tile(post,i,clear){
  return b;
 }
 function render(){
- const visible=owned?posts:posts.filter((p,i)=>((revealed||normalizeTag(dp?.tag)==="popular")&&i===0)||account?.unlocked?.[p.key]===true);
+ const visible=owned?posts:posts.filter((p,i)=>i===0||account?.unlocked?.[p.key]===true);
  const signature=JSON.stringify([owned,loaded,visible.map(p=>[p.key,p.url])]);
  if(signature===lastRender)return;
  lastRender=signature;feed.replaceChildren();
@@ -80,11 +72,9 @@ function render(){
  feed.append(grid);
 }
 initPhotoCredits({db,ref,onValue,get,runTransaction,serverTimestamp,model:{
- name,post:modelKey||tag+"-bluia",button,faceButton,
+ name,post:modelKey||tag+"-bluia",button,
  render(unlocked,current){
-  const visible=canSeeFace(current,name);
-  if((owned&&!unlocked)||(revealed&&!visible))viewer.close();
-  revealed=visible;paintFace();
+  if(owned&&!unlocked)viewer.close();
   owned=unlocked;account=current;button.disabled=owned;
   label.textContent=owned?"✓ Following":"Follow · "+MODEL_PRICE+" Credits";
   description.textContent=owned?"You’ve unlocked current and new photos of "+name+".":"Unlock current and new photos of "+name+" · "+MODEL_PRICE.toLocaleString("en-US")+" credits.";
@@ -100,13 +90,13 @@ function refresh(){
   if(dp&&dp.url!==coverUrl){coverUrl=dp.url;coverFrame.classList.remove("is-unavailable");coverStatus.textContent="Loading cover…";coverStatus.hidden=false;cover.src=dp.url;cover.hidden=false;}
   else if(!dp){coverUrl="";cover.hidden=true;cover.removeAttribute("src");coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");}
  }
- paintFace();
+ 
  const seen=new Set();
  posts=all.filter(p=>ownPhotoTag(p.tag)).sort(newest).filter(p=>{if(seen.has(p.url))return false;seen.add(p.url);return true;});
  render();
 }
-cover.addEventListener("load",()=>{coverStatus.hidden=true;paintFace();coverFrame.classList.remove("is-unavailable");});
-cover.addEventListener("error",()=>{cover.hidden=true;paintFace();coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");});
+cover.addEventListener("load",()=>{coverStatus.hidden=true;coverFrame.classList.remove("is-unavailable");});
+cover.addEventListener("error",()=>{cover.hidden=true;coverStatus.hidden=false;coverStatus.textContent="Cover unavailable";coverFrame.classList.add("is-unavailable");});
 function receive(kind,snapshot){failed[kind]=false;const items=[];snapshot.forEach(child=>{const val=child.val();if(!val||typeof val!=="object"||val.videoUrl)return;
  const postTag=normalizeTag(val.photoTag);if(!isModelTag(postTag)&&!ownPhotoTag(postTag))return;
  const url=val.photoUrl||val.imageUrl;if(!photoIsValid(url))return;
